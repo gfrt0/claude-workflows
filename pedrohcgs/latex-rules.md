@@ -27,3 +27,4 @@ The rule covers:
 4. Macros and theorem environments (where to define, naming conventions)
 5. Tables and figures (placement, caption conventions)
 6. Common pitfalls (encoding, line endings, compilation order)
+7. Writing style: AI pattern avoidance (adopted from [hsantanna88's humanizer](../hsantanna88/README.md#4-humanizer-pass-24-pattern-ai-artifact-detector) — 24 patterns across lexical, structural, rhetorical, and style categories)

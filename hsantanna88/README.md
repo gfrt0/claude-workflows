@@ -116,11 +116,14 @@ Source: `.claude/rules/agents.md` (Peer Review section)
 | Pattern | How | Notes |
 |---------|-----|-------|
 | Spec-then-plan (MUST/SHOULD/MAY) | Merged into `/interview-me` as default final output | The requirements spec is now the landing zone after the interview converges. BLOCKED items surface before planning begins. See [pedrohcgs/research.md](../pedrohcgs/research.md). |
+| Humanizer (24-pattern AI detector) | Added to `latex-general.md` rule scoped to `**/*.tex` | Always-on prevention rather than after-the-fact cleanup. Covers lexical, structural, rhetorical, and style tells with academic adaptation. |
 
 ## Adoption candidates
 
 Patterns worth considering for future import (not adopted yet):
 
-1. **Humanizer pass** — best as an always-on rule scoped to `**/*.tex`, not a skill (prevent AI patterns rather than clean up after)
-2. **Protected files hook** — useful when ready to move to dangerous-permissions mode; blocks Edit/Write but not Bash
-3. **Three-strikes escalation** — useful ceiling on agent loops, even without the full worker-critic system
+1. **Protected files hook** — useful when ready to move to dangerous-permissions mode; blocks Edit/Write but not Bash
+2. **Three-strikes escalation** — useful ceiling on agent loops, even without the full worker-critic system
+3. **Writer + writer-critic pair** — for paper drafting with anti-hedging, notation protocol, effect sizes; critic checks quality without editing
+4. **Strategist + strategist-critic pair** — identification strategy design and adversarial review
+5. **Domain-referee + methods-referee** — two independent blind referees with synthesized decision (better than our single-agent `/review-paper`)
