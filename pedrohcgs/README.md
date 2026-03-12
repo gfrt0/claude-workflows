@@ -51,7 +51,7 @@ Cherry-pick ideas that slot into our lighter setup. We don't fork or adopt whole
 | context-status | Adopted (modified) | Adapted to our hook paths. See [infra.md](infra.md) |
 | learn | Adopted (modified) | Outputs to commands/ (our format). See [infra.md](infra.md) |
 | deep-audit | Adopted (modified) | 4-agent audit of our repo structure. See [infra.md](infra.md) |
-| review-paper | Adopted (modified) | Round 1 import. See [review-paper.md](review-paper.md) |
+| review-paper | Adopted (modified) | See [review-paper.md](review-paper.md) |
 | data-analysis | Skipped | Our data workflows are Julia-based and project-specific |
 | deploy | Skipped | No deployment pipeline |
 | extract-tikz | Skipped | We keep TikZ in Beamer source directly |
@@ -63,7 +63,7 @@ Cherry-pick ideas that slot into our lighter setup. We don't fork or adopt whole
 
 | Rule | Status | Notes |
 |------|--------|-------|
-| LaTeX rules (multiple) | Adopted (modified) | Round 1 import. See [latex-rules.md](latex-rules.md) |
+| LaTeX rules (multiple) | Adopted (modified) | See [latex-rules.md](latex-rules.md) |
 | beamer-quarto-sync | Skipped | Quarto-specific |
 | r-code-conventions | Skipped | We use Julia |
 | exploration-fast-track | Skipped | Project management overhead |
@@ -87,14 +87,10 @@ Cherry-pick ideas that slot into our lighter setup. We don't fork or adopt whole
 
 | Hook | Status | Notes |
 |------|--------|-------|
-| pre-compact / post-compact-restore | Adopted (modified) | Round 1 import. See [compact-hooks.md](compact-hooks.md) |
+| pre-compact / post-compact-restore | Adopted (modified) | See [compact-hooks.md](compact-hooks.md) |
 | context-monitor | Skipped | Python-based, replaced by our shell statusline |
 | log-reminder | Skipped | Session logging not adopted |
 | notify | Skipped | We have our own notification system |
 | protect-files | Skipped | Not needed |
 | verify-reminder | Skipped | Verification is manual |
 
-## Import rounds
-
-- **Round 1** (2026-03-10): LaTeX rules, adversarial paper review, compact hooks
-- **Round 2** (2026-03-12): 6 agents, 14 commands (slides, research, infra), plus `/session-log` from session-logging rule

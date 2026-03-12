@@ -6,9 +6,10 @@ See [baseline.md](baseline.md) for a snapshot of our current setup.
 
 ## Imports
 
-| Source | Date | Directory | Summary |
-|--------|------|-----------|---------|
-| Pedro Sant'Anna | 2026-03 | [santanna/](santanna/) | Round 1: LaTeX rules, paper review, compact hooks. Round 2: 6 agents, 14 commands (slides, research, infra) |
+| Source | GH Username | Date | Directory | Summary |
+|--------|-------------|------|-----------|---------|
+| Pedro Sant'Anna | pedrohcgs | 2026-03 | [pedrohcgs/](pedrohcgs/) | 6 agents, 20 commands, 3 rules, compact hooks |
+| Hugo Sant'Anna | hsantanna88 | 2026-03 | [hsantanna88/](hsantanna88/) | Worker-critic separation, session persistence hooks, humanizer, quality gates |
 
 ## Own
 
