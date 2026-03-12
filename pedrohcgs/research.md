@@ -9,7 +9,7 @@ Interactive conversational interview that formalises a vague research idea into 
 **Adaptation:**
 - Phase 4 (Identification) tuned to economics: asks about natural experiments, exogenous variation, identifying assumptions, and testability
 - Interview style updated: "Think like an applied micro economist. Push on identification, external validity, and policy relevance."
-- Output template unchanged — the Research Specification Document format (question, motivation, hypothesis, empirical strategy, data, contribution) is universal
+- Output now includes both a Research Specification and a Requirements Specification (MUST/SHOULD/MAY + clarity status). The requirements spec is adapted from hsantanna88/clo-author's spec-then-plan pattern — it bridges "we discussed an idea" to "here's what to build" by surfacing BLOCKED items before planning begins.
 - Removed reference to saving in `quality_reports/` with Sant'Anna's naming (kept same convention but it's a natural fit)
 
 ## research-ideation

@@ -111,11 +111,16 @@ Source: `.claude/rules/agents.md` (Peer Review section)
 | Domain profile template | Fill-in-the-blank for field conventions — interesting but we'd need to populate it |
 | Severity gradient by phase | Critics calibrate harshness by project phase — clever but needs the full agent system |
 
+## Adopted
+
+| Pattern | How | Notes |
+|---------|-----|-------|
+| Spec-then-plan (MUST/SHOULD/MAY) | Merged into `/interview-me` as default final output | The requirements spec is now the landing zone after the interview converges. BLOCKED items surface before planning begins. See [pedrohcgs/research.md](../pedrohcgs/research.md). |
+
 ## Adoption candidates
 
 Patterns worth considering for future import (not adopted yet):
 
-1. **Humanizer pass** — could adapt as a standalone command for any text, not just paper sections
-2. **Protected files hook** — simple, useful, easy to add
-3. **Spec-then-plan with MUST/SHOULD/MAY** — could improve our plan-mode workflow for ambiguous tasks
-4. **Three-strikes escalation** — useful ceiling on agent loops, even without the full worker-critic system
+1. **Humanizer pass** — best as an always-on rule scoped to `**/*.tex`, not a skill (prevent AI patterns rather than clean up after)
+2. **Protected files hook** — useful when ready to move to dangerous-permissions mode; blocks Edit/Write but not Bash
+3. **Three-strikes escalation** — useful ceiling on agent loops, even without the full worker-critic system
