@@ -8,4 +8,12 @@ See [baseline.md](baseline.md) for a snapshot of our current setup.
 
 | Source | Date | Directory | Summary |
 |--------|------|-----------|---------|
-| Pedro Sant'Anna | 2026-03 | [santanna/](santanna/) | LaTeX rules, adversarial paper review, compact hooks, Dropbox migration |
+| Pedro Sant'Anna | 2026-03 | [santanna/](santanna/) | LaTeX rules, adversarial paper review, compact hooks |
+
+## Own
+
+Changes we made ourselves (not imported from others):
+
+| Topic | Date | File | Summary |
+|-------|------|------|---------|
+| Dropbox migration | 2026-03 | [own/dropbox-migration.md](own/dropbox-migration.md) | Consolidated all config into Dropbox with symlinks |

@@ -23,9 +23,7 @@ Three ideas, each adapted to fit our setup:
 2. **[Adversarial paper review](review-paper.md)** — built `/review-paper` command from Sant'Anna's review skill + adversarial loop
 3. **[Compact hooks](compact-hooks.md)** — built `pre-compact.sh` + `post-compact-restore.sh` from Sant'Anna's context-preservation patterns
 
-One infra change was prompted by the import process itself:
-
-4. **[Dropbox migration](dropbox-migration.md)** — consolidated all config into Dropbox before adding new pieces
+The import also prompted an infra change documented separately: [Dropbox migration](../own/dropbox-migration.md).
 
 ## What we skipped
 
