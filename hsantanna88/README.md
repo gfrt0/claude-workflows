@@ -117,6 +117,9 @@ Source: `.claude/rules/agents.md` (Peer Review section)
 |---------|-----|-------|
 | Spec-then-plan (MUST/SHOULD/MAY) | Merged into `/interview-me` as default final output | The requirements spec is now the landing zone after the interview converges. BLOCKED items surface before planning begins. See [pedrohcgs/research.md](../pedrohcgs/research.md). |
 | Humanizer (24-pattern AI detector) | Added to `latex-general.md` rule scoped to `**/*.tex` | Always-on prevention rather than after-the-fact cleanup. Covers lexical, structural, rhetorical, and style tells with academic adaptation. |
+| Writer-critic | New agent `agents/writer-critic.md` | Manuscript polish critic: claims-evidence alignment, notation, writing quality, grammar, LaTeX. Adapted to our subfiles layout and pdflatex. |
+| Domain-referee → paper-referee | New agent `agents/paper-referee.md` | Blind domain-expert referee: contribution, literature, substance, external validity, journal fit. Made field-agnostic (works for IO/structural, not just applied micro). |
+| Blind peer review design | Rebuilt `/review-paper` command | Two independent reviewers (paper-referee + writer-critic) in parallel, then synthesis. Replaces old critic/fixer two-phase design. See [pedrohcgs/review-paper.md](../pedrohcgs/review-paper.md). |
 
 ## Adoption candidates
 
@@ -124,6 +127,4 @@ Patterns worth considering for future import (not adopted yet):
 
 1. **Protected files hook** — useful when ready to move to dangerous-permissions mode; blocks Edit/Write but not Bash
 2. **Three-strikes escalation** — useful ceiling on agent loops, even without the full worker-critic system
-3. **Writer + writer-critic pair** — for paper drafting with anti-hedging, notation protocol, effect sizes; critic checks quality without editing
-4. **Strategist + strategist-critic pair** — identification strategy design and adversarial review
-5. **Domain-referee + methods-referee** — two independent blind referees with synthesized decision (better than our single-agent `/review-paper`)
+3. **Structural-methods-critic** — would need to be written from scratch using hsantanna88's architecture (4-phase sequential review, early stopping, sanity checks) but with IO/structural content instead of reduced-form causal inference checklists

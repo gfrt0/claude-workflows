@@ -2,44 +2,34 @@
 
 ## Inspired by
 
-Sant'Anna's `review-paper` skill and his adversarial review loop pattern, where separate agents play different roles to improve manuscript quality.
+- pedrohcgs: adversarial review loop pattern with separate agents playing different roles
+- hsantanna88: blind peer referee (domain-referee) and manuscript critic (writer-critic) as independent agents with weighted scoring
 
 ## What we built
 
-`/review-paper` slash command (in `commands/review-paper.md`).
+`/review-paper` slash command (in `commands/review-paper.md`) plus two agents:
+- `agents/paper-referee.md` — blind domain-expert referee (contribution, literature, substance)
+- `agents/writer-critic.md` — manuscript polish critic (claims-evidence, notation, grammar, LaTeX)
 
-## Adaptation
+## Design: Two independent reviewers + synthesis
 
-Sant'Anna uses a single-pass review with detailed rubrics. We restructured this into a two-phase adversarial approach with strict role separation:
+The old design used a Critic/Fixer two-phase approach — the critic identified issues, then a fixer proposed solutions. The new design uses two reviewers with different lenses running in parallel, then synthesises:
 
-### Design: Critic/Fixer separation
+- **Paper-referee** — focuses on substance: is the contribution real? Is the literature correctly positioned? Are the arguments convincing? Does not check notation, grammar, or compilation. Produces a scored report (0-100) with a recommendation (Accept / Minor / Major / Reject).
+- **Writer-critic** — focuses on polish: do numbers in text match tables? Is notation consistent? Are there AI writing patterns? Does it compile? Produces a scored report (0-100) with a deduction table.
 
-- **Critic subagent** — reads the full manuscript, identifies issues, but **cannot propose fixes**. This forces the critic to focus on diagnosis, not jump to solutions.
-- **Fixer subagent** — receives the critic's report and proposes concrete edits with line references, but **cannot approve its own work**. This prevents the fixer from downplaying issues.
+Both run as independent subagents (via Agent tool) so they can't see each other's reports.
 
-Each phase runs as a separate Agent tool call, so they have independent context and can't collude.
+The synthesis phase merges their issues into a deduplicated, severity-ordered action list with specific fixes for each item.
 
-### Review dimensions
+## Modes
 
-The critic evaluates across 6 dimensions tuned to economics papers:
+- `/review-paper` — full review (both agents + synthesis)
+- `/review-paper --referee` — paper-referee only (substance check)
+- `/review-paper --proofread` — writer-critic only (polish check)
 
-1. **Argument structure** — logical flow, claim support
-2. **Identification** — causal claims, selection, endogeneity
-3. **Specification** — model assumptions, robustness
-4. **Literature** — positioning, missing citations, strawmen
-5. **Writing** — clarity, jargon, redundancy
-6. **Presentation** — tables, figures, notation consistency
+## Why this replaced the old design
 
-Each issue is rated as `[Major]`, `[Minor]`, or `[Suggestion]`.
+The Critic/Fixer separation was a good idea (from pedrohcgs) but the two agents were doing the same kind of work — one identified, one fixed. The new design (from hsantanna88) separates by *what they look at*: substance vs polish. This catches more because the reviewers have genuinely different concerns.
 
-### Referee objections
-
-The critic also generates 3–5 likely referee objections — the kind of high-level concerns a reviewer might raise in a report. These are distinct from line-level issues.
-
-### Output
-
-Results are saved to `quality_reports/paper_review_<name>.md`, keeping the working directory clean.
-
-## Key design choice
-
-Using the Agent tool to spawn separate subagents (rather than a single-pass prompt) was the core insight from Sant'Anna's approach. It makes the review genuinely adversarial rather than a checklist exercise.
+The fixer role is now folded into the synthesis phase — the command proposes specific fixes for each merged issue, rather than spawning a third agent.
