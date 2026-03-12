@@ -8,7 +8,7 @@ See [baseline.md](baseline.md) for a snapshot of our current setup.
 
 | Source | Date | Directory | Summary |
 |--------|------|-----------|---------|
-| Pedro Sant'Anna | 2026-03 | [santanna/](santanna/) | LaTeX rules, adversarial paper review, compact hooks |
+| Pedro Sant'Anna | 2026-03 | [santanna/](santanna/) | Round 1: LaTeX rules, paper review, compact hooks. Round 2: 6 agents, 14 commands (slides, research, infra) |
 
 ## Own
 
