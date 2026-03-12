@@ -1,6 +1,6 @@
 # Infrastructure commands
 
-Four commands for maintaining the Claude Code configuration itself.
+Five commands for maintaining the Claude Code configuration itself.
 
 ## context-status
 
@@ -48,3 +48,14 @@ Cross-references citations in `.tex` files against the bibliography.
 - Added note that `.bib` is Zotero-managed — unused entries are expected and should not be flagged
 - Added note to use apacite citation commands (`\citet`, `\citep`)
 - Removed "check entry quality" for unused entries (Zotero manages the full library)
+
+## session-log
+
+Lightweight session logging — invoke `/session-log` at the end of a session to capture what was done and why.
+
+**Adaptation:** Sant'Anna has an always-on rule (`session-logging.md`) with three proactive triggers (post-plan, incremental, end-of-session) and a heavyweight template (per-file quality scores, verification tables, timestamped work log). We replaced all of that with a simple on-demand command:
+
+- **Command, not rule** — zero context overhead when you don't want logging. Invoke `/session-log` when you do.
+- **Minimal template** — just three sections: what was done (bullets), key decisions (with reasoning), open questions. No quality scores, no verification tables.
+- **Focus on *why*** — the diff shows what changed; the log captures reasoning that git history doesn't preserve.
+- **Logs to `session_logs/`** in the project root (not `quality_reports/session_logs/` like Sant'Anna)

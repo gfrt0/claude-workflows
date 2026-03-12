@@ -78,7 +78,7 @@ Cherry-pick ideas that slot into our lighter setup. We don't fork or adopt whole
 | proofreading-protocol | Skipped | Embedded in proofreader agent instead |
 | quality-gates | Skipped | Embedded in individual commands instead |
 | replication-protocol | Skipped | R-specific |
-| session-logging | Skipped | We use session-cost-logger.sh hook instead |
+| session-logging | Adopted (modified) | Lightweight `/session-log` command instead of always-on rule. See [infra.md](infra.md) |
 | single-source-of-truth | Skipped | Good principle but too generic to be a rule |
 | tikz-visual-quality | Skipped | Embedded in tikz-reviewer agent instead |
 | verification-protocol | Skipped | Embedded in verifier agent instead |
@@ -97,4 +97,4 @@ Cherry-pick ideas that slot into our lighter setup. We don't fork or adopt whole
 ## Import rounds
 
 - **Round 1** (2026-03-10): LaTeX rules, adversarial paper review, compact hooks
-- **Round 2** (2026-03-12): 6 agents, 14 commands (slides, research, infra)
+- **Round 2** (2026-03-12): 6 agents, 14 commands (slides, research, infra), plus `/session-log` from session-logging rule

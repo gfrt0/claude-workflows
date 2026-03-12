@@ -52,6 +52,7 @@ All in `Settings/commands/`, symlinked to `~/.claude/commands/`.
 | `proofread` | **New (round 2).** Wrapper to proofreader agent |
 | `research-ideation` | **New (round 2).** Generate research questions with identification strategies from a topic |
 | `review-paper` | Two-phase adversarial manuscript review: Critic identifies issues across 6 dimensions, Fixer proposes edits |
+| `session-log` | **New (round 2).** On-demand session log: what was done, key decisions, open questions |
 | `setup-overleaf-sync` | Configures GitHub Actions workflow for bidirectional GitHub-Overleaf sync |
 | `slide-excellence` | **New (round 2).** Multi-agent review: visual + pedagogy + proofreading + TikZ + substance |
 | `validate-bib` | **New (round 2).** Cross-reference citations against Zotero bibliography |
