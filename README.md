@@ -10,6 +10,7 @@ See [baseline.md](baseline.md) for a snapshot of our current setup.
 |--------|-------------|------|-----------|---------|
 | Pedro Sant'Anna | pedrohcgs | 2026-03 | [pedrohcgs/](pedrohcgs/) | 6 agents, 20 commands, 3 rules, compact hooks |
 | Hugo Sant'Anna | hsantanna88 | 2026-03 | [hsantanna88/](hsantanna88/) | Worker-critic separation, session persistence hooks, humanizer, quality gates |
+| Chris Blattman | chrisblattman | 2026-03 | [chrisblattman/](chrisblattman/) | Admin/productivity workflow: 22 skills, email triage, daily brief, voice pack, review-plan |
 
 ## Own
 
