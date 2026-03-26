@@ -1,5 +1,28 @@
 # Changelog
 
+## 2026-03-26 — Update tracked workflows, adopt hsantanna88 v3.0-3.1 peer review system
+
+Pulled all 3 clones forward: pedrohcgs (guide update + template cleanup), mattpocock (grill-me tweak), hsantanna88 (v2.0.3 → v3.1.1, 14 commits).
+
+### hsantanna88 v3.0-3.1 — journal-calibrated peer review
+
+**New agents:**
+- `editor.md` — journal editor: desk review with WebSearch novelty verification, referee disposition/pet-peeve selection, FATAL/ADDRESSABLE/TASTE classification, R&R multi-round support
+- `methods-referee.md` — econometric methods specialist: identification strategy audit, sanity checks (sign/magnitude/dynamics/consistency), 5-dimension scoring, journal calibration
+
+**New rules:**
+- `journal-profiles.md` — 30+ economics journal calibration profiles (AER, ECMA, JPE, QJE, REStud, AEJ:Applied, AEJ:Policy, JHR, JHE, RAND, etc.) with referee pool disposition weights
+
+**Updated agents:**
+- `paper-referee.md` — added journal calibration, "what would change my mind" requirement on major comments, R&R mode, blind review notation
+
+**Updated commands:**
+- `review-paper.md` — rewritten with 7 modes: default (unchanged), `--peer [journal]` (3-phase editor-orchestrated), `--peer --r2` (R&R), `--stress [journal]` (adversarial), `--methods` (causal audit with early stopping), `--proofread`, `--referee`
+- `interview-me.md` — grill mode now provides recommended answers for each question (from mattpocock)
+
+### Skipped
+- Pre-analysis plan (`/strategize pap`), dual-language replication, `results_summary.md` handoff, full orchestrator — deferred to separate effort
+
 ## 2026-03-18 — Adopt Thariq's skills best practices
 
 Source: [Thariq Shaukat](https://www.thariq.io/) article on how Anthropic uses skills internally.

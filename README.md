@@ -9,7 +9,7 @@ See [baseline.md](baseline.md) for a snapshot of our current setup.
 | Source | GH Username | Date | Directory | Summary |
 |--------|-------------|------|-----------|---------|
 | Pedro Sant'Anna | pedrohcgs | 2026-03 | [pedrohcgs/](pedrohcgs/) | 6 agents, 20 commands, 3 rules, compact hooks |
-| Hugo Sant'Anna | hsantanna88 | 2026-03 | [hsantanna88/](hsantanna88/) | Worker-critic separation, session persistence hooks, humanizer, quality gates |
+| Hugo Sant'Anna | hugosantanna (was hsantanna88) | 2026-03 | [hsantanna88/](hsantanna88/) | v2: worker-critic, humanizer, quality gates. v3: editor agent, journal profiles, methods-referee, peer review modes |
 | Chris Blattman | chrisblattman | 2026-03 | [chrisblattman/](chrisblattman/) | Admin/productivity workflow: 22 skills, email triage, daily brief, voice pack, review-plan |
 | Matt Pocock | mattpocock | 2026-03 | [mattpocock/](mattpocock/) | 17 dev skills: TDD, architecture, PRDs, issue triage; 7 patterns adopted |
 

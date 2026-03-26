@@ -2,7 +2,7 @@
 
 ## Source
 
-Hugo Sant'Anna's [`clo-author`](https://github.com/hsantanna88/clo-author) — a fork of [pedrohcgs/claude-code-my-workflow](https://github.com/pedrohcgs/claude-code-my-workflow) reoriented from lecture production to applied econometrics research. Currently at v2.0.3 (2026-03-07).
+Hugo Sant'Anna's [`clo-author`](https://github.com/hugosantanna/clo-author) (formerly hsantanna88) — a fork of [pedrohcgs/claude-code-my-workflow](https://github.com/pedrohcgs/claude-code-my-workflow) reoriented from lecture production to applied econometrics research. Initially analyzed at v2.0.3 (2026-03-07), updated to v3.1.1 (2026-03-25).
 
 ## Relationship to pedrohcgs
 
@@ -121,10 +121,112 @@ Source: `.claude/rules/agents.md` (Peer Review section)
 | Domain-referee → paper-referee | New agent `agents/paper-referee.md` | Blind domain-expert referee: contribution, literature, substance, external validity, journal fit. Made field-agnostic (works for IO/structural, not just applied micro). |
 | Blind peer review design | Rebuilt `/review-paper` command | Two independent reviewers (paper-referee + writer-critic) in parallel, then synthesis. Replaces old critic/fixer two-phase design. See [pedrohcgs/review-paper.md](../pedrohcgs/review-paper.md). |
 
-## Adoption candidates
+## Adoption candidates (from v2.0.3)
 
 Patterns worth considering for future import (not adopted yet):
 
 1. **Protected files hook** — useful when ready to move to dangerous-permissions mode; blocks Edit/Write but not Bash
 2. **Three-strikes escalation** — useful ceiling on agent loops, even without the full worker-critic system
-3. **Structural-methods-critic** — would need to be written from scratch using hsantanna88's architecture (4-phase sequential review, early stopping, sanity checks) but with IO/structural content instead of reduced-form causal inference checklists
+
+---
+
+## v3.0-3.1 Update (2026-03-25)
+
+14 commits since last analysis. Major releases: v3.0.0 (empirical social science expansion + realistic peer review simulation), v3.1.0 (skill detail restoration), v3.1.1 (output organization + path fixes). Username changed from hsantanna88 to hugosantanna.
+
+### Structural changes
+
+- **Massive cleanup:** deleted 16 archived agents, 35 archived skills, 20 archived rules. Lean set remains.
+- **Folder rename:** `Paper/` → `paper/` (lowercase, with subdirectories: figures/, preambles/, replication/, sections/, supplementary/, tables/, talks/)
+- **New `references/` directory:** `domain-profile.md` moved from rules/ to references/; new `journal-profiles.md` and `journal-profiles.html`
+- **GitHub Pages:** docs/ removed from main, served from gh-pages branch
+- **Settings:** added `plansDirectory`, output organization setting (by-script default)
+
+### New patterns
+
+#### 1. Editor Agent (NEW)
+
+Journal editor who manages the full review pipeline: desk review → referee selection → editorial synthesis. Not a third referee — synthesizes and decides.
+
+- **Desk review with WebSearch:** Verifies novelty claims before sending to referees. Checks if the paper's contribution has already been published. Desk rejects for wrong fit, no clear contribution, fatal design flaws, or already-done work.
+- **Referee disposition system:** 6 dispositions (STRUCTURAL, CREDIBILITY, MEASUREMENT, POLICY, THEORY, SKEPTIC) that shape each referee's intellectual prior. Editor draws from journal-specific referee pool weights — two referees always get different dispositions for productive tension.
+- **Pet peeves:** Each referee gets 1 critical + 1 constructive pet peeve from pools of 27/24 options. Makes each review run unique and realistic.
+- **FATAL/ADDRESSABLE/TASTE classification:** Editor classifies every referee concern. FATAL = reject driver, ADDRESSABLE = revision item, TASTE = author may push back.
+- **R&R support:** Rounds 2-3 with same dispositions/peeves. Round 3 max — no more Major Revisions, only Accept/Minor/Reject.
+
+Source: `.claude/agents/editor.md`
+
+#### 2. Journal Profiles (NEW — expanded from v2.0.3 concept)
+
+30+ economics journal profiles calibrating referee behavior. Each profile specifies:
+- Focus, bar, and scope
+- How domain and methods referees should adjust priorities
+- Typical concerns ("Why should economists outside this field care?")
+- Referee pool disposition weights
+
+Covers: AER, Econometrica, JPE, QJE, REStud, AEJ:Applied, AEJ:Policy, JHR, JHE, RAND, JLE, JDE, ECMA, and more. Health econ profile explicitly covers moral hazard/adverse selection, Ashenfelter dip, selection into insurance.
+
+Source: `.claude/references/journal-profiles.md`
+
+#### 3. "What Would Change My Mind" Requirement
+
+Every major comment from both referees MUST include a specific evidence/test that would resolve it. Not "improve this section" but "show pre-trends for years -4 to -1 to rule out differential trends."
+
+Source: `.claude/agents/domain-referee.md`, `.claude/agents/methods-referee.md`
+
+#### 4. Methods Referee Sanity Checks (NEW)
+
+Mandatory pre-scoring checklist:
+- **Sign:** Does effect direction make economic sense?
+- **Magnitude:** Is effect size plausible?
+- **Dynamics:** Do event study pre-trends look like noise?
+- **Consistency:** Results stable across specifications?
+
+Plus design-specific focus areas: DiD (parallel trends, event study, no anticipation), IV (first-stage F, exclusion, monotonicity), RDD, structural.
+
+Source: `.claude/agents/methods-referee.md`
+
+#### 5. Unified /review Skill with Mode Flags
+
+Single entry point with auto-detection and explicit overrides:
+- `--peer [journal]` → editor + 2 blind referees + editorial synthesis
+- `--peer --r2` → R&R second round
+- `--stress [journal]` → both referees adversarial (SKEPTIC), double pet peeves
+- `--methods` → causal audit (methods-referee standalone, 4-phase, early stopping)
+- `--code` → code review
+- `--proofread` → writer-critic standalone
+- `--replicate [language]` → cross-language replication with numerical comparison
+
+Source: `.claude/skills/review/SKILL.md`
+
+#### 6. Expanded /discover, /analyze, /strategize Skills
+
+- **`/discover`:** 4 modes (interview, lit, data, ideate). Lit mode adds proximity scoring (1-5) and citation chain tracking. Data mode adds feasibility grades (A-D).
+- **`/analyze`:** Mandatory `results_summary.md` handoff artifact. Dual-language mode (`--dual r,python`) for cross-validation.
+- **`/strategize`:** New PAP mode (`/strategize pap interactive`) for pre-analysis plans with platform templates (AEA/OSF/EGAP).
+
+### Adopted (v3.0-3.1)
+
+| Pattern | How | Notes |
+|---------|-----|-------|
+| Editor agent | New agent `agents/editor.md` | Desk review + referee selection + editorial synthesis. Adapted to be field-agnostic. |
+| Journal profiles | New rule `rules/journal-profiles.md` | Copied with minor adaptations. 30+ econ journal calibrations. |
+| Methods referee | New agent `agents/methods-referee.md` | Identification/estimation specialist with sanity checks. Fills gap in our review pipeline. |
+| "What would change my mind" | Added to paper-referee.md and methods-referee.md | Concrete resolution tests on every major comment. |
+| Referee dispositions + pet peeves | Built into editor agent | 6 dispositions x journal-weighted pools = varied, realistic reviews. |
+| R&R multi-round | Added to review-paper.md, paper-referee.md, methods-referee.md | Same referees, same dispositions, check prior concerns. |
+| Stress test mode | Added to review-paper.md | Both referees adversarial pre-submission. |
+| Causal audit mode | Added to review-paper.md | methods-referee standalone with early stopping. |
+| Sanity check checklist | Built into methods-referee.md | Sign, magnitude, dynamics, consistency — mandatory before scoring. |
+
+### Skipped (v3.0-3.1)
+
+| Pattern | Reason |
+|---------|--------|
+| Pre-analysis plan (`/strategize pap`) | Useful but orthogonal; defer to separate effort |
+| Dual-language replication (`--dual`) | Useful but orthogonal; defer to separate effort |
+| Mandatory `results_summary.md` | Useful handoff protocol; defer |
+| Full orchestrator rewrite | Too heavyweight for our agent count |
+| Content standards (booktabs tables) | R-specific conventions; we already follow similar standards |
+| Meta-governance "would another researcher benefit?" | Good principle but lightweight enough to just internalize |
+| Output organization setting | Project management; not relevant to us |
