@@ -1,5 +1,209 @@
 # Changelog
 
+## 2026-04-23 — Adopt pedrohcgs v1.7.0 summary-parity rule
+
+Fourth pass today. Light adoption from pedrohcgs's ~50 new commits since the last review -- most upstream activity is template-level scaffolding for forkers starting fresh, which doesn't apply to our existing setup.
+
+### Adopted
+
+- **`~/.claude/rules/summary-parity.md`** -- anti-whack-a-mole rule preventing surgical word-level fixes on summary paragraphs. Core discipline: when editing a summary (CHANGELOG lede, README tagline, command `description:`, commit message, paper abstract, overview slide), don't patch the flagged phrase -- re-read the body, enumerate every claim, check each against the body, rewrite the whole paragraph. Prefer abstract over specific summaries ("On-disk inventory unchanged" beats "30 commands / 11 agents / 5 rules"). Two repeat flags on the same paragraph = rewrite structurally. Adapted upstream paths to cover our surfaces: added `**/*.tex` (papers) and `**/README.md` (per-project READMEs); added explicit paper-section guidance (abstract / intro / conclusion) and lecture-section guidance (overview / section-opening slides).
+
+### Skipped (most of the rest)
+
+- `check-surface-sync.py` / `check-skill-integrity.py` -- mechanical parity scripts. Our surfaces are small enough that the summary-parity rule alone covers it; scripts would need PreToolUse wiring for payoff.
+- Post-Flight Verification (`/verify-claims` + `claim-verifier` agent, CoVe from Dhuliawala 2023) -- heavyweight; adds verification pass to every `/lit-review` / `/research-ideation` / `/respond-to-referees` / `/review-paper --peer`. Our Zotero-MCP + `[VERIFY]` tag approach handles the common cases.
+- Audit pet-peeves catalogue -- requires PR-review cadence we don't have (solo repo).
+- PreCompact blocking upgrade -- small win vs. rewiring cost.
+- `/permission-check` skill -- built-in `fewer-permission-prompts` covers remediation; diagnostic duplicates.
+- New skills: `audit-reproducibility`, `seven-pass-review`, `new-diagram`, `respond-to-referees`, TikZ template expansion. Heavier review modes, R-specific reproducibility, Quarto-adjacent TikZ work, overlap with `/revise-paper`.
+- New rules: `tikz-measurement.md`, `tikz-prevention.md`. Our `tikz-reviewer` agent covers review; prevention rules are Quarto-adjacent.
+- New R scripts, TikZ snippets, `Preambles/header.tex`, `Bibliography_base.bib` -- fresh-fork scaffolding, not relevant to existing setup.
+- Honest-framing cleanup (v1.6.1) adopted as a *lens* rather than content -- folded into the summary-parity rule.
+
+Full Adopted/Skipped table: `pedrohcgs/README.md`. Advanced pedrohcgs last-reviewed SHA to `d6ce66b` in top-level `README.md`.
+
+### Pedrohcgs review pass complete
+
+All four tracked upstreams now bumped to 2026-04-23. Remaining deferred items across the four:
+
+- **hsantanna88:** `/tools lint` grep-based linter; personal style-guide extractor (`/write style-guide`) -- decision pending on whether the workflow is wanted.
+- **pedrohcgs:** see Skipped list above -- most are priority-skip rather than queued.
+- **mattpocock / claudeblattman:** no deferred items.
+
+---
+
+## 2026-04-23 — Expand Julia + Python performance rules (authoritative sources + hsantanna88 v4.0 numerical discipline)
+
+Third pass on hsantanna88 v4.0-4.2. Folded the v4.0 coder / coder-critic numerical-discipline rules into our rule files, but sourced the bulk of the content from authoritative upstreams (Julia manual, NumPy user guide, SciPy lectures, Numba, pandas perf guide) rather than copying hsantanna's R-flavored list verbatim.
+
+### Changed / added
+
+- **`~/.claude/rules/julia-performance.md`** rewrote (45 → 221 lines). Structure: foundational principles first (each section cites the Julia manual section it's anchored in), project lessons preserved at the end.
+  - **§1 Allocation reduction** (emphasized): pre-allocate with `similar` / `zeros` / `Vector{T}(undef, n)`; avoid `push!` in hot loops; `sizehint!`; in-place `!`-suffixed ops (`mul!` / `lmul!` / `ldiv!` / `axpy!` / `broadcast!`); broadcast fusion with `@.`; `@views` macro; `StaticArrays.jl` for stack-allocated small fixed-size arrays; closure boxing diagnosis; `collect(iterator)` trap.
+  - **§2 Memory adjacency (column-major!)** (emphasized): iteration rule with `for j in axes(A,2), for i in axes(A,1)` worked example; lazy adjoint/transpose cost; `SparseMatrixCSC` column-major storage with `nzrange`; `@inbounds` + `@simd` discipline; pointer to `@turbo`.
+  - **§3 Type stability**: `@code_warntype` diagnosis, struct field typing, parametric structs, avoid abstract container element types, single-return-type rule, `const` for globals.
+  - **§4 Dispatch and kernels**: barrier-function pattern, `Val(x)` for compile-time specialization.
+  - **§5 Numerical discipline** (from hsantanna v4.0, Julia-flavored): `isapprox` not `==` for floats; `clamp(p, eps(), 1 - eps())` for probabilities; `log1p` / `expm1` / `logsumexp` / `hypot` for stability; integer discipline; explicit `Xoshiro` / `StableRNG` with per-replicate streams; multi-start + convergence flags + Hessian check for optimization.
+  - **§6 Threading**: `@threads :static` vs. `:dynamic` semantics, thread-local buffer caveat, CPU:wallclock ratio for utilization.
+  - **§7 Profiling workflow**: full-pipeline-first rule; `@btime` over `@time`; `Profile.Allocs` for allocation profiling; ProfileCanvas / PProf / flamegraphs.
+  - **§8 Project lessons**: preserved the existing BajariBenkardLevin.jl content (typed struct fields, batched linear algebra, Myriad cluster tuning).
+
+- **`~/.claude/rules/python-performance.md`** new file (226 lines). Parallel structure for Python / NumPy / SciPy / pandas, scoped to `**/*.py`.
+  - **§1 Allocation reduction**: pre-allocate NumPy arrays (`np.empty`, `np.zeros`, `np.empty_like`); Python `list.append` is actually cheap (convert at end); `out=` kwarg on ufuncs + `np.dot` / `np.matmul`; in-place operators; views vs. fancy-index copies; vectorize over Python loops; fallback to Numba `njit` / `njit(parallel=True) + prange` when vectorization isn't possible; `np.vectorize` is NOT a speedup.
+  - **§2 Memory adjacency (row-major!)**: C-contiguous default, opposite of Julia; iteration rule with nested-loop example; `A.flags` / `A.strides` inspection; `np.ascontiguousarray` / `np.asfortranarray`; strided-access cost; pandas columnar storage implication for row-wise vs. column-wise ops.
+  - **§3 Object dtype trap**: performance cliff on `dtype=object`; `pd.Categorical` for low-cardinality strings.
+  - **§4 Numerical discipline**: `np.isclose` not `==`; `np.clip(p, 1e-12, 1 - 1e-12)`; `np.log1p` / `np.expm1` / `scipy.special.xlogy` / `scipy.special.logsumexp` / `scipy.special.softmax`; integer discipline with NumPy `int64`; new-API `rng = np.random.default_rng(seed)` with `rng.spawn(n)` for independent streams; multi-start / convergence flags on `scipy.optimize`.
+  - **§5 pandas performance**: avoid `.iterrows()` / `.apply(axis=1)`; vectorized groupby over lambda groupby; `df.query` + `df.eval` via `numexpr`; categorical grouping keys; `df.memory_usage(deep=True)` reality check.
+  - **§6 Profiling workflow**: `time.perf_counter()` for full pipeline; `cProfile` + `snakeviz`; `line_profiler` / `kernprof`; `memory_profiler`; `py-spy` for sampling.
+  - **§7 Parallelism**: BLAS thread control via `OPENBLAS_NUM_THREADS` / `MKL_NUM_THREADS`; `multiprocessing` for CPU-bound, `ThreadPoolExecutor` for I/O-bound; `joblib.Parallel`; `numba.njit(parallel=True)`; Windows fork-vs-spawn trap.
+  - **§8 Cluster tuning (UCL Myriad)**: `pip --only-binary=:all:`; `maxvmem` check; `SGE_TASK_ID` as seed; `multiprocessing.shared_memory` for large arrays across workers.
+
+### Sourcing
+
+Content was cross-checked against authoritative docs rather than copied from the upstream fork. Primary sources cited inline at the top of each file:
+- Julia: manual "Performance Tips" and "Multi-dimensional Arrays" sections; BenchmarkTools.jl, ProfileCanvas.jl, PProf.jl, StaticArrays.jl, LoopVectorization.jl docs.
+- Python: NumPy user guide (broadcasting, indexing, memory layout, random), SciPy lecture notes (Advanced NumPy), Numba 5-minute guide, pandas user guide (Enhancing performance), Python stdlib profilers.
+
+### Remaining deferred (v4.0-4.2)
+
+- `/tools lint` grep-based linter
+- Personal style-guide extractor (`/write style-guide`) — prerequisite (paper-type-aware writer-critic) now met; decision pending on whether the workflow is wanted
+- Various items from v4.1 / v4.1.1 that overlap with pedrohcgs or aren't applicable (see hsantanna88/README.md)
+
+---
+
+## 2026-04-23 — Adopt hsantanna88 v4.0.0 paper-type awareness (methods-referee + writer-critic)
+
+Second pass on hsantanna88 v4.0-4.2. Merged the paper-type architecture into two of our four review agents; the other two were already at v4-equivalent coverage.
+
+### Changed
+
+- **`methods-referee.md`** — rewrote around four paper-type-specific evaluation tables (reduced-form / structural / theory+empirics / descriptive) instead of a single 5-dimension table. The structural table explicitly scores Model Specification (20%), Identification of Parameters (30%), Estimation & Computation (20%, including numerical discipline), Model Fit & Validation (15%, including in-sample fit on moments not used in estimation and reduced-form consistency), and Counterfactual Credibility (15%, including Lucas critique). Added paper-type-specific sanity checks beyond sign/magnitude/dynamics: parameter plausibility + model fit + counterfactual magnitude for structural; prediction sharpness + coherence for theory+empirics; face validity + magnitude for descriptive. Report header gained `Paper type` and `Design/Approach` fields. Preserved: journal calibration via `~/.claude/rules/journal-profiles.md`, R&R mode, "what would change my mind" requirement on every major comment.
+- **`writer-critic.md`** — rewrote around 8 check categories instead of 6. Added: **Argument Structure** (one-job-per-paragraph, findings-lead-sentence, no-announcement), **Results Narration** (design-specific rubric: regression tables vs. event study figures vs. IV vs. RD vs. structural estimates vs. counterfactual simulations), and **Paper-Type Coherence** (introduction promise must match strategy-section delivery; structural papers must actually estimate + counterfactual, not just calibrate). Expanded **Identification Fidelity** with design-specific completeness tables for DiD / IV / RDD / event study, plus structural / theory+empirics / descriptive completeness checklists. Rewrote the deduction rubric into Critical / Major / Minor tiers, adding "paper type mismatch" (-20) and "missing design-specific element" (-10 each). Preserved user's AI-tells list (delve/landscape/multifaceted/crucial/moreover as openers) that upstream dropped; preserved user's `quality_reports/[NAME]_manuscript_review.md` file-naming convention.
+
+### Unchanged (already at v4-equivalent coverage)
+
+- **`paper-referee.md`** — our Substantive Arguments dimension already scores structural papers on "is the model motivated by data patterns or institutional features?", "why this model and not a simpler alternative?", and "how sensitive are counterfactuals to model assumptions?". Upstream v4's `domain-referee.md` actually *dropped* these structural-specific bullets and kept a generic 5-dim table. No merge needed.
+- **`editor.md`** — line-for-line equivalent to upstream v4's `editor.md` except for the journal-profiles path. Editor synthesizes referee decisions rather than evaluating papers directly, so the paper-type awareness lives downstream in the referees (which we've now updated).
+
+### Remaining deferred (v4.0-4.2)
+
+- Numerical discipline rules (coder / coder-critic) → `julia-performance.md` additions
+- `/tools lint` grep-based linter
+- Personal style-guide extractor (`/write style-guide`)
+
+---
+
+## 2026-04-23 — Adopt hsantanna88 v4.2.0 theorist pair
+
+### Adopted from hsantanna88 (`1ef0152..65176f7`)
+
+- **`theorist` + `theorist-critic` agents** (new `~/.claude/agents/theorist.md`, `theorist-critic.md`). Formal-theory coauthor + paired critic for identification results, consistency, asymptotic normality, influence functions, DML, bootstrap validity, test properties, comparative statics. Calibrated to top methods journals (*Econometrica*, *JoE*, *QE*, *Annals of Stats*). Four-phase critic review with early stop: claim triage → proof validity → assumption/statement quality → citations/linkage/polish. Deduction rubric preserved.
+
+  **Adaptations from upstream:**
+  - Removed hard dependency on upstream scaffold files (`.claude/references/domain-profile.md`, `preambles/header.tex`, `Bibliography_base.bib`) — references are optional.
+  - Dropped INV-7 content-invariant reference (we don't have the invariants system); reframed as generic notation-consistency language.
+  - Added IO/structural foundational anchors to both the theorist (Step 4) and theorist-critic (Phase 4A) reference tables: Rust (1987); Hotz-Miller (1993); Bajari-Benkard-Levin (2007); Aguirregabiria-Mira (2007); Berry (1994); BLP (1995); Nevo (2001). These supplement the reduced-form causal-inference anchors so the agents have useful defaults for dynamic games / demand estimation work.
+  - Added R&R mode to theorist-critic matching the pattern on our `paper-referee.md` (read previous review → classify prior issues Resolved/Partial/Not addressed → score the revision).
+  - Added optional journal calibration via `~/.claude/rules/journal-profiles.md` (upstream theorist-critic uses a fixed top-methods-journal calibration; ours can match to ECMA vs. JoE vs. QE if specified).
+  - Output path conventions match our existing agents: `quality_reports/theory/` for theorist creator outputs; `quality_reports/[FILENAME_WITHOUT_EXT]_theory_review.md` for critic reports.
+
+- **`/review-paper --theory [journal]`** (edit to `~/.claude/commands/review-paper.md`). New standalone mode that dispatches theorist-critic on an existing manuscript's theory section, parallel to the existing `--methods` mode. Four-phase review with early stopping. Optional journal calibration. Skip for pure descriptive/measurement papers.
+
+### Deferred from hsantanna88 v4.0-4.2
+
+Queued for future passes, in priority order:
+
+1. **Paper-type awareness diff into existing agents** (v4.0.0) — upstream rewrote writer-critic, paper-referee, methods-referee, editor, strategist, coder, coder-critic to be aware of reduced-form / structural / theory+empirics / descriptive. We've customized several of these, so this needs a careful per-file merge rather than a copy-in.
+2. **Numerical discipline rules** (v4.0.0 coder/coder-critic) — float-comparison guards, CDF clamping, pre-allocation, integer literals, multi-start for MLE/GMM/SMM, bootstrap seed handling. Slot into `julia-performance.md` as structural-estimation-specific additions.
+3. **`/tools lint` grep-based linter** (v4.1.0) — upstream has 3 Julia patterns; extend with type-stability, global-scope, `Any[]` anti-patterns. Requires a shell script + PostToolUse hook in `settings.json`.
+4. **Personal style-guide extractor** (v4.2.0 `/write style-guide`) — mines user's prior `.tex` papers for voice patterns. Review after paper-type awareness lands so the writer-critic is v4-aware when it consumes the voice profile.
+
+### Skipped from hsantanna88 v4.0-4.2
+
+- **Content invariants** (v4.1 INV-1..21) — direct overlap with pedrohcgs's Pre-Flight / content-invariants line. Pick one upstream rather than merging both.
+- **Pre-Flight Reports at discovery/strategy** (v4.1) — our `/interview-me` with MUST/SHOULD/MAY output covers the same ground.
+- **ADR-style decision records** (v4.1) — overlaps with pedrohcgs Tier 1 decision records and mattpocock's minimal ADR. Not priority.
+- **latexmk / tabularray / cleveref / microtype** (v4.1.1) — Beamer workflow works fine; article-writing wins exist but small. Revisit after the next paper-draft cycle.
+- **GitHub Actions compile CI** (v4.1.1) — we use Overleaf, not GH Actions.
+- **`/checkpoint` skill** (v4.2) — our `/session-log` + auto-catchup is more advanced than upstream's new skill.
+
+Advanced hsantanna88 last-reviewed SHA to `65176f7` in `README.md`.
+
+---
+
+## 2026-04-23 — Upstream check pass (mattpocock partial adopt; claudeblattman/hsantanna/pedrohcgs deferred)
+
+### Adopted from mattpocock (`651eab0..fb3629d`)
+
+- **`/zoom-out`** (new `commands/zoom-out.md`). Three-line skill preserved almost verbatim from upstream: go up a layer of abstraction, map relevant modules/entry points/callers with file paths not explanations. Aimed at re-entering a Julia estimator pipeline after a gap.
+- **Anti-glazing** (new "Response style" section in `~/.claude/CLAUDE.md`). Extracted the less-filler spirit of `caveman` without its full compression: drop pleasantries ("Sure!", "Certainly!"), drop preamble ("I'll now..."), drop filler adverbs (just/really/basically), drop hedging. Articles and normal grammar preserved. Load-bearing warnings on irreversible actions stay full-voice.
+
+**Skipped from mattpocock upstream:**
+- `caveman` as a full skill — only the anti-glazing rules were extracted; the article-dropping/fragment-all-the-time mode was not wanted.
+- `domain-model` — the CONTEXT.md glossary is already covered by `/notation-glossary`; the minimal ADR format overlaps with hsantanna v4.1.0 decision records.
+- Renames (`write-a-prd` → `to-prd`, `prd-to-issues` → `to-issues`, removal of `prd-to-plan`) — none of the PRD skills were adopted in the first place.
+- `github-triage` AI-disclaimer and grilling trims — not a research-repo concern.
+
+### Deferred (flagged for later)
+
+- **hsantanna88** `1ef0152..HEAD` — v4.0.0 paper-type architecture (reduced-form/structural/theory+empirics/descriptive), v4.1.0 content invariants + grep-based `/tools lint` + decision records + PostToolUse lint hook, v4.1.1 modern LaTeX stack (latexmk/tabularray/cleveref/CI), v4.2.0 theorist+theorist-critic pair, personal style-guide extractor, `/checkpoint` skill. Highest expected value of the four upstreams given structural-estimation focus. Not touched yet.
+- **pedrohcgs** `3840e81..HEAD` — ~50 commits: v1.8 Apr-2026 features (Routines + PreCompact blocking + `/less-permission-prompts`), v1.7.0 Post-Flight Verification (Chain-of-Verification), v1.6.x framing honesty + summary-parity + surface-sync gate, skill auto-invocation triggers, audit hardening, Pre-Flight Reports + Content Invariants + Numerical Discipline (Tier 2), referee polish + decision records (Tier 1). Not touched yet.
+- **claudeblattman** `6fc7871..HEAD` — doc-only push so far: `/recall` (external FTS5 skill by arjunkmrm), dial-back discipline, session-management decision matrix, sub-project routing via `active-subproject.json` + double-anchor detection, weekly-review (Google Docs), prompting 101, meeting workflow. Assessed as low-value for our setup: `/recall` is a possible future add, dial-back discipline is a good idea but not a concrete import, the rest is either infrastructure we don't share (Google Docs) or philosophy we already apply.
+
+Advanced mattpocock last-reviewed SHA to `fb3629d` in `README.md`. Other SHAs left at `2026-04-08` pending follow-up passes.
+
+---
+
+## 2026-04-08 — Upstream check pass + adopt chrisblattman `done` v1.3
+
+### Adopted: session-capture rewrite + auto-catchup hook
+
+Rewrote `commands/session-log.md` to absorb the valuable patterns from chrisblattman's `done` v1.3 while keeping our per-project structure and Myriad job tracking. Added `commands/done.md` as a symlink alias. Created a new `claude-mods/auto-catchup/` mod (sibling of `notify` and `spending-tracker`) that auto-runs `/catchup` on fresh session start.
+
+**`/session-log` (and its `/done` alias) now does:**
+- Per-project log to `session_logs/YYYY-MM-DD_brief.md` (kept from old version — NOT switched to a single global rolling file)
+- Myriad jobs + pending postprocess sections (kept from old version — critical for cluster work)
+- **NEW: working-artifacts persistence** to `session_logs/working-notes/`, capturing substantial unsaved content (long agent review outputs, refactor plans, draft text) with a skip-gate so trivial sessions don't get spam-persisted
+- **NEW: approaches-rejected field** for capturing pivots so future sessions don't re-try dead ends
+- **NEW: SESSLOG cross-reference tags** linking handoff ↔ session-log entries
+- **NEW: handoff.md generation** — overwrites `~/.claude/handoff.md` (30-line cap, absolute paths, checkbox next-steps) for next-session pickup
+- **NEW: project-level HANDOFF.md** with `project` arg (relative paths, committable)
+- **NEW: pruning hygiene** — reports old logs (>90 days, >50 files) and old working-notes (>30 days) but never auto-deletes
+
+**`auto-catchup` SessionStart hook (`matcher: "startup"`):**
+- Reads cwd from hook JSON, exits silently on non-git directories
+- Emits a markdown breadcrumb (repo, branch, last commit, dirty count, presence of `session_logs/`)
+- Instructs Claude to run `/catchup` before responding to the user's first message
+- No network calls (`/catchup` itself handles gh and ssh myriad)
+- Coexists with the existing `compact|resume` SessionStart entry that runs `post-compact-restore.sh` — different matchers, no conflict
+- Honors "skip catchup" / "no catchup" in the user's first message
+
+**Why this combination instead of porting `done.md` verbatim:**
+- `done.md` uses a single global `~/Documents/session-log.md`. Per-project files travel with the repo, can be grepped per-context, and don't accumulate cross-project noise. Our research repos benefit from per-project logs.
+- `done.md` has no Myriad job tracking. We submit SGE jobs that outlive sessions, and `/catchup` already reads the `## Myriad jobs` and `## Pending postprocess` sections to check job state via `ssh myriad qstat`. Losing this would break the cluster workflow.
+- `done.md` writes a `handoff.md` for a SessionStart hook to read. We use a different approach: `/catchup` is the read-side, and `auto-catchup` triggers it on startup. This reuses our existing battle-tested `/catchup` instead of adding a new handoff-loader script. The handoff.md still gets written (for the auto-catchup hook to surface as a breadcrumb), but `/catchup` is what does the real briefing.
+
+### Upstream check pass — tracking and hygiene
+
+Introduced the **Upstream tracking** table in `README.md` recording the last-reviewed SHA per tracked repo; next check runs `git fetch && git log <sha>..origin/HEAD` against these anchors. Added `session_logs/` and `various/` to `.gitignore` (session transcripts and stale downloads stay local). Cloned chrisblattman for the first time (`_clones/claudeblattman`).
+
+**Reviewed, not adopted (no relevant content):**
+- **pedrohcgs** `3840e81`: no new commits since last pass.
+- **hsantanna88** 3 new commits (`fc66e78`, `2dd5854`, `5a033ab`): biblatex/xelatex tweaks to the `working-paper-format` LaTeX template — internal formatting, not workflow config.
+- **mattpocock** 5 new commits: `qa/SKILL.md` (issue breakdown for parallelism) and `github-triage/AGENT-BRIEF.md`+`OUT-OF-SCOPE.md` are GitHub-issue-filing dev workflow — not relevant to our research/econ setup. `grill-me` and `ubiquitous-language` updates touch skills we didn't adopt.
+
+**Reviewed, still on the deferred-candidate list:**
+- **chrisblattman** 2 new commits. `6f49db2` is a substantive refresh of the exact skills we flagged as adoption candidates in `chrisblattman/README.md`:
+  - **`done` v1.1 → v1.3** — working-notes persistence, `project` flag for a project-root `HANDOFF.md`, `SESSLOG:` cross-references between handoff and session log, session-log pruning (>1,500 lines archived), skip-gate audit
+  - **`checkin` v1.3 → v1.4** — hardened Phase 0.5 triage with enforcement contract, explicit fabrication-prevention, `quick`/`tomorrow` skip flags
+  - **`triage-inbox` v1.4 → v1.5** — new **Phase 10.5: Student Reply Detection** with batch-confirm (30-day dedup, institutional-domain routing), expanded travel routing with host/property messages
+  - **`morning-brief` v1.5 → v1.5** — 4-line edge-case fix only
+  - **NEW `post-meeting` v1.0** (248 lines) — meeting transcript → structured summary (decisions, action items by person, 3-5 page detailed notes appendix) → Gmail draft. Needs project `.claude/CLAUDE.md` with team roster + transcripts folder. Directly usable with our Gmail MCP.
+  - `6fc7871` is an `apple-mcp` archived-warning doc note (informational only).
+
+  Not yet adopted — these remain deferred pending the config-file work (email-policy, calendar-policy, goals.yaml, triage-config, project-level team rosters) that the whole EA/inbox bundle requires. The `chrisblattman/README.md` "Adoption candidates" section has been refreshed to reflect the current v1.3/v1.4/v1.5 feature sets and the new `post-meeting` skill.
+
 ## 2026-03-26 — Update tracked workflows, adopt hsantanna88 v3.0-3.1 peer review system
 
 Pulled all 3 clones forward: pedrohcgs (guide update + template cleanup), mattpocock (grill-me tweak), hsantanna88 (v2.0.3 → v3.1.1, 14 commits).

@@ -230,3 +230,44 @@ Source: `.claude/skills/review/SKILL.md`
 | Content standards (booktabs tables) | R-specific conventions; we already follow similar standards |
 | Meta-governance "would another researcher benefit?" | Good principle but lightweight enough to just internalize |
 | Output organization setting | Project management; not relevant to us |
+
+---
+
+## v4.0-4.2 Update (2026-04-23)
+
+Upstream jumped from v3.1.1 to v4.2.0 in four minor/major releases (~30 commits). Partial adoption this pass -- took the theorist pair; the rest is queued or deferred.
+
+### New in upstream
+
+- **v4.0.0 -- Paper-type architecture.** All 7 worker/critic agents (writer, writer-critic, strategist, strategist-critic, coder, coder-critic, methods-referee) rewritten to be aware of reduced-form / **structural** / theory+empirics / descriptive. The structural path explicitly covers MLE/GMM/SMM/BLP, counterfactuals, convergence, multi-start. Numerical discipline rules added to coder + coder-critic (float guards, CDF clamping, pre-allocation, integer literals).
+- **v4.1.0 -- Enforcement layer.** 21 numbered content invariants (INV-1..21). Pre-Flight Reports (strategist + coder must prove inputs read). Grep-based `/tools lint` for R/Python/Julia. PostToolUse lint hook. ADR-style decision records at discovery + strategy stages.
+- **v4.1.1 -- Modern LaTeX.** `latexmk`, `tabularray`, `cleveref`, `microtype` required, GitHub Actions compile CI.
+- **v4.2.0 -- Theorist pair + style extractor + checkpoint.** `theorist` + `theorist-critic` agents for formal theory sections. `/write style-guide` mines the user's prior papers for voice patterns. `/checkpoint` skill for compaction hygiene.
+
+### Adopted (v4.0-4.2)
+
+| Pattern | How | Notes |
+|---------|-----|-------|
+| Theorist agent | New `agents/theorist.md` | Formal-theory coauthor. Drafts assumptions, definitions, lemmas, theorems, and proofs. Paper-type aware. Adapted: removed hard dependency on upstream scaffold (`.claude/references/domain-profile.md`, `preambles/header.tex`, `Bibliography_base.bib`) -- references to these are optional now. Added BBL / Rust / BLP / Hotz-Miller anchors to the foundational references table for IO/structural work. |
+| Theorist-critic agent | New `agents/theorist-critic.md` | Paired critic. 4-phase review with early-stop (claim triage → proof validity → assumption/statement quality → citations/linkage/polish). Deduction rubric preserved. Dropped INV-7 reference (we don't have content invariants); reframed as generic notation consistency. R&R mode added (matches our paper-referee convention). Optional journal calibration via `~/.claude/rules/journal-profiles.md`. |
+| `--theory [journal]` mode on `/review-paper` | Added as a new standalone mode | Dispatches theorist-critic for audits of existing theory sections. Parallel to `--methods` (standalone methods-referee). Journal calibration optional. Early-stop on CRITICAL proof gaps. |
+| Paper-type awareness in `methods-referee` | Rewrote `agents/methods-referee.md` | Four evaluation-dimension tables (reduced-form / structural / theory+empirics / descriptive) replace the single fixed dimension table. Structural dimensions explicitly cover MLE/GMM/SMM/BLP/CCP, convergence/multi-start diagnostics, numerical discipline, Lucas critique, and reduced-form-consistency checks on model fit. Paper-type-specific sanity checks (parameter plausibility, model fit on out-of-sample moments, counterfactual magnitude for structural; prediction sharpness for theory+empirics; face validity + magnitude for descriptive). Report header gained `Paper type` + `Design/Approach` fields. R&R mode, journal calibration path, and "what would change my mind" requirement preserved. |
+| Paper-type awareness in `writer-critic` | Rewrote `agents/writer-critic.md` | Jumped from 6 to 8 check categories: added **Argument Structure** (paragraph purpose, findings-lead sentences, announcement sentences), **Results Narration** (design-specific narration rubric), and **Paper-Type Coherence** (intro promise must match strategy-section delivery). **Identification Fidelity** gained design-specific completeness tables (DiD/IV/RDD/event study) plus structural / theory+empirics / descriptive completeness checklists. Rewrote the deduction rubric into Critical / Major / Minor tiers with paper-type-specific items (missing design elements, paper-type mismatch). Dropped upstream's dependency on `.claude/rules/content-invariants.md` (we don't have the invariants system). Preserved user's AI-tells list (delve/landscape/multifaceted/moreover as openers) that upstream had dropped. Kept `quality_reports/[NAME]_manuscript_review.md` naming. |
+| Paper-referee already paper-type aware | No change | User's `paper-referee.md` Substantive Arguments dimension already has structural-paper-specific bullets ("For structural papers: is the model motivated by data patterns or institutional features?", "why this model and not a simpler alternative?", "how sensitive are counterfactuals to model assumptions?"). Upstream v4's domain-referee is actually *less* paper-type-aware on this axis -- it kept the same 5 generic dimensions. No merge needed. |
+| Editor already v4-equivalent | No change | User's `editor.md` and upstream `editor.md` are line-for-line equivalent except for the journal-profiles path. Editor doesn't evaluate papers directly -- it synthesizes referee reports, so paper-type-awareness lives downstream in the referees themselves. No merge needed. |
+| Numerical discipline (v4.0 coder/coder-critic) | Rewrote `~/.claude/rules/julia-performance.md` and new `python-performance.md` | Upstream had only 3 Julia patterns and a longer R/Python list. Our adaptation: authoritative principles first (Julia manual + NumPy user guide + SciPy lectures + Numba + pandas perf guide, all cited inline), project lessons second. Two principles emphasized: **allocation reduction** (pre-allocate, in-place ops, views over copies, broadcast fusion) and **memory adjacency** (column-major iteration order for Julia; row-major for NumPy; `@views`/`@inbounds`/`@simd`; C-contiguous vs. F-contiguous inspection). Numerical-discipline block covers float comparison (`isapprox`/`np.isclose`), probability clamping with `eps()`, stability primitives (`log1p`/`expm1`/`logsumexp`/`hypot`), integer discipline, reproducible RNG (`Xoshiro`/`default_rng.spawn`), optimization hygiene (multi-start + convergence flags + Hessian check). Preserved the existing BajariBenkardLevin.jl project lessons section. Python file covers pandas-specific perf (avoid `iterrows`/`apply(axis=1)`, categorical groupby, `df.eval`/`df.query` via numexpr) and Myriad cluster tuning for Python. |
+
+### Deferred (v4.0-4.2)
+
+Queued for future passes:
+
+| Pattern | Reason deferred |
+|---------|-----------------|
+| `/tools lint` grep-based linter (v4.1) | Upstream has 3 Julia patterns; we'd extend with type-stability, global-scope, `Any[]` anti-patterns. Requires a shell script + settings.json hook. |
+| Personal style-guide extractor (v4.2 `/write style-guide`) | Useful, but needs a corpus of prior papers to mine. Paper-type awareness diff has landed (writer-critic is v4-aware), so the prerequisite is met; adoption just needs a decision about whether we want a voice-guide workflow at all. |
+| Content invariants (v4.1 INV-1..21) | Overlaps with pedrohcgs's Pre-Flight / content-invariants line. Pick one upstream rather than merging both. |
+| Pre-Flight Reports at discovery/strategy (v4.1) | Our `/interview-me` with MUST/SHOULD/MAY output covers the same ground. |
+| ADR-style decision records (v4.1) | Overlaps with pedrohcgs Tier 1 decision records; also overlaps with mattpocock's minimal ADR. Pick one if any. |
+| latexmk / tabularray / cleveref / microtype (v4.1.1) | Beamer workflow works fine; article-writing wins exist but small. Schedule after next paper-draft cycle so we see the friction first. |
+| GitHub Actions compile CI (v4.1.1) | We use Overleaf, not GH Actions. |
+| `/checkpoint` skill (v4.2) | Our `/session-log` + auto-catchup is more advanced than upstream's new skill. No import. |

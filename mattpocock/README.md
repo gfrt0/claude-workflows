@@ -127,7 +127,9 @@ Source: `ubiquitous-language/SKILL.md`
 | Article editing (edit-article) | New command `/revise-paper` | Reads review reports, maps action items to `.tex` subfiles, executes LaTeX-aware edits, verifies with writer-critic agent. |
 | Ubiquitous language (ubiquitous-language) | New command `/notation-glossary` | Scans `.tex` for symbol definitions, flags ambiguities (same symbol different meanings), produces structured glossary with optional code↔paper mappings. |
 | Skill creation (write-a-skill) | New command `/create-skill` | Meta-skill for designing new commands/agents: gather requirements, check overlap, draft following conventions, review, save. |
+| Zoom-out navigation (zoom-out, 2026-04 update) | New command `/zoom-out` | Three-line skill preserved almost verbatim: "go up a layer of abstraction, give me a map of modules/callers with file paths, not explanations." Useful when returning to a Julia estimator pipeline after a gap. |
+| Anti-glazing (caveman, 2026-04 update) | New "Response style" section in global `~/.claude/CLAUDE.md` | Extracted the less-filler spirit of caveman without the full compression: drop pleasantries ("Sure!", "Certainly!"), drop preamble ("I'll now..."), drop filler adverbs (just/really/basically), drop hedging. Articles and normal grammar preserved. Load-bearing warnings on irreversible actions stay full-voice. |
 
 ## Adoption candidates
 
-None remaining -- all transferable patterns have been adopted.
+None remaining -- all transferable patterns have been adopted. The 2026-04 upstream update added `caveman`, `domain-model`, and `zoom-out`; of these, `zoom-out` was adopted as-is and anti-glazing rules from `caveman` were extracted into CLAUDE.md. `domain-model`'s CONTEXT.md glossary is already covered by `/notation-glossary`, and its ADR format overlaps with hsantanna v4.1.0 decision records -- skipped.

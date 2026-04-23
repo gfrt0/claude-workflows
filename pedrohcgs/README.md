@@ -94,3 +94,28 @@ Cherry-pick ideas that slot into our lighter setup. We don't fork or adopt whole
 | protect-files | Skipped | Not needed |
 | verify-reminder | Skipped | Verification is manual |
 
+---
+
+## 2026-04-23 Update (pedrohcgs `3840e81..d6ce66b`, ~50 commits)
+
+### Adopted
+
+| Pattern | How | Notes |
+|---------|-----|-------|
+| Summary-parity rule (v1.7.0) | New `~/.claude/rules/summary-parity.md` | Anti-whack-a-mole: when editing a summary paragraph, don't apply surgical word-level fixes -- rewrite the whole paragraph against the body. Abstract > specific in summaries ("On-disk inventory unchanged" beats "30 commands / 11 agents / 5 rules"). Motivating incident (upstream): three consecutive review-bot findings on the v1.6.1 CHANGELOG opening, each surgical fix introducing a new drift. Adapted paths for our setup: added `**/*.tex` and `**/README.md` (papers + per-project READMEs); kept the protocol intact. Added explicit guidance for papers (abstract / intro's "this paper does" / conclusion) and lectures (overview + section-opening slides). |
+
+### Skipped / Deferred
+
+| Pattern | Decision | Reason |
+|---------|----------|--------|
+| `check-surface-sync.py` + `.sh` | Skipped | Catches cross-doc count drift (README claims N, CHANGELOG says N-1) across 6 monitored surfaces. Upstream has 6 surfaces to keep in sync; we have 2-3 (top-level README + CHANGELOG + per-dir READMEs). The summary-parity *rule* alone covers the same discipline at the document-editing level. If we ever outgrow that, this script can be added as a pre-commit hook. |
+| `check-skill-integrity.py` | Skipped | Catches frontmatter `allowed-tools` ↔ body tool-invocation drift, `argument-hint` ↔ flag parity, broken markdown anchors. Useful but requires setup (PreToolUse hook or `/commit` integration) to actually run. Our `/deep-audit` already covers these checks with a slower agent-based review. Revisit if `/deep-audit` misses one we wish it had caught. |
+| Post-Flight Verification (v1.7.0 `/verify-claims` + `claim-verifier` agent) | Skipped | Chain-of-Verification (Dhuliawala et al. 2023) runs after a draft to check factual claims in a forked context. Heavyweight -- adds a verification pass to `/lit-review`, `/research-ideation`, `/respond-to-referees`, `/review-paper --peer` outputs. Our current hallucination discipline (Zotero MCP for citations, `[VERIFY]` tags) handles the common cases; the CoVe pattern is interesting but adds latency to every lit-review call. |
+| Audit pet-peeves catalogue | Skipped | Upstream's meta-fix for "audit agents keep missing this class of bug." Valuable in-principle but requires a PR-review cadence to grow -- our claude-workflows repo is solo-authored with no external reviewers, so the input stream for catalogue entries is thin. |
+| PreCompact blocking (opt-in via env var) | Skipped | Upstream's PreCompact hook can now block compaction during a DRAFT plan so user can approve before losing mid-plan context. We already have `pre-compact.sh` + `post-compact-restore.sh` from their earlier adoption; upgrading to the blocking variant is possible but would need careful hook rewiring to avoid lock-out loops. Small win for the disruption cost; defer unless we hit the specific bug. |
+| `/permission-check` skill + `/less-permission-prompts` pointer | Skipped | We already use `fewer-permission-prompts` (built-in Claude Code skill) for the remediation side. The diagnostic side (`/permission-check`) is a nice-to-have but not worth another command slot. |
+| Honest-framing cleanup (v1.6.1) | Skipped as content, **adopted as a lens** | Upstream rewrote their docs where claims didn't match reality ("orchestrator is a daemon" when it was a pattern). For us, this is a *lens* to apply during our own README / CHANGELOG writing -- already covered by the new summary-parity rule. |
+| New skills: `audit-reproducibility`, `seven-pass-review`, `new-diagram`, `respond-to-referees`, `extract-tikz` expansion | Skipped | Heavier review modes (`seven-pass-review`), R-specific reproducibility (`audit-reproducibility`), Quarto-adjacent TikZ work (`new-diagram`, `extract-tikz`), and a manuscript-revision skill that overlaps with our `/revise-paper` (`respond-to-referees`). None are priority for our simpler setup. |
+| New rules: `tikz-measurement.md`, `tikz-prevention.md` | Skipped | TikZ quality-control rules (measurement-based diagnostics + prevention of common TikZ anti-patterns). Our `tikz-reviewer` agent covers the review side; the prevention rules are Quarto-adjacent. |
+| New R scripts, TikZ snippet templates, Preambles/header.tex, Bibliography_base.bib | Skipped | Template / scaffolding content for people starting fresh from the pedrohcgs template. Not relevant to our existing setup. |
+

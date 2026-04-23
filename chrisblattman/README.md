@@ -160,15 +160,32 @@ Source: `skills/tips-scout.md`, `skills/tips-curate.md`, `skills/tips-integrate.
 | Pattern | How | Notes |
 |---------|-----|-------|
 | Review-plan | New command `commands/review-plan.md` | 6-dimension plan stress test with fresh-context subagent review. Added structural econometrics/IO domain signals. Adapted to use Agent tool instead of Task tool. |
+| Session capture (`done` v1.3) | Rewritten `commands/session-log.md` + `commands/done.md` symlink alias | Absorbed working-artifacts persistence, approaches-rejected field, SESSLOG cross-references, handoff.md generation, project-level HANDOFF.md (with `project` arg), and pruning hygiene. Kept our existing per-project `session_logs/` structure (NOT Blattman's single global rolling file) and Myriad jobs / pending postprocess sections — both critical for our research/cluster workflow. Working artifacts persist to `session_logs/working-notes/`, not `~/Documents/working-notes/`. |
+| Auto-catchup on session start | New mod `claude-mods/auto-catchup/` | Closes the loop with our existing `/catchup` and the rewritten `/session-log`. SessionStart hook with `matcher: "startup"` instructs Claude to run `/catchup` before responding to the user's first message. Inspired by Blattman's `handoff.md` + SessionStart hook pattern, but uses our existing `/catchup` rather than a new handoff-loader script — `/catchup` already reads session logs + git/gh/Myriad state, so the hook just triggers it. Lives alongside `notify` and `spending-tracker` in claude-mods. |
 
 ## Adoption candidates
 
-Patterns worth considering for future import, roughly ordered by expected value:
+Patterns worth considering for future import, roughly ordered by expected value. Version numbers refer to the current upstream state at HEAD `6fc7871` (reviewed 2026-04-08).
 
-1. **Morning brief** — daily dashboard combining calendar + email + priorities. We have the MCPs; needs config files (email-policy, calendar-policy, goals.yaml) to be populated.
-2. **Email triage** — 14-phase inbox classification. Viable with our Gmail MCP. Needs config (triage-config, email-policy) but would save real time.
-3. **Check-in** — interactive chief-of-staff session. Depends on same config as morning brief + triage. Worth adopting together as a bundle.
-4. **Structured session capture** — enhance our `/session-log` with explicit decisions/open-questions/handoff structure. The handoff file (`~/.claude/handoff.md`) as next-session context is a clean idea.
-5. **Graceful degradation** — worth adopting as a pattern in our MCP-dependent commands (e.g., `/lit-review` with Zotero). Check availability, adapt, don't fail.
-6. **Voice pack template** — if we start doing more prose writing (papers, memos), the three-layer capture + testing protocol is the best-structured approach we've seen for voice consistency.
-7. **Goals/OKR tracking** — standalone it's just a YAML file, but it gains value when morning brief and checkin are adopted (goals feed into priority suggestions).
+1. **Morning brief** (`morning-brief` v1.5) — daily dashboard combining calendar + email + priorities. We have the MCPs; needs config files (email-policy, calendar-policy, goals.yaml) to be populated. Minor refresh since first review — edge-case/keyword fixes only.
+2. **Email triage** (`triage-inbox` v1.5) — 14-phase inbox classification. Viable with our Gmail MCP. Needs config (triage-config, email-policy) but would save real time. **v1.5 adds Phase 10.5: Student Reply Detection** with batch-confirm — for unseen emails passing skip-classification, searches 30-day history to avoid duplicate replies, routes by institutional `.edu` domain using keyword tables (office hours / advice / RA position). Directly relevant for an academic inbox. Also expands travel routing (host/property messages, rental cars, booking platforms).
+3. **Check-in** (`checkin` v1.4) — interactive chief-of-staff session. Depends on same config as morning brief + triage. Worth adopting together as a bundle. **v1.4 hardens Phase 0.5 triage** with an enforcement contract: the phase must produce counts from actual tool output before Phase 1 can start, with explicit "skipped (no-triage flag / auth unavailable)" sentinel messages to prevent the agent from fabricating triage numbers. Also adds `quick` and `tomorrow` skip flags.
+4. **Structured session capture** (`done` v1.3) — **ADOPTED 2026-04-08** as a rewrite of `commands/session-log.md` + `commands/done.md` symlink alias + new `claude-mods/auto-catchup/` SessionStart hook. See **Adopted** table below.
+5. **NEW: Post-Meeting Summary & Email** (`post-meeting` v1.0, 248 lines) — summarize a meeting transcript and draft a Gmail follow-up with structured decisions, action items grouped by person, next steps, and a 3-5 page detailed notes appendix organized by topic (not chronological). Reads project `.claude/CLAUDE.md` for team roster + transcripts folder. Fallback to Granola MCP if available. Recency-aware opener ("today's meeting"/"yesterday's"/"on Monday"). Sensitivity flag for funder/leadership-only calls. Emphasises thoroughness — meeting record as searchable historical context, not a brief. Directly usable for research meetings with RAs and coauthors once we set up per-project team rosters.
+6. **Graceful degradation** — worth adopting as a pattern in our MCP-dependent commands (e.g., `/lit-review` with Zotero). Check availability, adapt, don't fail.
+7. **Voice pack template** — if we start doing more prose writing (papers, memos), the three-layer capture + testing protocol is the best-structured approach we've seen for voice consistency.
+8. **Goals/OKR tracking** — standalone it's just a YAML file, but it gains value when morning brief and checkin are adopted (goals feed into priority suggestions).
+
+### Bundle dependencies
+
+The EA/inbox skills are interdependent — they share config files and the full value only emerges when adopted together:
+
+| Skill | email-policy.md | calendar-policy.md | goals.yaml | triage-config.md | project CLAUDE.md (team roster) |
+|---|---|---|---|---|---|
+| morning-brief | required | required | optional | via triage | — |
+| triage-inbox | required | — | — | required | — |
+| checkin | required | required | optional | via triage | — |
+| done | — | — | — | — | optional (for `project` arg) |
+| post-meeting | — | — | — | — | required (team roster) |
+
+Minimum viable adoption: **triage-inbox alone** needs only `email-policy.md` + `triage-config.md`. **done alone** needs nothing. **post-meeting alone** needs a project `.claude/CLAUDE.md` per project.
