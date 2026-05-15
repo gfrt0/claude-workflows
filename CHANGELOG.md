@@ -1,5 +1,43 @@
 # Changelog
 
+## 2026-05-15 — mattpocock review pass: declined; bump SHA to e74f006
+
+Seventh upstream review pass. 39 new commits since `fb3629d`. The repo was reorganized into `engineering/` / `productivity/` / `misc/` / `personal/` / `in-progress/` / `deprecated/` buckets, and the original skills we adopted earlier (`create-skill`, `notation-glossary`, `refactor-estimation`, `test-estimation`, `interview-me --grill`, `research-ideation --perspectives`, `revise-paper`) **no longer exist upstream** — Pocock has pivoted into developer-workflow primitives.
+
+### What's there now
+
+- **Engineering:** `prototype` (terminal apps + UI variations for state/UI design), `tdd` (general red-green-refactor with anti-horizontal-slice principle), `triage` + `to-prd` + `to-issues` (GitLab/GitHub issue workflow), `improve-codebase-architecture`, `grill-with-docs`, `diagnose`, `setup-matt-pocock-skills`, `zoom-out` (very close to ours)
+- **Productivity:** `handoff` (13-line minimal), `write-a-skill` (generic, less detailed than our `/create-skill`), `caveman`, `grill-me`
+- **In-progress:** `review` (two-axis Standards-vs-Spec parallel review), `writing-fragments`/`writing-beats`/`writing-shape` (book-writing pipeline)
+- **Misc:** `git-guardrails-claude-code`, `setup-pre-commit`, `migrate-to-shoehorn`, `scaffold-exercises`
+- **Personal:** `edit-article`, `obsidian-vault`
+- **Deprecated:** `design-an-interface`, `qa`, `request-refactor-plan`, `ubiquitous-language`
+
+### Skipped
+
+All 39 commits are app-dev / dev-team / teaching-workflow content with no natural fit for research economics. Specific declines:
+
+- **`prototype`** — designed for state-machine and UI exploration; we don't build apps
+- **`tdd`** — general TDD; `/test-estimation` (which we already adopted) covers our structural-estimator use case more precisely
+- **`review` (two-axis Standards / Spec)** — conceptually nice but assumes a PRD or issue as the spec source; research code rarely has one
+- **`triage`, `to-prd`, `to-issues`** — issue-tracker workflows; we don't use one
+- **`handoff`** — our `/session-log` + `handoff.md` + auto-catchup loop already covers this
+- **`write-a-skill`** — our `/create-skill` (141 lines) is more detailed and tuned to our command/agent distinction (vs his 117-line generic version)
+- **`caveman`, `grill-me`, `grill-with-docs`** — his teaching/grilling pedagogy
+- **`zoom-out`** — close to ours; only difference is adding `disable-model-invocation: true`, which we discussed for pedrohcgs and declined
+- **`setup-matt-pocock-skills`** — installer for his repo, not applicable
+- **`git-guardrails-claude-code`, `setup-pre-commit`, `migrate-to-shoehorn`, `scaffold-exercises`** — dev-team tooling
+- **`writing-fragments`/`writing-beats`/`writing-shape`** — book-writing pipeline (he's writing a book); irrelevant
+- **`edit-article`, `obsidian-vault`** — personal workflow
+
+### Observation
+
+The earlier mattpocock import (2026-03) gave us four useful skills (`create-skill`, `notation-glossary`, `refactor-estimation`, `test-estimation`) plus two updates (`interview-me --grill`, `research-ideation --perspectives`). Those originals are now gone from upstream — they're effectively forked-and-preserved on our side. The current upstream has drifted toward Pocock's day-job (app dev, issue triage, book writing), so future review passes will likely also yield no adoptions. Worth keeping the tracker entry for completeness but the expected ROI is low.
+
+Advanced mattpocock last-reviewed SHA to `e74f006` in top-level `README.md`. **All four tracked upstreams now bumped to 2026-05-15.**
+
+---
+
 ## 2026-05-15 — Adopt hsantanna88 design-checklists + paragraph-moves + R&R response templates
 
 Amends the earlier "declined wholesale" entry below — a real walk-through surfaced lift-worthy framework-agnostic content even though the MAS Evolution v2 pipeline frame stays out of scope.
