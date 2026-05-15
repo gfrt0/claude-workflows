@@ -1,5 +1,41 @@
 # Changelog
 
+## 2026-05-15 — hsantanna88 v4.3 + 26.05.x review pass: declined wholesale
+
+Sixth upstream review pass. 27 new commits since `65176f7`, ~40k insertions across 190 files. After full triage: **no adoptions**.
+
+### What changed upstream
+
+- **v4.3.0** — HTML report pipeline (819-line `generate_dashboard.py`, 1823-line `generate_html_report.py`) + guide site overhaul (Quarto)
+- **26.05.x (CalVer)** — MAS Evolution v2: full multi-agent system with `orchestrator`, `librarian`/`explorer`/`data-engineer`/`strategist`/`coder`/`writer`/`storyteller` worker agents each paired with a `*-critic`, plus `domain-referee` + `methods-referee` + `editor` for peer-review phase. New rules: `agents.md`, `content-invariants.md` (INV-1..22), `lifecycle.md`, `meta-governance.md`, `permissions.md`, `quality.md`, `revision.md`, `workflow.md`, `working-paper-format.md`, `html-dashboard.md`. New skills: `analyze`, `careful`, `checkpoint`, `dashboard`, `discover`, `freeze`, `new-project`, `revise`, `strategize`, `submit`, `talk`, `tools`, `write` — essentially every research lifecycle phase wrapped as a skill.
+- **`guide-writer` agent** — produces the marketing/docs site for the template repo
+- Skill rewrites — `writer-critic` shrank 212→62 lines, others similarly leaned out by deferring shared concerns to `content-invariants.md`
+
+### Why declined wholesale
+
+Every piece is load-bearing against the pipeline frame: the leaner agents reference `content-invariants.md`; the rules reference each other and `permissions.md`; the skills assume `quality_reports/` + `pipeline_state.json` directory layout; the dashboard assumes the project produced canonical outputs. There is no clean unit smaller than "adopt the whole template" — and adopting the whole template means restructuring our flatter agents-plus-commands setup into hsantanna's orchestrator-driven research-project template. That's not what this repo is. We use Claude Code per-project; hsantanna's clo-author *is* the project.
+
+Specific items we considered and explicitly declined:
+
+- **`/careful` skill (session-scoped destructive-command guard)** — looks small (65 lines) but requires a PreToolUse hook that reads `.claude/state/session-guards.json` and blocks Bash calls. Not standalone.
+- **`/dashboard` skill + `html-dashboard.md` rule** — generates a 10-section HTML dashboard tied to `quality_reports/` artifacts (overview, identification, literature, code, quality scores, plans, paper). Heavy and project-template-specific.
+- **`content-invariants.md` (INV-1..22)** — would create a third source of truth duplicating concerns already split across our agents + rules.
+- **`working-paper-format.md` rule** — a self-contained LaTeX preamble standard, but it overlaps with our existing `latex-general.md`.
+- **`guide-writer` agent** — writes the marketing site for their template; not applicable.
+- **MAS Evolution v2 pipeline (orchestrator + worker-critic pairs + permissions registry + lifecycle validation + revision protocol)** — incompatible with our flatter model where commands invoke 1-3 named agents directly.
+- **Leaner agent rewrites (writer-critic 212→62, others similar)** — leanness comes from deferring to `content-invariants.md`; can't lift without the rule.
+
+### Skill-by-skill verdict
+
+| hsantanna88 skill | Verdict |
+|---|---|
+| analyze, careful, checkpoint, dashboard, discover, freeze, new-project, revise, strategize, submit, talk, tools, write | Skip — pipeline-bound |
+| review (heavily expanded with templates: causal-audit, code-review-16, data-review-6, disposition-pool, literature-review-6, manuscript-review-8, talk-review-6, theory-review-4) | Skip — assumes their worker-critic dispatch and `quality_reports/` layout |
+
+Advanced hsantanna88 last-reviewed SHA to `d36c408` in top-level `README.md`. All four tracked upstreams now bumped to 2026-05-15.
+
+---
+
 ## 2026-05-15 — Adopt claudeblattman `/done` UX lifts + new `/council` skill; bump pedrohcgs + claudeblattman SHAs
 
 Fifth upstream review pass. Two adoptions from claudeblattman; nothing material from pedrohcgs v1.8.0 (reviewed and declined).
