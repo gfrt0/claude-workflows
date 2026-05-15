@@ -30,7 +30,12 @@ All in `Settings/rules/`, symlinked to `~/.claude/rules/`.
 |------|-------|-------------|
 | `julia-general.md` | `**/*.jl` | Style conventions, mutation notation, testing practices, WSL environment notes |
 | `julia-performance.md` | `**/*.jl` | Type stability, batched linear algebra, threading, profiling, allocation traps (lessons from BajariBenkardLevin.jl) |
+| `python-performance.md` | `**/*.py` | Allocation, memory layout, NumPy/SciPy/pandas idioms, numerical discipline, profiling, parallelism (added 2026-04-23) |
 | `latex-general.md` | `**/*.tex` | Subfiles layout, cross-refs via xr-hyper, Zotero/apacite bibliography, macro/theorem conventions, table/figure patterns |
+| `summary-parity.md` | `CHANGELOG.md`, `README.md`, `**/README.md` | Anti-whack-a-mole protocol for summary paragraphs (added 2026-04-23 from pedrohcgs v1.7.0) |
+| `journal-profiles.md` | sentinel (opted out of auto-load) | Per-journal review-culture calibration for `/review-paper --peer <journal>`. Read on demand by editor / methods-referee / paper-referee / theorist-critic agents and `/deep-audit`. |
+
+**Note on rules auto-load (verified 2026-05-15):** current Claude Code honors the `paths:` YAML frontmatter to decide which rule files to inject into a session's system reminder. Rules without `paths:` are loaded as global user instructions in every session. `journal-profiles.md` uses a never-matching sentinel path (`**/.journal-profiles-loadbearing-sentinel`) to opt out of global auto-injection while staying readable on demand — heavy unscoped injection was correlated with model refusals citing prompt-injection concerns.
 
 ## Commands
 
@@ -41,6 +46,7 @@ All in `Settings/commands/`, symlinked to `~/.claude/commands/`.
 | `commit` | Full branch-PR-merge cycle: review, commit, push, PR, merge |
 | `compile-latex` | 3-pass pdflatex + bibtex compilation for subfiles layout |
 | `context-status` | Session health: context usage, preservation hooks, cost tracking |
+| `council` | **New (claudeblattman).** Parallel critics + separate-context synthesis. Hard cap 5, single round, no debate. Modes: `--chef-skill` (skill/tool review, no persona files), `--type paper\|plan\|decision` (routes to existing agents) |
 | `create-lecture` | 6-phase gated workflow for building Beamer lectures from papers |
 | `create-skill` | **New (mattpocock).** Meta-skill for designing new commands/agents consistently |
 | `deep-audit` | 4-agent parallel audit of agents, commands, rules, hooks consistency |

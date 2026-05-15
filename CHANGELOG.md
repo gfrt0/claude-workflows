@@ -1,5 +1,65 @@
 # Changelog
 
+## 2026-05-15 — Adopt claudeblattman `/done` UX lifts + new `/council` skill; bump pedrohcgs + claudeblattman SHAs
+
+Fifth upstream review pass. Two adoptions from claudeblattman; nothing material from pedrohcgs v1.8.0 (reviewed and declined).
+
+### Adopted
+
+- **`~/.claude/commands/session-log.md`** — two lifts from claudeblattman's `/done` v2.4.2:
+  - **Auto-quick for Brief sessions** (<10 exchanges) — skips the context summary and working-artifacts scan automatically when no `quick` flag was passed. Saves 3-6 tool calls per Brief invocation. Does not auto-fire for Medium or Extended sessions.
+  - **Effort-steering preamble** — one-paragraph note that `/session-log` is a low-judgment, slot-filling skill; the model should extract facts and write outputs rather than re-analyse the session. Small token saver.
+- **`~/.claude/commands/council.md`** — new skill. Parallel critics with **synthesis in a separate, fresh-context Task dispatch**. Hard cap 5, single round, no debate. Four modes:
+  - `--chef-skill` — hardcoded 3-role panel (skill-engineer + UX-for-tools + non-expert-adoption) dispatched as `general-purpose` subagents with inline role-strings. No persona files needed. Use for reviewing our own commands/agents before merge.
+  - `--type paper` — routes to existing `paper-referee` + `methods-referee` + `writer-critic` (+ `domain-reviewer` if `--n 4`). Lighter than `/review-paper --peer <journal>` (no editor desk-review, no cross-artifact walk).
+  - `--type plan` — skeptic + pre-mortem + budget-hawk inline roles. Lighter parallel version of `/review-plan`.
+  - `--type decision` — skeptic + pre-mortem + chief-of-staff inline roles. Decision support / pre-mortem.
+
+  The load-bearing discipline is Phase 7 (separate synthesis dispatch): synthesis runs in a fresh-context Task call that reads raw critic outputs as input data, not as conversation tail. Inline-summarising would collapse the council back into hedged consensus.
+
+### Skipped (claudeblattman)
+
+- **`/done` v2.0+ CWD-precedence routing, divergence guard, atomic-write helper, OSC-0 terminal-title escapes, routing-audit CSV** — depend on `/start-task` + `active-subproject.json` infra and a multi-terminal admin workflow we don't have. Our per-project session logs sidestep the routing problem.
+- **`/done` deterministic prune helper + tiered cutoffs** — our cleanup *reports* old files rather than auto-deleting, so the silent-skip failure mode doesn't apply.
+- **`/pre-meeting-brief`, `/tips-bookmarks`, `/triage-inbox`** — admin/productivity workflow, not research.
+- **`/deep-research` + `/dr-synthesize`** — depend on Codex CLI + Gemini CLI + paste-loop UX we don't have.
+- **`proposal-critic-agent`** — Blattman-specific grant proposal voice.
+
+### Skipped (pedrohcgs v1.8.0 — entire release)
+
+Most of pedrohcgs's v1.8.0 is internal house-keeping plus political-science breadth for forkers starting fresh. After honest re-read:
+
+- **`/checkpoint` skill** — duplicates `/session-log` + `handoff.md` + the auto-catchup loop. The structured-vs-narrative split is artificial; our log already captures decisions, follow-ups, file pointers, and open questions.
+- **`/preregister` skill** — niche; revisit when next empirical paper hits the design-freeze stage.
+- **`audit-pet-peeves.md`** — catalogue of *his* Copilot review false-positives on his template repo (enumerative table drift, diff-prefix vs content collision). Our `/deep-audit` does 4-agent parallel consistency checking; these pet-peeves wouldn't transfer.
+- **`discipline-cards.md`** (econ + poli-sci) — only useful if we expand into poli-sci journals.
+- **`disable-model-invocation: true` discipline** — flag prevents the model from auto-firing a skill; our load-bearing skills (`commit`, `session-log`) are invoked explicitly anyway. Auto-firing `/done` at session-end is arguably a feature.
+- **Apr 2026 awareness additions** (/btw, /rewind, /clear, Monitor tool, /loop self-pacing, Computer Use) — awareness for his template's forkers; we already use these.
+
+Advanced pedrohcgs last-reviewed SHA to `e07d935` and claudeblattman to `03e743c` in top-level `README.md`. hsantanna88 review still pending (next pass).
+
+---
+
+## 2026-05-15 — Opt `journal-profiles.md` out of CC rules auto-load
+
+Diagnostic pass on "Claude refuses to follow rule files" and assorted prompt-injection flags surfaced after recent Claude Code updates. Inspection of a fresh session's system reminder showed CC honors the `paths:` YAML frontmatter we adopted from pedrohcgs/hsantanna88 to gate which rule files inject into context. Five of six rule files in `~/.claude/rules/` use `paths:` correctly and only fire when relevant file types are open. The sixth, `journal-profiles.md`, had no `paths:` field and was being injected as top-priority user instructions into every session — hundreds of lines of journal-review imperatives loaded regardless of task. Heavy unscoped injection of imperative content is the most plausible refusal trigger.
+
+### Adopted
+
+- **`~/.claude/rules/journal-profiles.md`** — prepended a never-matching `paths:` sentinel (`**/.journal-profiles-loadbearing-sentinel`) to opt the file out of global auto-load. Agents that need the profiles (`editor.md`, `methods-referee.md`, `paper-referee.md`, `theorist-critic.md`, `commands/deep-audit.md`) already `Read` the file by absolute path, so review pipelines work unchanged.
+- **`baseline.md`** — refreshed the rules table to include rule files added since the 2026-03-17 snapshot and documented current CC's `paths:` auto-load behavior.
+
+### Diagnosed but deferred
+
+- **`auto-catchup.sh`** SessionStart hook still emits imperative output ("**Startup task:** run /catchup..."). The matcher is already set to `disabled-startup` (non-matching), so the hook is inert. Re-enabling would require rewriting the trailing heredocs to state-only ("**Pending Myriad jobs detected in recent session logs**") before flipping the matcher back to `startup`.
+- **`julia-general.md`** could fold into `julia-performance.md`; both auto-load correctly on `**/*.jl`, no urgency.
+
+### Verification
+
+Fresh session in a non-paper directory should no longer show the `Contents of .../rules/journal-profiles.md` block in the system reminder. Scoped rules continue to fire when their `paths:` patterns match. Review pipelines untested in this pass — confirm next time `/review-paper --peer <journal>` is invoked that editor and methods-referee headers still read "Calibrated to: [Journal]".
+
+---
+
 ## 2026-04-23 — Adopt pedrohcgs v1.7.0 summary-parity rule
 
 Fourth pass today. Light adoption from pedrohcgs's ~50 new commits since the last review -- most upstream activity is template-level scaffolding for forkers starting fresh, which doesn't apply to our existing setup.

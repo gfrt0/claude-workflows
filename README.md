@@ -19,10 +19,10 @@ Last-reviewed upstream HEAD for each tracked repo. When checking for new upstrea
 
 | Repo | Upstream | Last-reviewed SHA | Reviewed on |
 |---|---|---|---|
-| pedrohcgs/claude-code-my-workflow | [link](https://github.com/pedrohcgs/claude-code-my-workflow) | `d6ce66b` | 2026-04-23 |
+| pedrohcgs/claude-code-my-workflow | [link](https://github.com/pedrohcgs/claude-code-my-workflow) | `e07d935` | 2026-05-15 |
 | hsantanna88/clo-author | [link](https://github.com/hsantanna88/clo-author) | `65176f7` | 2026-04-23 |
 | mattpocock/skills | [link](https://github.com/mattpocock/skills) | `fb3629d` | 2026-04-23 |
-| chrisblattman/claudeblattman | [link](https://github.com/chrisblattman/claudeblattman) | `644a5bd` | 2026-04-23 |
+| chrisblattman/claudeblattman | [link](https://github.com/chrisblattman/claudeblattman) | `03e743c` | 2026-05-15 |
 
 ## Own changes
 
