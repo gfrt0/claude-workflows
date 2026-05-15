@@ -82,6 +82,24 @@ All in `Settings/hooks/`, individual files symlinked into `~/.claude/`.
 | `pre-compact.sh` | PreCompact | Snapshots git state + active plan + next task to JSON before compaction |
 | `post-compact-restore.sh` | SessionStart (compact\|resume) | Restores context from pre-compact snapshot, prints markdown summary |
 
+## References (on-demand)
+
+`Settings/references/`, symlinked to `~/.claude/references/`. Not auto-loaded; consulted on demand by agents and skills.
+
+| Directory | Contents |
+|-----------|---------|
+| `design-checklists/` | Identification checklists for DiD, IV, RDD, event-study, structural, descriptive designs. Lifted from hsantanna88/clo-author 26.05.x (2026-05-15). Consulted by `paper-referee`, `methods-referee`, `/review-paper`, `/research-ideation`, `/interview-me`, `/review-plan`. |
+
+## Templates
+
+`Settings/templates/`, symlinked to `~/.claude/templates/`. Scaffolds for `/revise-paper`.
+
+| File | What it scaffolds |
+|------|-------------------|
+| `response-letter.tex` | LaTeX response-to-referees with colour-coded `\refereecomment{}` / `\response{}` macros |
+| `response-tracker.md` | Markdown table tracking comment status (addressed/partial/disagree), revised-paper location, commit hash |
+| `diplomatic-disagreement.md` | Phrasings for pushing back on referees |
+
 ## Settings
 
 `settings.json` — symlinked from Dropbox:

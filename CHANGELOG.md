@@ -1,8 +1,41 @@
 # Changelog
 
-## 2026-05-15 — hsantanna88 v4.3 + 26.05.x review pass: declined wholesale
+## 2026-05-15 — Adopt hsantanna88 design-checklists + paragraph-moves + R&R response templates
 
-Sixth upstream review pass. 27 new commits since `65176f7`, ~40k insertions across 190 files. After full triage: **no adoptions**.
+Amends the earlier "declined wholesale" entry below — a real walk-through surfaced lift-worthy framework-agnostic content even though the MAS Evolution v2 pipeline frame stays out of scope.
+
+### Adopted
+
+- **`~/.claude/references/design-checklists/`** (new directory; 6 files + README) — identification checklists for DiD, IV, RDD, event-study, structural, descriptive designs. Pure content; no pipeline assumptions. Not auto-loaded — sentinel directory consulted on demand by `paper-referee`, `methods-referee`, and the `/review-paper`, `/research-ideation`, `/interview-me`, `/review-plan` skills. DiD checklist covers estimator selection (Callaway-Sant'Anna, Sun-Abraham, Borusyak-Jaravel-Spiess, dCDH, Gardner) + parallel-trends + anticipation + SUTVA + Bacon decomposition. IV covers first-stage F + effective F (Montiel Olea-Pflueger), exclusion/relevance/monotonicity, LATE characterization, Anderson-Rubin / CLR for weak instruments.
+- **`~/.claude/rules/latex-general.md`** — added a "Paragraph moves" section folding hsantanna's 7-paragraph-type vocabulary (motivation / identification preview / result statement / literature positioning / mechanism / robustness narration / qualification) plus sentence-level reinforcements. Complements the existing "Writing style: avoid AI patterns" section.
+- **`~/.claude/templates/`** (new directory; 3 files) — R&R scaffolds: `response-letter.tex` (colour-coded `\refereecomment{}` / `\response{}` macros), `response-tracker.md` (per-comment status table), `diplomatic-disagreement.md` (pushback phrasings).
+- **`~/.claude/commands/revise-paper.md`** — added a pointer to the three R&R templates.
+- **`~/.claude/agents/paper-referee.md`, `methods-referee.md`** — added one-line pointers to the design-checklists for on-demand consultation.
+
+### Skipped after walk-through
+
+Items reviewed in detail and explicitly declined as pipeline-bound or duplicating existing coverage:
+
+- **`/careful` + `/freeze` skills + `session-guard.py` hook** — useful pattern but the skills only toggle JSON state; enforcement requires installing the PreToolUse hook. Self-contained trio, but the install cost outweighs benefit for our workflow — we don't routinely work on critical branches where the guard would pay off.
+- **`/dashboard` + `html-dashboard.md` rule** — heavy HTML project dashboard tied to `quality_reports/` directory layout. User: "would require substantial buy-in."
+- **`pap-templates/` (osf, egap, aea-rct)** — preregistration templates; deferred (overlaps with pedrohcgs's `/preregister` which we already deferred).
+- **`strategy-memo.md`, `theory-memo.md`, `robustness-plan.md`, `pre-strategy-report.md`, `decision-record.md`** — bake in pipeline assumptions about phase artefacts.
+- **`review/templates/*` (causal-audit-4-phases, code-review-16-categories, manuscript-review-8-categories, etc.)** — rubrics for their worker-critic dispatch system; not transferable as standalone references.
+- **`submit/audit-10-checks.md`** — top-half useful (replication-package checks) but bottom half references `INV-*` invariants we don't have; partial-lift not worth the editorial effort.
+- **`write/templates/*` (section-templates, claim-source-map, cleanup-patterns, drafting-gates, style-extraction-protocol)** — tied to writer + verifier specifics.
+- **Modified worker-critic agents** — leaner rewrites (writer-critic 212→62 lines etc.) defer shared concerns to `content-invariants.md`; can't lift without the rule.
+- **`html-dashboard.md`, `lifecycle.md`, `permissions.md` rules + modified `agents.md`, `content-invariants.md`, `logging.md`, `meta-governance.md`, `quality.md`, `workflow.md`** — all pipeline-bound.
+- **`guide-writer` agent** — produces the marketing site for their template repo.
+
+Advanced hsantanna88 last-reviewed SHA to `d36c408` in top-level `README.md`. All four tracked upstreams now bumped to 2026-05-15.
+
+---
+
+## 2026-05-15 — hsantanna88 v4.3 + 26.05.x review pass: premature decline (superseded)
+
+**Superseded by the entry above.** The original "declined wholesale" verdict was premature — I jumped to it without walking through the items with the user. The walk-through surfaced lift-worthy content (design-checklists, paragraph-moves, R&R templates); see the corrected entry above.
+
+Sixth upstream review pass. 27 new commits since `65176f7`, ~40k insertions across 190 files. After full triage: **no adoptions** (this was wrong).
 
 ### What changed upstream
 
