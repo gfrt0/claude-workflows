@@ -1,6 +1,48 @@
 # Changelog
 
-## 2026-05-15 — mattpocock review pass: declined; bump SHA to e74f006
+## 2026-05-15 — Adopt mattpocock productivity skills + tdd; consolidate interview-me + tdd; bump SHA to e74f006
+
+Amends the earlier "declined" verdict below — a real walk-through with the user surfaced four lift-worthy patterns, plus two consolidations of our own skills.
+
+### Adopted (from mattpocock)
+
+- **`~/.claude/commands/caveman.md`** (new) — ultra-compressed communication mode (~75% token reduction). Drops articles, filler, pleasantries; technical substance preserved verbatim. Persistent across turns once triggered. Auto-suspends for security warnings and irreversible actions. Tuned with our research-econ abbreviations (est, IV, DiD, RDD, SE, FE, MC, MLE/MoM/GMM, etc.).
+- **`~/.claude/commands/obsidian-vault.md`** (new, adapted) — search, create, link, and organise notes in the user's zettelkasten at `/mnt/d/dropbox (personal)/zettelkasten/`. Adapted to prefer the `obsidian` MCP server tools (`mcp__obsidian__*`) over raw `find`/`grep` since the user has the MCP wired. Conventions: Title Case filenames, mostly flat (no folder hierarchies), wikilinks-only organisation, index notes for aggregation.
+- **`~/.claude/commands/tdd.md`** (new) — general-purpose TDD with vertical-slice tracer bullets, integration-style tests, mock-at-boundaries discipline, Ousterhout deep-modules principle. Consolidates mattpocock's tdd + tests + mocking + deep-modules + interface-design + refactoring (5 sub-files) into a single flat command.
+
+### Consolidations (our own restructure, prompted by the adoption)
+
+- **`/grill-me` → folded into `/interview-me --plan` mode.** Mattpocock's `grill-me` is "walk an existing plan's decision tree until shared understanding is reached"; our `/interview-me` was "formalise a vague idea into a spec". Same conversational engine, different input. Now `/interview-me` has two modes: default (idea → spec) and `--plan` (walk existing plan tree); the `--grill` flag still adds adversarial tone in either mode.
+- **`/test-estimation` → folded into `/tdd --estimator`.** Same RGR loop, but `--estimator` activates the structural-estimator specialisation: known-solution tests on degenerate cases, Monte Carlo parameter recovery, gradient verification against finite-differences, regression snapshots. Folding deduplicates the RGR principles and keeps the specialist-vs-general distinction visible via a flag rather than a separate file.
+
+Net change to our commands surface: **+3 new, –2 removed** (grill-me never reached this state outside this session; test-estimation existed since the earlier mattpocock import). Net: +1 command (tdd general-purpose), +1 command (caveman), +1 command (obsidian-vault). Interview-me grows a mode; tdd absorbs test-estimation.
+
+### Skipped (mattpocock, after walk-through)
+
+Items reviewed in detail and explicitly declined:
+
+- **`prototype`** — terminal-app / UI-variations for state-machine and design exploration; we don't build apps
+- **`review` (in-progress, two-axis Standards/Spec)** — conceptually nice but assumes a PRD/issue as the spec source; research code rarely has one
+- **`triage`, `to-prd`, `to-issues`** — issue-tracker workflows; we don't use one
+- **`handoff`** — 13-line minimal version; our `/session-log` + `handoff.md` + auto-catchup loop is strictly more capable
+- **`write-a-skill`** — 117 lines; our `/create-skill` (141 lines, command/agent-aware) is more capable
+- **`grill-me` standalone** — consolidated into `/interview-me --plan` instead (see above)
+- **`caveman` as a separate file** — kept as `/caveman` rather than rolling into another skill, since the persistence rule (active every response once triggered) makes it categorically different from a one-shot mode
+- **`zoom-out`** — our existing version is close enough; only difference is `disable-model-invocation: true`, declined for our flat-file convention
+- **`improve-codebase-architecture`** — tied to his glossary discipline (CONTEXT.md / LANGUAGE.md / ADRs) we don't have
+- **`grill-with-docs`, `diagnose`, `setup-matt-pocock-skills`** — installer / teaching / glossary-bound
+- **`caveman`'s, `grill-me`'s, `handoff`'s peers in productivity/** (i.e. nothing else novel there)
+- **`writing-fragments`, `writing-beats`, `writing-shape`** — book-writing pipeline, irrelevant
+- **`git-guardrails-claude-code`, `setup-pre-commit`, `migrate-to-shoehorn`, `scaffold-exercises`** — dev-team tooling
+- **`edit-article`** — personal workflow
+
+Advanced mattpocock last-reviewed SHA to `e74f006` in top-level `README.md`. **All four tracked upstreams now bumped to 2026-05-15.**
+
+---
+
+## 2026-05-15 — mattpocock review pass: premature decline (superseded)
+
+**Superseded by the entry above.** The original "declined" verdict was premature — I jumped to it without walking through the items with the user. The walk-through surfaced four adoptions (caveman, obsidian-vault, tdd, plus the `/interview-me --plan` consolidation).
 
 Seventh upstream review pass. 39 new commits since `fb3629d`. The repo was reorganized into `engineering/` / `productivity/` / `misc/` / `personal/` / `in-progress/` / `deprecated/` buckets, and the original skills we adopted earlier (`create-skill`, `notation-glossary`, `refactor-estimation`, `test-estimation`, `interview-me --grill`, `research-ideation --perspectives`, `revise-paper`) **no longer exist upstream** — Pocock has pivoted into developer-workflow primitives.
 

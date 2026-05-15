@@ -45,17 +45,19 @@ All in `Settings/commands/`, symlinked to `~/.claude/commands/`.
 |---------|-------------|
 | `commit` | Full branch-PR-merge cycle: review, commit, push, PR, merge |
 | `compile-latex` | 3-pass pdflatex + bibtex compilation for subfiles layout |
+| `caveman` | **New (mattpocock).** Ultra-compressed communication mode (~75% token reduction). Drops articles/filler/pleasantries; technical substance preserved. Persistent across turns once triggered. Auto-suspends for security warnings and irreversible actions. |
 | `context-status` | Session health: context usage, preservation hooks, cost tracking |
 | `council` | **New (claudeblattman).** Parallel critics + separate-context synthesis. Hard cap 5, single round, no debate. Modes: `--chef-skill` (skill/tool review, no persona files), `--type paper\|plan\|decision` (routes to existing agents) |
 | `create-lecture` | 6-phase gated workflow for building Beamer lectures from papers |
 | `create-skill` | **New (mattpocock).** Meta-skill for designing new commands/agents consistently |
 | `deep-audit` | 4-agent parallel audit of agents, commands, rules, hooks consistency |
 | `devils-advocate` | 5-7 pedagogical challenges across 7 categories |
-| `interview-me` | Conversational interview to formalise research ideas into specifications. **Updated (mattpocock):** `--grill` flag for adversarial mode |
+| `interview-me` | One-question-at-a-time structured interview. Default mode formalises a vague research idea into a Research Spec + Requirements Spec. **`--plan` mode (folds in mattpocock's `grill-me`):** walk an existing plan's decision tree to reach shared understanding. **`--grill` flag:** adversarial tone in either mode |
 | `learn` | Extract reusable knowledge into a new command file |
 | `lit-review` | Structured literature search with Zotero MCP, gap identification, BibTeX extraction |
 | `new-research-project` | Scaffolds LaTeX project: directories, preamble, Zotero bib symlink, main doc with subfiles, README, .gitignore |
 | `notation-glossary` | **New (mattpocock).** Scan `.tex` for notation definitions, flag ambiguities, produce structured glossary |
+| `obsidian-vault` | **New (mattpocock, adapted).** Search/create/link notes in the zettelkasten vault at `/mnt/d/dropbox (personal)/zettelkasten/`. Uses the `obsidian` MCP server (mcp-vault) over raw grep/find. Conventions: title case, mostly flat, wikilinks-only organisation, index notes |
 | `pedagogy-review` | Wrapper to pedagogy-reviewer agent |
 | `proofread` | Wrapper to proofreader agent |
 | `refactor-estimation` | **New (mattpocock).** Diagnose and fix architectural problems in estimation code (deep modules, separation of concerns) |
@@ -66,7 +68,7 @@ All in `Settings/commands/`, symlinked to `~/.claude/commands/`.
 | `session-log` | On-demand session log: what was done, key decisions, open questions |
 | `setup-overleaf-sync` | Configures GitHub Actions workflow for bidirectional GitHub-Overleaf sync |
 | `slide-excellence` | Multi-agent review: visual + pedagogy + proofreading + TikZ + substance |
-| `test-estimation` | **New (mattpocock).** TDD for structural estimators: known-solution, Monte Carlo recovery, gradient checks, snapshots |
+| `tdd` | **New (mattpocock) + folds in prior `test-estimation`.** General-purpose TDD with vertical-slice tracer bullets, integration-style tests, mock-at-boundaries, Ousterhout deep-modules. **`--estimator` flag** activates the structural-estimator specialisation (known-solution, Monte Carlo recovery, gradient verification, regression snapshots) |
 | `validate-bib` | Cross-reference citations against Zotero bibliography |
 | `visual-audit` | Wrapper to slide-auditor agent |
 
