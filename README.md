@@ -12,6 +12,7 @@ See [baseline.md](baseline.md) for a snapshot of our current setup.
 | Hugo Sant'Anna | hugosantanna (was hsantanna88) | 2026-03 | [hsantanna88/](hsantanna88/) | v2: worker-critic, humanizer, quality gates. v3: editor agent, journal profiles, methods-referee, peer review modes |
 | Chris Blattman | chrisblattman | 2026-03 | [chrisblattman/](chrisblattman/) | Admin/productivity workflow: 22 skills, email triage, daily brief, voice pack, review-plan |
 | Matt Pocock | mattpocock | 2026-03 | [mattpocock/](mattpocock/) | 17 dev skills: TDD, architecture, PRDs, issue triage; 7 patterns adopted |
+| Jin-Guo Liu | QuantumBFS | 2026-05 | [QuantumBFS/](QuantumBFS/) | sci-brain research-brainstorming plugin (11 skills); borrowed persistence, literature grounding, multi-strategy search into lit-review/research-ideation/interview-me |
 
 ## Upstream tracking
 
@@ -23,6 +24,7 @@ Last-reviewed upstream HEAD for each tracked repo. When checking for new upstrea
 | hsantanna88/clo-author | [link](https://github.com/hsantanna88/clo-author) | `d36c408` | 2026-05-15 |
 | mattpocock/skills | [link](https://github.com/mattpocock/skills) | `e74f006` | 2026-05-15 |
 | chrisblattman/claudeblattman | [link](https://github.com/chrisblattman/claudeblattman) | `03e743c` | 2026-05-15 |
+| QuantumBFS/sci-brain | [link](https://github.com/QuantumBFS/sci-brain) | `3b5ad79` | 2026-05-28 |
 
 ## Own changes
 

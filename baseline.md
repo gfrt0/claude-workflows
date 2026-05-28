@@ -52,16 +52,16 @@ All in `Settings/commands/`, symlinked to `~/.claude/commands/`.
 | `create-skill` | **New (mattpocock).** Meta-skill for designing new commands/agents consistently |
 | `deep-audit` | 4-agent parallel audit of agents, commands, rules, hooks consistency |
 | `devils-advocate` | 5-7 pedagogical challenges across 7 categories |
-| `interview-me` | One-question-at-a-time structured interview. Default mode formalises a vague research idea into a Research Spec + Requirements Spec. **`--plan` mode (folds in mattpocock's `grill-me`):** walk an existing plan's decision tree to reach shared understanding. **`--grill` flag:** adversarial tone in either mode |
+| `interview-me` | One-question-at-a-time structured interview. Default mode formalises a vague research idea into a Research Spec + Requirements Spec. **`--plan` mode (folds in mattpocock's `grill-me`):** walk an existing plan's decision tree to reach shared understanding. **`--grill` flag:** adversarial tone in either mode. **Updated (QuantumBFS):** reads profile + prior specs at startup, append-only session log (interruption-safe), Phase 6 verifies the gap via `/lit-review` instead of asserting novelty from memory |
 | `learn` | Extract reusable knowledge into a new command file |
-| `lit-review` | Structured literature search with Zotero MCP, gap identification, BibTeX extraction |
+| `lit-review` | Structured literature search with Zotero MCP, gap identification, BibTeX extraction. **Updated (QuantumBFS):** `--deep` flag runs parallel multi-strategy search (landscape/adjacent/cross-vocabulary/cross-method/historical), dedupe-merged; callable as a grounding subroutine by ideation/interview |
 | `new-research-project` | Scaffolds LaTeX project: directories, preamble, Zotero bib symlink, main doc with subfiles, README, .gitignore |
 | `notation-glossary` | **New (mattpocock).** Scan `.tex` for notation definitions, flag ambiguities, produce structured glossary |
 | `obsidian-vault` | **New (mattpocock, adapted).** Search/create/link notes in the zettelkasten vault at `/mnt/d/dropbox (personal)/zettelkasten/`. Uses the `obsidian` MCP server (mcp-vault) over raw grep/find. Conventions: title case, mostly flat, wikilinks-only organisation, index notes |
 | `pedagogy-review` | Wrapper to pedagogy-reviewer agent |
 | `proofread` | Wrapper to proofreader agent |
 | `refactor-estimation` | **New (mattpocock).** Diagnose and fix architectural problems in estimation code (deep modules, separation of concerns) |
-| `research-ideation` | Generate research questions with identification strategies. **Updated (mattpocock):** `--perspectives` flag for 3-agent parallel ideation |
+| `research-ideation` | Generate research questions with identification strategies. **Updated (mattpocock):** `--perspectives` flag for 3-agent parallel ideation. **Updated (QuantumBFS):** Step 0 reads profile + prior reports for continuity, grounds every citation via `/lit-review` (never from memory) with "too clean → check prior art" reflex, staged presentation (one idea → gauge → alternatives) instead of menu dump |
 | `review-paper` | Multi-agent manuscript review: paper-referee + writer-critic in parallel, then synthesis |
 | `review-plan` | Stress-test a plan with structured expert critique and optional web research |
 | `revise-paper` | **New (mattpocock).** Execute manuscript revisions from a review report, with LaTeX-aware editing |

@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-05-28 — Track QuantumBFS/sci-brain; borrow persistence, literature grounding, interaction craft
+
+First review of Jin-Guo Liu's [`sci-brain`](https://github.com/QuantumBFS/sci-brain) (research-brainstorming plugin, physics domain). Pinned upstream at HEAD `3b5ad79`. New tracking dir [`QuantumBFS/`](QuantumBFS/README.md). Three patterns borrowed into existing skills (the skill files live in `~/.claude/commands/`, Dropbox-synced, not under git — this repo records what was taken and from which SHA).
+
+### Adopted (into existing skills)
+
+- **`/lit-review`** — `--deep` flag runs parallel multi-strategy search (landscape / adjacent subfield / cross-vocabulary / cross-method / historical lineage), deduped and merged. Trimmed from sci-brain's 7 strategies to 5 econ-relevant ones (dropped CS-flavored "negative results" / "benchmarks & datasets"). Added a "callable as a grounding subroutine" section so other skills reuse it with the anti-fabrication rule enforced. Default single-pass behavior unchanged.
+- **`/research-ideation`** — Step 0 reads durable profile (CLAUDE.md/memory) + prior `quality_reports/` for cross-session continuity; Step 5 grounds every citation via `/lit-review` (never from memory) plus a "too clean → check prior art" reflex; Step 7 stages the presentation (lead with best-fit idea, gauge reaction, then `AskUserQuestion`) instead of dumping all questions. Frontmatter gained AskUserQuestion / WebSearch / WebFetch / Zotero tools.
+- **`/interview-me`** — "Before You Start" section reads profile + prior specs and opens an append-only session log (written before each question, so an interrupted interview isn't lost); Phase 6 verifies the contribution gap via `/lit-review` rather than asserting novelty from memory. Frontmatter gained Grep / Glob / WebSearch / WebFetch / Zotero tools.
+
+### Skipped (sci-brain)
+
+- **Named-advisor personas + `incarnate` / `soul-extraction` pipeline** — overlaps our `/council` and `research-ideation --perspectives`; distilling a scientist's "soul" from chat logs is high-maintenance for marginal gain.
+- **`edge-tts` advisor audio** — out of scope.
+- **The 360-line `ideas` mega-skill** — we keep ideation (one-shot report) and interview (turn-by-turn) as separate skills rather than one conversational monolith.
+- **`download-ref` / `researchstyle` on-disk knowledge-base machinery (`.knowledge/`, SciHub fallback)** — we already use Zotero MCP + project `.bib`.
+
 ## 2026-05-15 — Adopt mattpocock productivity skills + tdd; consolidate interview-me + tdd; bump SHA to e74f006
 
 Amends the earlier "declined" verdict below — a real walk-through with the user surfaced four lift-worthy patterns, plus two consolidations of our own skills.
