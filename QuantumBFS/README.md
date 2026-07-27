@@ -62,3 +62,33 @@ The skill files themselves live in `~/.claude/commands/` (Dropbox-synced, not un
 - Whether `survey`'s strategy set evolves (we trimmed to 5 econ-relevant strategies; upstream has 7).
 - Whether the advisor pipeline matures into something worth reconsidering.
 - Layout churn: upstream broke its on-disk format at v0.3 (`<project>/.knowledge/`); expect more.
+
+---
+
+## v0.3.1 review pass (2026-07-27, `3b5ad79..df5a384`)
+
+35 commits. Upstream's big addition is the **autoresearch** skill family — a 4-stage gated pipeline (`topics` → `db` → `validator` → `run`) that runs batches of attempts in git worktrees and scores them with a machine validator — plus `flow`, `figure-taste`, `paper-reviewer`, `survey-writer`, and `slide-writer`.
+
+### Adopted
+
+| Upstream | Landed as |
+|---|---|
+| `figure-taste` | New `/figure-taste`, adapted from matplotlib/Typst/SVG rendering to `pdftoppm` over PDF, Beamer frames, and TikZ standalone |
+| `flow` | New `/flow`, near-faithful; journal path moved to `quality_reports/`, KB grounding re-pointed at `/lit-review` and prior reports |
+| `paper-reviewer`'s figure rules | `writer-critic` agent — orphan exhibits, undiscussed salient features, caption sufficiency, reference direction |
+
+**`figure-taste` closes a real hole.** Our `slide-auditor` and `tikz-reviewer` are `Read, Grep, Glob` agents: they have never seen a compiled frame, only source. This is the first reviewer in our set that renders the artifact and looks at it, which is also why it gates on display context — text size and resolution are unjudgeable without knowing whether the target is a 16:9 slide or a journal column.
+
+**`flow` fills a gap rather than overlapping one.** `/interview-me` elicits the user's decisions; `/research-ideation` opens a space; `/council` polls opinions. Nothing we had throws a relentless solver at one stuck target and *learns from its dead ends*. The CDCL framing earns its keep through the notes: even an EXHAUSTED run delivers a map of what does not work.
+
+### Skipped
+
+- **The `autoresearch` family (5 skills).** Declined as too domain-specific, on the same criterion that ruled out pedrohcgs's DiD stack. Its premise is that a **validator, not a human, decides whether an attempt succeeded** — it wants a sealed gitignored holdout, a Docker-canonical strict environment, a `validate` CLI with negative controls, and batches of ten attempts scored under a hard time limit. That works for CSS-code decoders and tensor-network contraction, where correctness is machine-checkable. No empirical-economics result can be scored that way; we would never clear the validator gate at stage 3.
+- **`survey-writer`** — sits on the `.knowledge/` + `download-ref` KB pipeline we declined in the 2026-05 pass, and overlaps `/lit-review`.
+- **`paper-reviewer` as a whole skill** — overlaps `/review-paper`; only its figure rules were worth taking.
+- **`slide-writer`** — Typst + Touying, with a 300-line gadget zoo and five palettes. We are on Beamer.
+
+### What to watch for on the next review
+
+- Whether `autoresearch` generalises past machine-checkable domains. If a future stage accepted a *human* gate on attempt quality, the loop structure would become interesting for simulation work.
+- `figure-taste`'s rubric is stable at 18 rules with deliberate numbering gaps (S4, S6, S10 reserved for axes-with-units, honest-axes, show-uncertainty). Worth taking those three if upstream fills them — honest-axes especially.

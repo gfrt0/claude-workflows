@@ -189,3 +189,39 @@ The EA/inbox skills are interdependent — they share config files and the full 
 | post-meeting | — | — | — | — | required (team roster) |
 
 Minimum viable adoption: **triage-inbox alone** needs only `email-policy.md` + `triage-config.md`. **done alone** needs nothing. **post-meeting alone** needs a project `.claude/CLAUDE.md` per project.
+
+---
+
+## June review pass (2026-07-27, `03e743c..12e14d4`)
+
+**History caveat first.** The nominal diff is 176 commits, but upstream rewrote history: commits dated February–April resurface against our old SHA despite predating our last review. The genuinely new work is **16 commits, 10–14 June**. When reviewing this repo, filter by date, not by the SHA range.
+
+Roughly 85% of that window is the **public starter-kit plugin** — a distributable onboarding kit (first-run pages, terminal-free install, cross-platform setup, a sanitization canary, `public-manifest.json`, `emit-public.sh`) plus Codex and Gemini CLI wrapper scripts, and public trims of `/council`, `/done`, `/prompt`, `/review-plan`. We already run the private originals of those skills and do not run either external CLI, so none of it applies.
+
+### Adopted
+
+| Upstream | Landed in |
+|---|---|
+| `deep-research` v4 hollow-arm detection | `/lit-review` — grounding gate on `--deep` workers and on the grounding-subroutine contract |
+| `council-synthesis.md` cross-critique | `/council` — every synthesis branch closes on "what did all N critics miss?" |
+
+**The hollow-arm gate is the find of this pass.** Blattman's observed failure: a Gemini research arm returns fluent, well-organised, **zero-citation** prose — pure training-data synthesis — that passes a naive exit-code check, intermittently, at roughly 1-in-3 runs on an install where search demonstrably works. He instruments it by counting web-search calls and URLs rather than trusting a token counter, keeps the output but stamps it `quality_note: synthesis-only`, and left a `LOAD-BEARING — do not remove` comment on the gate because "search works" kept tempting him to delete it.
+
+We had the same hole. `/lit-review --deep` spawns one worker per strategy and merges their reports; the skill *instructed* against fabrication in three places and *checked* nowhere. A worker that recalled five plausible titles from memory was indistinguishable from one that searched — and the dedupe step, merging on DOI-or-title similarity while keeping "the richer description", was exactly the operation that would launder a fabricated title into a real paper's record. The general lesson is worth stating plainly: **an instruction to a subagent is not a control, and this failure mode is specifically the one that defeats instructions.**
+
+The **cross-critique** is a one-question addition with unusual leverage: convergent blind spots are invisible to every mechanism that measures agreement. It pairs with the concern-frequency table taken from pedrohcgs the same day — frequency measures what many critics said; cross-critique asks what none of them did.
+
+### Skipped
+
+- **The starter-kit plugin in full** — public onboarding packaging.
+- **Codex / Gemini wrappers, `engines-contract.md`, quota tripwire, promo-expiry warning** — multi-engine operational hardening for CLIs we do not run.
+- **`prompting-guide.md`** — generic Anthropic best-practice material.
+- **Preview-by-default on `triage-inbox` / `announcement-digest`** — public-template safety for skills we do not run.
+- **Composite scoring + top-K-with-deferred-detail.** Reviewed, set aside. The reasoning is sound — additive `mean − 0.1 × blockers` avoids multiplicative penalties that kill adventurous items, and "a council RANKS, it does not DISMISS" is a good rule — but our `/council` has no scoring at all, so this would mean *introducing* scoring, not improving it.
+- **Surface-and-ask over silent `mkdir`** (a missing parent dir usually means a stale route, not a new project). Noted for `/new-research-project`; not applied.
+
+### What to watch for on the next review
+
+- Whether the private skills diverge further from their public trims — the starter-kit copies are now a lagging fork, so **read `skills/`, not `plugins/starter-kit/skills/`**, when checking for real changes.
+- More hollow-arm-style instrumentation: he is the only tracked author running multi-engine dispatch in anger, and that is where verification-of-delegation lessons come from.
+- Upstream activity stopped 14 June. If the next pass finds nothing, consider dropping the review cadence to annual.

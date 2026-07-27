@@ -1,5 +1,81 @@
 # Changelog
 
+## 2026-07-27 — chrisblattman June pass: hollow-arm grounding gate, council cross-critique; bump SHA to 12e14d4
+
+Closes the last outstanding tracked repo. The nominal diff is 176 commits, but upstream rewrote history — commits dated Feb–Apr resurface against our old SHA despite predating it. Genuinely new work is **16 commits, 10–14 June**, and roughly 85% of it is the public **starter-kit plugin** (onboarding pages, cross-platform install, Codex/Gemini wrapper scripts, sanitization canary, and public trims of `/council`, `/done`, `/prompt`, `/review-plan` for distribution). None of that applies to us.
+
+### Adopted
+
+- **`/lit-review` — hollow-arm gate on `--deep` workers.** From `deep-research` v4, where the observed failure was a research arm returning fluent, well-organised, **zero-citation** prose that passed a naive exit-code check (~1-in-3 runs on a confirmed-capable install). Generalised: *verify grounding by counting sources, not by checking the arm returned something.* Each `--deep` worker now reports a search log and a verifiable identifier (DOI / arXiv ID / result URL) per paper. A worker with zero searches **and** zero identifiers is classified `synthesis-only`, held **out of the dedupe merge**, and reported separately as unverified leads rather than findings. The grounding-subroutine contract used by `/research-ideation` and `/interview-me` now requires the same signal to travel with the citations.
+
+  **This closed a live hole, not a hypothetical one.** Our anti-fabrication discipline was three instructions to a subagent (`lit-review.md:122,126,129`) and no check — and an instruction to a subagent is exactly what this failure mode defeats. Worse, the dedupe step merged on DOI-or-title similarity and kept "the richer description", which is precisely the operation that launders a fabricated title into a real paper's record.
+
+- **`/council` — the cross-critique step.** From the new `council-synthesis.md` reference. Every synthesis branch now closes by answering **"what did all N critics miss?"**, one or two sentences per top item, to catch **convergent blind spots** — the priors a panel drawn from one field shares and therefore none of its members interrogates. It is the deliberate complement to the concern-frequency table adopted from pedrohcgs the same day: that measures what many critics said, this asks what none of them did. Added the corresponding principle: unanimity is data about the panel, not independent confirmation.
+
+### Skipped
+
+- **The entire starter-kit plugin** — public onboarding packaging for beginners; we run the private skills it distributes.
+- **Codex / Gemini engine wrappers, `engines-contract.md`, the quota tripwire and promo-expiry warning** — operational hardening for a multi-engine CLI setup we do not run.
+- **`prompting-guide.md`** — generic Anthropic best-practice material.
+- **Preview-by-default changes to `triage-inbox` / `announcement-digest`** — public-template safety for skills we do not run.
+- **Composite scoring (`mean − 0.1 × blockers`, additive, unclamped) + top-K-with-deferred-detail.** Reviewed and set aside: sound reasoning ("a council RANKS, it does not DISMISS"; multiplicative penalties kill adventurous items), but our `/council` has no scoring at all, so adopting it means introducing scoring rather than fixing it. Revisit if we ever want ranked council output.
+- **Surface-and-ask over silent `mkdir`** (a missing parent directory usually means a stale route, not a new project) — noted for `/new-research-project`, not applied this pass.
+
+## 2026-07-27 — pedrohcgs v2.1 + sci-brain 0.3.1: writing/teaching skills, review variance, figure taste, CDCL solver
+
+Same review round as the mattpocock entry below. Scope agreed with the user: from pedrohcgs, `/grant-proposal` plus anything serving slides or papers — **all method-specific material declined**; from sci-brain, everything new except `slide-writer`, narrowed after review (see Skipped).
+
+### Adopted from pedrohcgs (`e07d935..be53c12`)
+
+- **`/grant-proposal`** (new) — ERC / UKRI-ESRC / NSF / foundation profiles, scaffolds sections from an `/interview-me` Research Spec, and ends in the **coherence pass** that is the actual value-add: objectives ↔ methods ↔ budget ↔ timeline ↔ data management, each direction checked. Refuses to run without a spec (it will not invent identification) and writes `[CLARIFY:]` rather than fabricating. Dropped upstream's delegates we don't have (`/data-management-plan`, `/capture-environment`); the DMP is a section here, and confidential-data sources are never promised as open.
+- **`/humanize`** (new) + **`humanize-auditor`** agent — read-only AI-voice audit across ten categories (boilerplate transitions, cliché lexicon, punctuation signature, symmetric paragraph shapes, tricolon abuse, hedging stacks, "not only X but also Y", formulaic openers, hyphenation excess, sycophantic framing). Deliberately **no `--rewrite` mode**: auto-stripping tells substitutes the rewriter's own and costs authorial voice. Added econ-specific carve-outs — "robust standard errors" is not a tell, "robust framework" is; a hedging stack inside an identification passage is a substance finding wearing a voice costume.
+- **`/teach-from-paper`** (new) — one paper → lecture outline, the 3–5 results worth presenting with intuition and failure mode, a slide skeleton shaped for `/create-lecture`, discussion questions, exercise brief. Gates on a confirmed audience level, which governs notation depth and which proofs survive.
+- **`/syllabus`** (new) — sequence by dependency rather than by the reading list's order, measurable objectives with observable verbs, assessment scheme where every objective is assessed and every deliverable serves one, and a week → lecture work-list that hands to `/create-lecture` a row at a time. Ends on a gap summary, stated even when empty.
+- **`/review-paper --peer --variance N`** — samples N dispositions with replacement from the existing 6-way taxonomy (stratified so N ≥ 3 always draws a SKEPTIC), runs N blind referees off one shared desk review, and reports a **decision distribution plus a concern-frequency table** instead of a point verdict. Grounded in AgentReview ([arXiv:2406.12708](https://arxiv.org/abs/2406.12708)): ~37% of decisions flip on disposition sampling alone. The concern-frequency table is the payload — 4-of-5 is robust criticism, 1-of-5 may be taste. N ≤ 5; mutually exclusive with `--stress` and `--r2`/`--r3`.
+- **`summary-parity` rule** — the two-strikes pattern generalised beyond summaries: a concern flagged in rounds N and N+2 means the artifact is the wrong shape, so escalate to the human for a decision instead of patching a third time. Applied to `/review-paper`, `/slide-excellence`, `/pedagogy-review`, `/revise-paper`.
+
+### Adopted from sci-brain (`3b5ad79..df5a384`)
+
+- **`/figure-taste`** (new) — the one reviewer that **looks at pixels**. Renders the figure (`pdftoppm` for PDF and Beamer frames, compile-then-render for TikZ standalone, run-or-read for R/Python/Julia), reads it as an image, then reads the source so every fix names a line or parameter. 11 general + 7 scientific-plot rules, scored ✓/⚠/✗ with severity. Gates first on **display context** — text size and resolution are meaningless without knowing whether the target is a 16:9 slide or a journal column. Report-only. This closes a real hole: `slide-auditor` and `tikz-reviewer` are `Read, Grep, Glob` agents that have never seen a compiled frame.
+- **`/flow`** (new) — CDCL/DPLL-style autonomous solver for one stuck target: what-if (decide) → simulate (propagate) → analyze/note/backjump on conflict → pivot after three trials without progress, notes surviving the restart. Preflight gate refuses a goal with no success test. Terminates SOLVED / PIVOTED-SOLVED / EXHAUSTED, and an EXHAUSTED run still delivers the dead-end map. Journals every trial to `quality_reports/`, so the run survives compaction. Nothing we had attacks a single hard problem; `/interview-me` elicits the user's decisions and `/research-ideation` opens the space.
+- **`writer-critic` agent** — figure-integration checks lifted from sci-brain's `paper-reviewer`: orphan exhibits never referenced, salient features the text never addresses (a visible break the author ignores reads as concealment), caption sufficiency, and reference direction ("Figure 3 presents the results" is a wasted sentence).
+
+### Skipped
+
+- **All method-specific pedrohcgs material** — `/did-event-study` + `did-conventions`, `/simulation-study`, `/power-analysis`, `/replication-package`, `/stata-replication`, `/audit-reproducibility`, `/diagnose`. This is Pedro's own research stack (DCAS deposits, `csdid`, MCSE tables); we will never run it. `/diagnose` was the borderline call — generic "silent wrong number" debugging, but shaped around R/Stata merge-and-factor pathologies.
+- **sci-brain's `autoresearch` family (5 skills)** — declined after review as the same over-specificity problem pointed at a different discipline. Its founding premise is that a *validator, not a human*, rules an attempt successful: it wants a sealed gitignored holdout, a Docker-canonical environment, a `validate` CLI with negative controls, and batches of ten attempts scored in git worktrees under a time limit. That fits decoder and contraction benchmarks; no empirical-economics result can be scored that way. We would never clear stage 3.
+- **`survey-writer`, `paper-reviewer` (whole skill)** — both sit on the `.knowledge/` + `download-ref` KB pipeline we declined in the 2026-05 pass in favour of Zotero MCP + project `.bib`, and `paper-reviewer` overlaps `/review-paper`. Its figure checks were cherry-picked into `writer-critic` instead.
+- **`slide-writer`** — Typst + Touying; we are on Beamer.
+- **pedrohcgs per-agent model pinning** (`model: inherit` → `model: sonnet` + `effort: high` across his six agents we share). A mechanism worth a decision of its own, not a port.
+
+## 2026-07-27 — mattpocock v1.1 pass: adopt the planning/skill-craft overhaul, follow two retirements; bump SHA to ed37663
+
+Reviewed 236 upstream commits (`e74f006..ed37663`, May 13 – Jul 21). Scope agreed with the user: adopt the overhaul only where it touches skills we had already taken, and follow upstream's retirement decisions as well as its adoptions.
+
+### Adopted
+
+- **`/create-skill`** — new **Skill craft** section folding in `writing-great-skills` (which superseded `write-a-skill` upstream). The load-bearing idea is that every skill spends one of two budgets: a **model-invoked** skill's description sits in context every turn (**context load**), while a user-invoked one (`disable-model-invocation: true`) costs nothing but makes *you* the index (**cognitive load**). Plus the information hierarchy (step → in-skill reference → external reference behind a context pointer), the branch test for progressive disclosure, **leading words**, the two split rules, and six named failure modes (no-op, negation, premature completion, duplication, sediment, sprawl). Review checklist gained three items: the sentence-level no-op test, positive phrasing over prohibition, and checkable completion criteria.
+- **`/tdd`** — the loop is now **red → green**, not red → green → refactor (upstream `80e9dcc`, the one deletion with a stated rationale). Step 4 became "Hand off to review": refactoring judged from one test's worth of context is a guess, and an in-loop refactor step invites premature completion. Hands off to `/review-commit` (general) or `/refactor-estimation` (estimation code); the *Refactor candidates* list is retitled as input to that stage rather than the loop.
+- **`/interview-me`** — new `--batch` flag adopting `batch-grill-me`'s **frontier** rounds: ask every question whose prerequisites are settled in one numbered round with a recommended answer each, then recompute the frontier from the answers. Fact-finding is never delegated to the user, and a running lookup blocks only the questions downstream of it, not the round. Default one-at-a-time behaviour unchanged.
+- **`/refactor-estimation`** — new Step 0.5 scoping the scan to **where the change is landing** (upstream's YAGNI fix: a repo-wide inventory produces findings nobody acts on), and a **Vocabulary** section from `codebase-design`: module, interface (invariants and ordering constraints, not just the signature), implementation vs adapter, **depth**, and **seam** (Feathers). Framed as the two levers — most estimation pain is a shallow module or a seam in the wrong place.
+
+### Retired (following upstream)
+
+Moved to `Dropbox (Personal)/Claude/Settings/_retired/` with a README recording why and how to restore. Neither retirement means our original adoption was wrong — one was a consolidation into a better artifact, the other a style rule that belongs in config, which is where ours already lives.
+
+- **`/caveman`** — deleted upstream 2026-05-31. Under the `writing-great-skills` doctrine it fails two of its own named modes: it steers almost entirely by **negation** ("Drop: articles, filler, pleasantries", the `Not:`/`Yes:` pair), and its "ACTIVE EVERY RESPONSE, no revert" clause is unenforceable by the harness so it decays over a long session. The durable substitute is the **Response style** section of the global `CLAUDE.md`, which we extracted in the 2026-04 pass and which stays in force.
+- **`/zoom-out`** — deleted upstream 2026-06-17, the same day `writing-great-skills` landed. A one-sentence skill asking the agent to go up a layer and map modules and callers is a **no-op** — behaviour the model already produces on request — so it bought no determinism and only spent the cognitive load of remembering it exists.
+
+### Archaeology (why upstream dropped what it dropped)
+
+No commit message states a rationale for either retirement; both readings above are circumstantial, resting on timing and on the doctrine shipped alongside. The remaining removals were not retirements at all: `write-a-skill` → superseded by `writing-great-skills`; `to-issues` + `to-plan` → unified into `/to-spec` + `/to-tickets`; `in-progress/review` → renamed `code-review` and promoted; `tdd/deep-modules.md` + `interface-design.md` → moved into `codebase-design`.
+
+### Skipped (mattpocock)
+
+- **`/wayfinder`, `/to-spec`, `/to-tickets`, `/implement`, `/code-review`, `/domain-modeling`, `/research`, `/teach`** — outside the agreed scope (none touches a skill we had already adopted). `/research` (background agent, primary sources only) and `/teach` (stateful multi-session learning workspace) are the two worth revisiting next pass.
+- **`agents/openai.yaml` per skill** — Codex cross-compatibility metadata; we run Claude Code only.
+- **Native plugin packaging** — our set is Dropbox-symlinked, not distributed.
+
 ## 2026-05-28 — Track QuantumBFS/sci-brain; borrow persistence, literature grounding, interaction craft
 
 First review of Jin-Guo Liu's [`sci-brain`](https://github.com/QuantumBFS/sci-brain) (research-brainstorming plugin, physics domain). Pinned upstream at HEAD `3b5ad79`. New tracking dir [`QuantumBFS/`](QuantumBFS/README.md). Three patterns borrowed into existing skills (the skill files live in `~/.claude/commands/`, Dropbox-synced, not under git — this repo records what was taken and from which SHA).

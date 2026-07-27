@@ -119,3 +119,46 @@ Cherry-pick ideas that slot into our lighter setup. We don't fork or adopt whole
 | New rules: `tikz-measurement.md`, `tikz-prevention.md` | Skipped | TikZ quality-control rules (measurement-based diagnostics + prevention of common TikZ anti-patterns). Our `tikz-reviewer` agent covers the review side; the prevention rules are Quarto-adjacent. |
 | New R scripts, TikZ snippet templates, Preambles/header.tex, Bibliography_base.bib | Skipped | Template / scaffolding content for people starting fresh from the pedrohcgs template. Not relevant to our existing setup. |
 
+
+---
+
+## v2.0 + v2.1 review pass (2026-07-27, `e07d935..be53c12`)
+
+47 commits, the largest jump of any tracked repo: the skill count went from ~30 to 51. Headline upstream work is a flagship `/did-event-study` with Pedro's own methodological sign-off, a `/simulation-study` + `sim-reviewer` pair, `/power-analysis`, an AEA DCAS `/replication-package` builder, and a v2.1 currency pass (Fable 5 refresh, CITATION.cff, model-version checking).
+
+Scope agreed with the user: **`/grant-proposal` plus anything serving slides or papers.** Everything method-specific declined.
+
+### Adopted
+
+| Upstream | Landed as |
+|---|---|
+| `/grant-proposal` | New `/grant-proposal` — funder profiles reworked to ERC / UKRI-ESRC / NSF / foundation for a UCL-based PI; upstream's `/data-management-plan` and `/capture-environment` delegates folded into sections since we don't have those skills |
+| `/humanize` + `humanize-auditor` | New `/humanize` + agent, with econ-specific carve-outs added |
+| `/teach-from-paper` | New `/teach-from-paper`, feeding our `/create-lecture` |
+| `/syllabus` | New `/syllabus`, same hand-off |
+| `/review-paper --variance N` | New mode on our `/review-paper`, reusing our existing 6-way disposition taxonomy |
+| `summary-parity` two-strikes generalisation | Our `summary-parity.md` rule |
+
+Two of these are worth calling out as ideas rather than files:
+
+**`--variance` replaces a point estimate with a distribution.** The grounding is AgentReview ([arXiv:2406.12708](https://arxiv.org/abs/2406.12708)): roughly 37% of simulated decisions flip on reviewer-disposition sampling alone. Running two referees once and reporting their verdict hides that entirely. The useful artifact is not the decision spread but the **concern-frequency table** — a concern raised by four of five referees is robust criticism; one raised by one of five may be a taste question you can answer in a cover letter.
+
+**`/humanize` ships no `--rewrite` mode on purpose,** and the reasoning generalises: auto-stripping AI tells substitutes the rewriter's own tells and costs the author's voice. Detection is the expensive half; removal is a one-line cut. We kept that stance and added the econ carve-outs upstream lacks — "robust standard errors" is not a tell, "robust framework" is; and a hedging stack inside an identification passage is usually a substance finding wearing a voice costume.
+
+### Skipped — the method stack
+
+Declined wholesale as too specific to Pedro's own research programme: **`/did-event-study`** + `did-conventions` rule, **`/simulation-study`** + `sim-reviewer` + `simulation-conventions`, **`/power-analysis`**, **`/replication-package`**, **`/stata-replication`** + `stata-code-conventions`, **`/audit-reproducibility`**, **`/capture-environment`**, **`/data-management-plan`**, **`/r-package-check`** + `r-package-conventions`, **`/disclosure-check`**, **`/preregister`** updates.
+
+This is a serious body of work — the DiD skill alone carries a validation log against `mpdta` and Card–Krueger and a real bug found by running it — but it encodes a workflow (openICPSR deposits, `csdid`, MCSE tables, R-package gates) we do not run and will not adopt. `/diagnose` was the borderline call: nominally generic root-cause debugging, but shaped around R/Stata merge-and-factor pathologies.
+
+Also skipped: `/compress-session`, `/promote-memory`, `/new-skill` (overlaps `/create-skill`, whose craft section now comes from mattpocock instead), `/triage-inbox`, `/coauthor-brief`, `/respond-to-eval`, `/scaffold-exercises`, `/submission-disclosures`, the output-styles mechanism, and `git-guardrails.py` / `claim-reconcile.py` hooks.
+
+### Noted, not ported
+
+All six agents we share with upstream (`proofreader`, `slide-auditor`, `pedagogy-reviewer`, `tikz-reviewer`, `domain-reviewer`, `verifier`) changed by exactly three lines each: `model: inherit` → `model: sonnet` plus `effort: high`. Upstream now pins tier and effort per agent rather than inheriting. That is a mechanism decision for our whole fleet, not a per-file port — worth deciding deliberately, and currently undecided.
+
+### What to watch for on the next review
+
+- Whether the **model-routing rule** and per-agent pinning settle into something worth copying wholesale.
+- `/review-paper` continues to be the most actively developed skill we share; check it every pass.
+- The v2.1 **doc-currency tooling** (`check-model-versions.sh`, surface-sync) is the kind of thing we keep declining on scale grounds. Re-evaluate if our surface count grows.

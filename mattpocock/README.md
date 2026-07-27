@@ -130,6 +130,54 @@ Source: `ubiquitous-language/SKILL.md`
 | Zoom-out navigation (zoom-out, 2026-04 update) | New command `/zoom-out` | Three-line skill preserved almost verbatim: "go up a layer of abstraction, give me a map of modules/callers with file paths, not explanations." Useful when returning to a Julia estimator pipeline after a gap. |
 | Anti-glazing (caveman, 2026-04 update) | New "Response style" section in global `~/.claude/CLAUDE.md` | Extracted the less-filler spirit of caveman without the full compression: drop pleasantries ("Sure!", "Certainly!"), drop preamble ("I'll now..."), drop filler adverbs (just/really/basically), drop hedging. Articles and normal grammar preserved. Load-bearing warnings on irreversible actions stay full-voice. |
 
+## v1.1 review pass (2026-07-27, `e74f006..ed37663`)
+
+236 commits. Upstream restructured heavily: planning skills unified (`to-prd`/`to-issues`/`to-plan` → `/to-spec` + `/to-tickets`), `wayfinder` graduated to engineering, `improve-codebase-architecture` split into `codebase-design` + a YAGNI-scoped scan, `write-a-skill` superseded by `writing-great-skills`, and every skill gained Codex `agents/openai.yaml` metadata.
+
+Scope agreed with the user: adopt only where the overhaul touches skills we had already taken, and **follow upstream's retirement decisions as well as its adoptions**.
+
+### Adopted
+
+| Upstream | Landed in |
+|---|---|
+| `writing-great-skills` + GLOSSARY | `/create-skill` — new **Skill craft** section |
+| `tdd` drops the refactor stage (`80e9dcc`) | `/tdd` — loop is red → green; step 4 hands off to review |
+| `batch-grill-me` frontier rounds | `/interview-me --batch` |
+| `codebase-design` vocabulary + YAGNI scan scoping | `/refactor-estimation` — Step 0.5 and a Vocabulary section |
+
+The single most load-bearing idea is the **two loads**: a model-invoked skill's description sits in context every turn (context load); a user-invoked one costs nothing but makes the user the index (cognitive load). With ~40 skills we had been paying the first across the board without ever choosing to. Upstream's cure for the second is a **router skill**.
+
+### Retired (following upstream)
+
+Both were our own adoptions from the 2026-04/05 rounds. Moved to `Settings/_retired/` with a README recording the reasoning and the restore command.
+
+| Skill | Upstream deletion | Reading |
+|---|---|---|
+| `/caveman` | `7d3ada9`, 2026-05-31 | Steers by **negation** (`Drop: …`, the `Not:`/`Yes:` pair) — the failure mode `writing-great-skills` explicitly names — and its "ACTIVE EVERY RESPONSE, no revert" persistence clause is unenforceable, so it decays. Our substitute already exists: the **Response style** section of global `CLAUDE.md`, extracted in the 2026-04 pass. |
+| `/zoom-out` | `e112a6b`, 2026-06-17 | A one-sentence skill ("go up a layer, map the modules and callers") is a **no-op** — the model does this on request by default — so it bought no determinism and only spent cognitive load. Deleted the same day `writing-great-skills` landed. |
+
+**Caveat on the reasoning:** neither deletion commit states a rationale (`"refine: Remove caveman skill documentation to streamline productivity skills"`, `"Remove zoom-out skill and all references"`). Both readings are circumstantial — timing plus the doctrine shipped alongside — not upstream's stated position.
+
+### Not retirements
+
+| Removed upstream | Actually |
+|---|---|
+| `write-a-skill` | superseded by `writing-great-skills` + GLOSSARY |
+| `to-issues`, `to-plan` | unified into `/to-spec` + `/to-tickets` |
+| `in-progress/review` | renamed `code-review`, promoted to engineering |
+| `tdd/deep-modules.md`, `interface-design.md` | moved into `codebase-design` |
+
+### Skipped
+
+Out of the agreed scope — none touches a skill we already run: `/wayfinder`, `/to-spec`, `/to-tickets`, `/implement`, `/code-review`, `/domain-modeling`, `/research`, `/teach`, `/prototype`, `/resolving-merge-conflicts`, `setup-ts-deep-modules`, `to-questionnaire`, `wizard`. Also skipped: per-skill `agents/openai.yaml` (Codex cross-compat; we run Claude Code only) and native plugin packaging (our set is Dropbox-symlinked).
+
+### What to watch for on the next review
+
+- **`/research`** — dispatches a background agent restricted to primary sources, writing findings to a repo Markdown file. Closest thing upstream has to our `/lit-review`, and the background-agent shape is new to us.
+- **`/teach`** — stateful multi-session learning workspace (MISSION.md, learning records, HTML lessons). Overlaps nothing we have; possibly useful for course prep.
+- Whether the **router skill** idea matures — with ~40 model-invoked skills we are the intended patient.
+- `in-progress/` churns fast; `loop-me` and `to-questionnaire` may or may not survive.
+
 ## Adoption candidates
 
-None remaining -- all transferable patterns have been adopted. The 2026-04 upstream update added `caveman`, `domain-model`, and `zoom-out`; of these, `zoom-out` was adopted as-is and anti-glazing rules from `caveman` were extracted into CLAUDE.md. `domain-model`'s CONTEXT.md glossary is already covered by `/notation-glossary`, and its ADR format overlaps with hsantanna v4.1.0 decision records -- skipped.
+None remaining from the original 17 -- all transferable patterns have been adopted. The 2026-04 upstream update added `caveman`, `domain-model`, and `zoom-out`; of these, `zoom-out` was adopted as-is and anti-glazing rules from `caveman` were extracted into CLAUDE.md. `domain-model`'s CONTEXT.md glossary is already covered by `/notation-glossary`, and its ADR format overlaps with hsantanna v4.1.0 decision records -- skipped.

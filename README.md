@@ -20,11 +20,11 @@ Last-reviewed upstream HEAD for each tracked repo. When checking for new upstrea
 
 | Repo | Upstream | Last-reviewed SHA | Reviewed on |
 |---|---|---|---|
-| pedrohcgs/claude-code-my-workflow | [link](https://github.com/pedrohcgs/claude-code-my-workflow) | `e07d935` | 2026-05-15 |
-| hsantanna88/clo-author | [link](https://github.com/hsantanna88/clo-author) | `d36c408` | 2026-05-15 |
-| mattpocock/skills | [link](https://github.com/mattpocock/skills) | `e74f006` | 2026-05-15 |
-| chrisblattman/claudeblattman | [link](https://github.com/chrisblattman/claudeblattman) | `03e743c` | 2026-05-15 |
-| QuantumBFS/sci-brain | [link](https://github.com/QuantumBFS/sci-brain) | `3b5ad79` | 2026-05-28 |
+| pedrohcgs/claude-code-my-workflow | [link](https://github.com/pedrohcgs/claude-code-my-workflow) | `be53c12` | 2026-07-27 |
+| hsantanna88/clo-author | [link](https://github.com/hsantanna88/clo-author) | `d36c408` | 2026-07-27 (no upstream change) |
+| mattpocock/skills | [link](https://github.com/mattpocock/skills) | `ed37663` | 2026-07-27 |
+| chrisblattman/claudeblattman | [link](https://github.com/chrisblattman/claudeblattman) | `12e14d4` | 2026-07-27 |
+| QuantumBFS/sci-brain | [link](https://github.com/QuantumBFS/sci-brain) | `df5a384` | 2026-07-27 |
 
 ## Own changes
 
