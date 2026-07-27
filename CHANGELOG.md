@@ -1,5 +1,48 @@
 # Changelog
 
+## 2026-07-27 — Claude 5 rightsizing + consolidation pass
+
+Prompted by the July Claude Code blog, chiefly [*The new rules of context engineering for Claude 5 generation models*](https://claude.com/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models) (Anthropic cut >80% of Claude Code's own system prompt with no measured loss) and [*Steering Claude Code*](https://claude.com/blog/steering-claude-code-skills-hooks-rules-subagents-and-more). Two changes: skills were rewritten to state only what departs from default behaviour, and the collection was cut down to what is actually reachable. See `baseline.md` for the resulting inventory.
+
+### Rightsizing — write the departures, not the craft
+
+The operative shift is **rules → judgment**: for Opus/Fable-class models, spelling out standard practice constrains exploration rather than guiding it. Applied file by file, keeping every domain-specific rubric — those are the "rich references" the same post says to keep.
+
+- **`/tdd` 453 → 213 lines.** Cut good-vs-bad test examples in Python and R, dependency-injection and SDK-interface examples, deep-module diagrams, the testability walkthrough, and the generic refactor-candidates list. What survives are the two **deliberate departures** — vertical slicing, and red → green with refactoring deferred to review — now leading the file under a heading that says standard test-quality practice applies and needs no restating. The entire `--estimator` specialisation is untouched.
+- **`methods-referee`** lost a 29-line enumeration of DiD, IV, RDD, BLP, Rust, BBL, and Oaxaca-Blinder. A no-op: the model knows what those are.
+- **Trailing rule blocks deduped** across `editor`, `writer-critic`, `theorist-critic`, `methods-referee`, `council`, `refactor-estimation`. Each ended with an `Important Rules` list whose first item restated the **CRITIC, not a creator** line in its own header, plus items restating the mandatory sanity checks and the paper-type-first step. Judgment-bearing items kept, repeats cut.
+- **`/create-skill`** was violating its own **duplication** failure mode — Step 5's checklist and the closing `Principles` both restated `Skill craft`. Now one source of truth.
+
+Net effect on volume was modest (**−294 lines**, most of it `/tdd`) against a much larger initial estimate. The estimate was wrong because it triaged by file size; the large files turned out to be mostly domain rubric, which the new rules say to keep. Recording that here because the lesson generalises: **file length is a bad proxy for how much of a skill is no-op.**
+
+### Consolidation — 38 commands → 27, 13 agents → 11
+
+Driven by usage evidence rather than taste. `history.jsonl` covers five months and all 26 projects: of the custom commands, only `done`, `catchup`, `session-log`, `setup-myriad-ssh`, and `review-commit` were ever *typed*. Transcript-level evidence for model-invoked usage exists only back to 2026-07-07, so it cannot speak to the heavy paper and slide projects — the cuts below were chosen to be safe under that uncertainty.
+
+**Deleted — thin wrappers whose whole body dispatched one agent.** `/proofread`, `/visual-audit`, `/pedagogy-review`, `/humanize`. Every corresponding agent (`proofreader`, `slide-auditor`, `pedagogy-reviewer`, `humanize-auditor`) is retained with its own description, so "proofread this deck" still routes correctly. Pure indirection removed; no behaviour lost.
+
+**Merged — genuine duplicates.** `/review-commit` into `/commit`, which already performed the review as its Step 2 and already supported stopping before the PR; its trigger phrases moved across. `/learn` into `/create-skill` as an extraction mode — both were "turn this into a command". Plan stress-testing existed in three places; `/review-plan` went, leaving `/interview-me --plan` (interactive) and `/council --type plan` (parallel critics). `/council --type paper` was removed as overlapping `/review-paper` by its own admission.
+
+**Deleted — narrow one-shots.** `/aspirational-abstract`, `/notation-glossary`, `/devils-advocate`, and `/context-status` (superseded by built-in `/status`, `/usage`, `/context`). The real cost here is *reach*: these behaviours now happen only when asked for explicitly, not on Claude's initiative.
+
+**Agents merged.** `slide-auditor` + `tikz-reviewer` + `verifier` → one `slide-auditor` with three lenses (layout, TikZ, verification), carrying `Bash` over from `verifier` so it can still compile. They were three read-only checkers over one artifact, and none of them can see pixels — `/figure-taste` remains the only reviewer that renders and looks.
+
+Every cross-reference to a removed skill was repaired (12 sites across commands, agents, and rules), and a reference sweep confirms nothing points at a file that no longer exists.
+
+### Bugs found in passing
+
+- **`/refactor-estimation` invoked `/test-estimation` in two places** — a command folded into `/tdd --estimator` some time ago. Both call sites would have failed.
+- **`rules/journal-profiles.md` calibrated a `domain-referee`** that has never existed in this setup. Corrected to `paper-referee`.
+
+### Not done
+
+- **Teaching-cluster collapse** (`/create-lecture` + `/teach-from-paper` + `/syllabus` → one skill) — scoped, deferred as the most invasive.
+- **Per-agent `model:` / effort overrides**, from [*Choosing a Claude model and effort level*](https://claude.com/blog/claude-model-and-effort-level-in-claude-code). Everything still runs at the global `opus[1m]` / `effortLevel: medium`; mechanical checkers should drop to Sonnet and the theory agents should rise. Cheapest remaining win.
+- **Verification loops** ([blog](https://claude.com/blog/building-verification-loops-in-claude-code-with-skills)) — our checks are all standalone; the post's rule is that a check run after every change has earned an embedded or chained home.
+- **Cross-file duplication** — journal-calibration boilerplate is restated in four agents, and the R&R block in three.
+
+`Settings/` is still not under version control; pre-change tarballs live in the session scratchpad only.
+
 ## 2026-07-27 — chrisblattman June pass: hollow-arm grounding gate, council cross-critique; bump SHA to 12e14d4
 
 Closes the last outstanding tracked repo. The nominal diff is 176 commits, but upstream rewrote history — commits dated Feb–Apr resurface against our old SHA despite predating it. Genuinely new work is **16 commits, 10–14 June**, and roughly 85% of it is the public **starter-kit plugin** (onboarding pages, cross-platform install, Codex/Gemini wrapper scripts, sanitization canary, and public trims of `/council`, `/done`, `/prompt`, `/review-plan` for distribution). None of that applies to us.
