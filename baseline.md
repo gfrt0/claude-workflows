@@ -1,6 +1,8 @@
 # Baseline setup
 
-Current setup inventory as of **2026-07-27**, post-consolidation pass (**27 commands, 11 agents**, down from 38 and 13). All config lives in `Dropbox (Personal)/Claude/Settings/` and is symlinked into `~/.claude/`.
+Current setup inventory, re-verified against the live tree on **2026-07-28**. All config lives in `Dropbox (Personal)/Claude/Settings/` and is symlinked into `~/.claude/`.
+
+Counts are deliberately left out of this line — see the tables below, which are the source of truth. Earlier versions of this file carried a headline count that drifted out of step with its own tables (the Agents table listed 5 of 11 for three months).
 
 ## Global CLAUDE.md
 
@@ -11,7 +13,9 @@ Covers three domains:
 
 ## Agents
 
-All in `Settings/agents/`, symlinked to `~/.claude/agents/`. **New in round 2.**
+All in `Settings/agents/`, symlinked to `~/.claude/agents/`.
+
+**Slides and prose**
 
 | Agent | What it does |
 |-------|-------------|
@@ -20,6 +24,22 @@ All in `Settings/agents/`, symlinked to `~/.claude/agents/`. **New in round 2.**
 | `pedagogy-reviewer` | 13 pedagogical patterns + deck-level analysis (narrative, pacing, notation) |
 | `domain-reviewer` | Economics substance review: identification, derivations, citation fidelity, code-theory alignment |
 | `humanize-auditor` | **New (pedrohcgs, 2026-07).** Detects AI-voice tells in academic prose across 10 categories; report-only. Dispatched on request or by `writer-critic` when tells are dense (the `/humanize` wrapper was retired 2026-07-27) |
+
+**Manuscript review** — dispatched by `/review-paper`, `/revise-paper`, and `/council --type paper`'s successor. Calibrated by `rules/journal-profiles.md`.
+
+| Agent | What it does |
+|-------|-------------|
+| `writer-critic` | Manuscript polish critic, paper-type aware (reduced-form / structural / theory+empirics / descriptive). Argument structure, claims-evidence alignment, identification fidelity, results narration, LaTeX. Never edits |
+| `paper-referee` | Blind peer referee on domain expertise: contribution, literature positioning, substantive argument, external validity, journal fit. Field-agnostic |
+| `methods-referee` | Blind peer referee on empirical methods. Paper-type aware — reduced-form identification, structural estimation, theory+empirics, descriptive measurement |
+| `editor` | Journal editor: desk-reviews, then synthesizes referee reports into an independent decision. Selects referee dispositions by journal culture; exercises judgment rather than averaging scores |
+
+**Formal theory** — worker/critic pair, dispatched by `/model-build`'s output and `/review-paper --theory`.
+
+| Agent | What it does |
+|-------|-------------|
+| `theorist` | Theoretical econometrician / mathematical statistician. Drafts assumptions, definitions, lemmas, theorems, proofs — identification, asymptotics, influence functions, semiparametric efficiency, double/debiased ML, bootstrap validity, regularity conditions |
+| `theorist-critic` | Paired critic: logical validity, minimality of conditions, measurability/integrability care, notation consistency, correct citation of antecedent results, linkage to the paper's empirical claims |
 
 ## Rules
 
@@ -40,8 +60,11 @@ All in `Settings/rules/`, symlinked to `~/.claude/rules/`.
 
 All in `Settings/commands/`, symlinked to `~/.claude/commands/`.
 
+`done` is a symlink to `session-log`, so the file count is one higher than the number of distinct commands.
+
 | Command | What it does |
 |---------|-------------|
+| `catchup` | Repo-activity briefing at session start; reads `~/.claude/handoff.md` for the previous session's TL;DR. Triggered automatically by the `auto-catchup` mod |
 | `commit` | Full branch-PR-merge cycle: review, commit, push, PR, merge. **Absorbed `/review-commit` (2026-07-27)** |
 | `compile-latex` | 3-pass pdflatex + bibtex compilation for subfiles layout |
 | `council` | **New (claudeblattman).** Parallel critics + separate-context synthesis. Hard cap 5, single round, no debate. **Updated (2026-07):** every synthesis branch closes on the cross-critique — "what did all N critics miss?" — to catch convergent blind spots. Modes: `--chef-skill` (skill/tool review, no persona files), `--type plan\|decision` (routes to existing agents). `--type paper` retired 2026-07-27 in favour of `/review-paper` |
@@ -50,12 +73,14 @@ All in `Settings/commands/`, symlinked to `~/.claude/commands/`.
 | `deep-audit` | 4-agent parallel audit of agents, commands, rules, hooks consistency |
 | `interview-me` | One-question-at-a-time structured interview. **`--batch` (mattpocock v1.1, 2026-07):** ask the whole frontier of the decision tree each round instead. Default mode formalises a vague research idea into a Research Spec + Requirements Spec. **`--plan` mode (folds in mattpocock's `grill-me`):** walk an existing plan's decision tree to reach shared understanding. **`--grill` flag:** adversarial tone in either mode. **Updated (QuantumBFS):** reads profile + prior specs at startup, append-only session log (interruption-safe), Phase 6 verifies the gap via `/lit-review` instead of asserting novelty from memory |
 | `lit-review` | Structured literature search with Zotero MCP, gap identification, BibTeX extraction. **Updated (QuantumBFS):** `--deep` flag runs parallel multi-strategy search (landscape/adjacent/cross-vocabulary/cross-method/historical), dedupe-merged; callable as a grounding subroutine by ideation/interview. **Updated (claudeblattman, 2026-07):** hollow-arm gate — `--deep` workers report a search log + a verifiable identifier per paper; zero-search/zero-identifier workers are labelled `synthesis-only`, excluded from the dedupe merge, and reported as unverified leads |
+| `model-build` | **New (2026-07-27).** Research idea → economic model: Varian's four questions (hard stop if "what adjusts" is unanswerable), contribution paragraph, then an **intuition ledger** — adjacent variations of a worked instance, answered by the user and classified firm / vague / dismissed / prior. Then the simplest model that resolves the vague rows, derived comparative statics, re-anchor, and the moment/data mapping. Writes a Model Memo to the Obsidian vault beside its idea note; produces `theorist`'s input |
 | `new-research-project` | Scaffolds LaTeX project: directories, preamble, Zotero bib symlink, main doc with subfiles, README, .gitignore |
 | `obsidian-vault` | **New (mattpocock, adapted).** Search/create/link notes in the zettelkasten vault at `/mnt/d/dropbox (personal)/zettelkasten/`. Uses the `obsidian` MCP server (mcp-vault) over raw grep/find. Conventions: title case, mostly flat, wikilinks-only organisation, index notes |
 | `refactor-estimation` | **New (mattpocock).** Diagnose and fix architectural problems in estimation code (deep modules, separation of concerns). **Updated (mattpocock v1.1, 2026-07):** scan scoped to where the change is landing (YAGNI); `codebase-design` vocabulary — module / interface / depth / seam |
 | `research-ideation` | Generate research questions with identification strategies. **Updated (mattpocock):** `--perspectives` flag for 3-agent parallel ideation. **Updated (QuantumBFS):** Step 0 reads profile + prior reports for continuity, grounds every citation via `/lit-review` (never from memory) with "too clean → check prior art" reflex, staged presentation (one idea → gauge → alternatives) instead of menu dump |
 | `review-paper` | Multi-agent manuscript review: paper-referee + writer-critic in parallel, then synthesis. **`--peer --variance N` (pedrohcgs, 2026-07):** N independently dispositioned referees off one desk review → decision distribution + concern-frequency table instead of a point verdict |
 | `revise-paper` | **New (mattpocock).** Execute manuscript revisions from a review report, with LaTeX-aware editing |
+| `setup-myriad-ssh` | Repairs SSH access to the UCL Myriad cluster — stale ControlMaster sockets, agent state, "too many auth failures" |
 | `setup-overleaf-sync` | Configures GitHub Actions workflow for bidirectional GitHub-Overleaf sync |
 | `session-log` (alias `done`) | On-demand session log: what was done, key decisions, open questions. One file, two names — `done.md` is a symlink |
 | `slide-excellence` | Multi-agent review: visual + pedagogy + proofreading + TikZ + substance |

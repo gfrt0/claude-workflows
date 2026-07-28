@@ -13,6 +13,29 @@ See [baseline.md](baseline.md) for a snapshot of our current setup.
 | Chris Blattman | chrisblattman | 2026-03 | [chrisblattman/](chrisblattman/) | Admin/productivity workflow: 22 skills, email triage, daily brief, voice pack, review-plan |
 | Matt Pocock | mattpocock | 2026-03 | [mattpocock/](mattpocock/) | 17 dev skills: TDD, architecture, PRDs, issue triage; 7 patterns adopted |
 | Jin-Guo Liu | QuantumBFS | 2026-05 | [QuantumBFS/](QuantumBFS/) | sci-brain research-brainstorming plugin (11 skills); borrowed persistence, literature grounding, multi-strategy search into lit-review/research-ideation/interview-me |
+| Scott Denney | scdenney | 2026-07 | [scdenney/](scdenney/) | open-science-skills: 40 skills codified from social-science methodological texts; estimand ladder, "beat credible competitors", stake-not-gap framing |
+| flonat | flonat | 2026-07 | [flonat/](flonat/) | flonat-research: ~90 skills, 14 rules; `mark-unverified` extended to self-authored mathematics, measurement discipline, failure-mode register |
+| Cheng-I Wu | imbad0202 | 2026-07 | [imbad0202/](imbad0202/) | academic-research-skills: FINER-scored research questions, search-bounded novelty claims, advisory-first discipline |
+| Weizhena | Weizhena | 2026-07 | [Weizhena/](Weizhena/) | Deep-Research-skills: schema-first research fan-out, resume-by-artifact |
+| Haiping Xu | HaipingXu | 2026-07 | [HaipingXu/](HaipingXu/) | social-science-claude-scholar: advertised as econ/polisci, is a SuperClaude fork. Nothing adopted; tracked so the blurb is not re-litigated |
+
+## Tracked sources (non-repo)
+
+Essays and papers on how research is done, tracked separately from the SHA-based repos because they do not version. Analysis and synthesis live in [research-doctrine/](research-doctrine/) and [ai-research-tooling/](ai-research-tooling/); those READMEs carry the full per-source tables, including a standing backlog of catalogued-but-unread items.
+
+| Corpus | Directory | Anchor sources | Retrieved |
+|---|---|---|---|
+| Economics research doctrine | [research-doctrine/](research-doctrine/) | Varian (1997), Cochrane (2005), Pischke (2012), Niehaus (2019), Kudamatsu | 2026-07-27 |
+| AI novelty-assessment tooling + index availability | [ai-research-tooling/](ai-research-tooling/) | OpenNovelty (arXiv:2601.01576), Si et al. (arXiv:2409.04109); OpenAlex / Crossref / arXiv / Semantic Scholar reachability | 2026-07-27 |
+
+## Adoption candidates
+
+Designed but not installed. See [candidates/](candidates/).
+
+| Candidate | Gap it closes |
+|---|---|
+| [`/model-build`](candidates/model-build.md) | Research idea → economic model (primitives, equilibrium, comparative statics, moment mapping) |
+| [`/idea-validate`](candidates/idea-validate.md) | Has this been answered? Is it economics? Is it interesting and finishable? |
 
 ## Upstream tracking
 
@@ -25,6 +48,11 @@ Last-reviewed upstream HEAD for each tracked repo. When checking for new upstrea
 | mattpocock/skills | [link](https://github.com/mattpocock/skills) | `ed37663` | 2026-07-27 |
 | chrisblattman/claudeblattman | [link](https://github.com/chrisblattman/claudeblattman) | `12e14d4` | 2026-07-27 |
 | QuantumBFS/sci-brain | [link](https://github.com/QuantumBFS/sci-brain) | `df5a384` | 2026-07-27 |
+| scdenney/open-science-skills | [link](https://github.com/scdenney/open-science-skills) | `4ecff19` | 2026-07-27 (first review) |
+| flonat/flonat-research | [link](https://github.com/flonat/flonat-research) | `d36fe7d` | 2026-07-27 (first review) |
+| imbad0202/academic-research-skills | [link](https://github.com/imbad0202/academic-research-skills) | `c816334` | 2026-07-27 (first review) |
+| Weizhena/Deep-Research-skills | [link](https://github.com/Weizhena/Deep-Research-skills) | `e5479f8` | 2026-07-27 (first review) |
+| HaipingXu/social-science-claude-scholar | [link](https://github.com/HaipingXu/social-science-claude-scholar) | `955c66d` | 2026-07-27 (first review) |
 
 ## Own changes
 

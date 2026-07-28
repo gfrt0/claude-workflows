@@ -1,5 +1,134 @@
 # Changelog
 
+## 2026-07-27 — `/model-build` shipped
+
+First `Settings/` change in this thread. The two scoping passes below designed it; this builds it. `Settings/commands/model-build.md`, 179 lines — within the house range and shaped to the Claude 5 doctrine (departures only; no exposition of what an equilibrium or a comparative static is).
+
+**Chain position:** `/interview-me` (spec) → `/model-build` (the model) → `theorist` / `theorist-critic` → `/tdd --estimator`. It produces the Model Memo that `theorist` currently has to be hand-fed, which was the gap that motivated the whole sweep.
+
+**Two decisions made at build time, both the user's:**
+
+- **Step 3 probes via `AskUserQuestion`.** The concern raised against it was that a structured option UI forces intuitions into presets and loses the interesting "it depends" answers — which are the ones the whole ledger exists to capture. Resolved by making the option set *be* the ledger classification: two directional options, plus **"Depends / I don't know"** and **"Doesn't matter for the mechanism"** as first-class choices. The vague bucket no longer has to escape through "Other". Four variations per round, one `AskUserQuestion` call.
+- **Output goes to the Obsidian vault**, `200 Ideas/Model Memo - <Short Title>.md`, beside its `Research Idea - <Short Title>.md`. Note shape follows the vault's convention (bare timestamp / `Status:` / `Tags:` wikilinks / rule / H1 matching filename) rather than the `quality_reports/` house convention, because the memo is a durable research artifact rather than a review output. The skill checks `list_all_tags` before inventing a status tag.
+- **Memos are paired with vault idea notes, and a missing one blocks.** Step 0 searches for the `Research Idea` note; if absent, the skill stops, offers to draft one from Steps 1–2, and confirms the short title before writing. Silent proceeding was rejected — the pairing is what makes a memo findable months later. The paired note gets a backlink.
+
+**Cross-reference added:** `/interview-me` Phase 2 now hands off to `/model-build` when the answers reveal the *mechanism* is the open question rather than the design around it, with the boundary stated ("this phase establishes motivation; it does not build the model"). That is the settled resolution of the overlap flagged in the sketch — separate skills, explicit handoff.
+
+**Not done:** `baseline.md` is now one command staler and still carries the six missing agents from before. `/idea-validate` remains a sketch. Neither skill has been run on a real idea, so every completion criterion in `/model-build` — the ≥1-vague-row guard especially — is untested.
+
+## 2026-07-27 — Doctrine corpus completed: five more sources, three forks, both candidates revised
+
+Follow-on to the scoping pass below, which shipped the candidates on a corpus that was only partly read. Still scoping-only — **no `Settings/` changes.** More sources read, second-hand attributions checked where the candidates depend on them, and both sketches revised wherever the new material changed the design rather than merely confirming it. Counts and per-source read status live in `research-doctrine/README.md`; verification status is in the table there.
+
+### Sources added
+
+Rubinstein's **10 Q&A** (JEE 2013) and **Dilemmas of an Economic Theorist** (Econometrica 2006); **Dixit**, *My System of Work (Not!)* (1994); the **Athey interview** from Bowmaker's *The Art and Practice of Economics Research* (2012); and **Levine**'s *Cheap Advice*. All read in full rather than summarised.
+
+### The corpus now disagrees with itself in three places, and that is the finding
+
+Recorded as **forks**, not averaged, because each side has a coherent case and averaging produces advice no one gives:
+
+1. **When to read** — Varian (work on it for weeks first) vs Pischke (read early, bounded). Already known; now anchored on both sides.
+2. **Seminars** — Pischke (at least one real and one WIP seminar a week) vs **Rubinstein**: *"Do not attend too many seminars in your own field. Otherwise you may simply end up adding a comment to the existing literature, which is mostly made up of comments on previous comments which were themselves only marginal comments."*
+3. **Whose interest counts** — Pischke (*"interesting to others in the profession and not just to you"*) and Niehaus's "conversation in your field" vs **Dixit**: *"Don't give too much weight to the social importance of the issue; instead, do what captures your intellectual interest and creative imagination."* Dixit backs it autobiographically — his deliberately relevant work is *"mostly and justly forgotten"*, while product diversity, entry deterrence and duality *"was not motivated by any sense of relevance."*
+
+Dixit anticipates the whole problem: *"Ask any six economists and you will get six dozen recipes for success. Each of the six will flatly contradict one or more of the others. And all of them may be right — for some readers and at some times."* The forks are the corpus telling you it is a menu.
+
+### What changed in the candidates
+
+**`candidates/model-build.md`**
+- **Decision recorded: separate skill, not a mode on `/interview-me`.** One elicits, one derives; `/interview-me` Phase 2 gets a pointer. The Steps 1–2 overlap risk is re-flagged rather than dismissed.
+- **Step 5 gains theory-as-a-laboratory** (Holmström via Athey): change *one* assumption at a time and name the effect isolated by each. This is not pedantry — a step whose isolated effect cannot be named is precisely the drift the skill exists to catch, so it doubles as an R1 mechanism. Plus Dixit's target: *"specific results from the models (What cause has what effect?) rather than prove theorems (Does equilibrium exist, and is it unique?)."*
+- **Two scope rules added.** A *verbal* conceptual framework can be the right answer (Athey — the framework earns its keep by fixing which methods are appropriate, their limitations, and generalizability, not by existing); and **no conclusion section** (Rubinstein — *"Our models are like fables and stand on their own"*, the demanded conclusion being *"a collection of senseless statements, spurious policy recommendations, and half-baked ideas"*).
+- **Step 3 redesigned around an intuition ledger** (user's design contribution, same day). The problem the second reading pass exposed: incubation is load-bearing in the corpus but it is an *unobservable state*, so an agent optimising for visible per-turn progress will either skip it or perform it. The fix is to stop treating vagueness as a state to occupy and make it a thing to **measure**. Step 3 now generates adjacent variations along Varian's four axes (who chooses / constraints / interaction / what adjusts), asks the user to answer them, and classifies each answer **firm** (a fact the model must reproduce), **vague** (*this is the question*), or **dismissed** (the user's own irrelevance call).
+
+  Three downstream consequences, each closing a weakness in the earlier sketch. Step 4's subtraction test stops being an agent-internal guess about its own necessity and anchors on the dismissed rows. Step 5 gains a pre-registered target — the model is done when it resolves the vague rows, not when it is elegant. And a model that contradicts a firm row becomes a *finding to investigate* rather than a bug to patch: either the intuition was wrong (the "Ah! So that explains it" case) or the model is, and the skill must say which rather than silently retuning to match.
+
+  Per-turn progress is now counted in ledger rows resolved, which is not fakeable by producing text.
+
+- **Open questions that replaced it:** whether the probes can be *too timid* (variations so close to the base case that every answer is "firm", yielding a false sense of a settled question — the ≥1-vague-row criterion is a blunt guard), and the tuning of rounds and batch size.
+
+**`candidates/idea-validate.md`**
+- **New Step 1b, `--claimed-precedent`** — the case where a named person says they already did it. Rubinstein handles it symmetrically: check whether they are right (*"it might be that you missed the one paper that you really had to read"*) **and** whether they are misremembering (*"it is likely that this economist had so many ideas during his career that he is now a bit confused"*). Rule: **a precedent that cannot be produced is not a precedent** — `ANSWERED` requires a retrievable paper that actually contains the claim. This is a fourth branch alongside Varian's three and, like the `INCONCLUSIVE` branch, no reviewed AI system implements it.
+- **New `--audience own|field` flag** for fork 3. Under `own`, Dixit's standard replaces Pischke's and low field-interest is *reported, not penalised*. A gate that scores field-interest unconditionally has silently ruled Dixit out.
+- **Step 5 gains two scope checks** — Levine's magnum opus test (*"Write a paper, not a dissertation"*; name the smallest useful chunk) and Dixit's *"Discover your best 'distance'"* (sprinter / middle-distance / marathoner; a feasibility verdict that ignores natural distance mis-scopes).
+
+### Attributions verified
+
+Three of the five second-hand claims the candidates rest on were checked against independent records and hold: **Lundberg, Johnson & Stewart (2021)** *"What Is Your Estimand?"*, ASR 86(3):532–565, three-step framework matches — though it is sociology, not economics; **Sniderman (2018)** *"Some Advances in the Design of Survey Experiments"*, Annu. Rev. Polit. Sci. 21:259–275, explication and the three modesties confirmed; **Druckman (2022)** ASK = assessing/socializing/kaput, confirmed from the book's own index. **Mutz (2011) and Lakens (2025) remain unverified** and are marked as such.
+
+### Not done
+
+- **Finkelstein's IAP talk is a `.ppt`** and could not be read as text. Still listed.
+- **Rasul: searched, nothing found.** **Ely: searched, no methods piece surfaced.** **Heckman: not searched.** **Glennerster: located, but her methods writing is on external validity and policy communication** — adjacent to neither gap.
+- **Gentzkow & Shapiro** deliberately deprioritised: workflow and reproducibility, not idea generation.
+- **The richest unmined source found this pass is Bowmaker's interview volume** — only the Athey interview was read, and the series covers many leading economists on exactly these questions.
+
+## 2026-07-27 — Social-science scoping pass: five new upstreams, the doctrine corpus, two candidate skills
+
+A scoping pass, not an adoption pass. **No files under `Settings/` were created or edited.** The output is analysis plus two designed-but-uninstalled skills, aimed at two capability gaps that none of the five previously tracked upstreams covers: turning a research idea into an economic model, and validating that a candidate question is unanswered, economic, interesting, and finishable. The observed failure that prompted it — Claude fixating on local detail and losing the model's central mechanism — is the criterion (R1 below) most of the accept/decline calls turn on.
+
+Three source categories were swept: GitHub configurations by social scientists, the economics "how to do research" essay corpus, and LLM novelty-assessment systems. Every source is scored against a five-part rubric recorded in [`candidates/README.md`](candidates/README.md): **R1** big picture held under pressure, **R2** grounded novelty, **R3** is it economics, **R4** finite time, **R5** structural fit.
+
+### New tracked upstreams
+
+Five, each with a directory and a pinned SHA in the README table.
+
+- **[`scdenney/`](scdenney/)** (`4ecff19`) — the only upstream that treats *a literature on how to do research* as source material for skills, with a `SOURCES.md` bibliography behind every skill. Candidates: the estimand ladder (theoretical → empirical → estimation, argued separately, **R5**); Sniderman's "beat credible competitors — explication, not demonstration" as a checkable interest test (**R3**); the gate-check on whether a theory is ready for confirmatory predictions (**R4**); "stake in the world, not a gap in the literature" (**R3**); paragraph-to-claim tagging as a re-anchor (**R1**).
+- **[`flonat/`](flonat/)** (`d36fe7d`) — one researcher's full stack, valuable as a record of accumulated failures rather than a template. Candidate: `mark-unverified` **extended to self-authored mathematics** — a comparative static is unverified until actually derived, and *"clean LaTeX compilation is not verification"* (**R2**), with **transient-vs-stationary conflation** named as a specific failure. Plus the `[UNVERIFIED]` dossier requirement (metadata + provenance + searches tried, dated + search hint), which came verbatim out of a user complaint.
+- **[`imbad0202/`](imbad0202/)** (`c816334`) — the most heavily engineered repo in the corpus and the only one that measures its own failure rates before shipping a mitigation. Candidates: FINER scored with a threshold and a rejected-candidates table (**R3**, **R4**); "the question must imply a methodology, else it is too vague" (**R4**); and the one that matters most — **search-bounded novelty**: `SUPPORTED_WITHIN_SEARCH` / `UNRESOLVED`, *never "globally verified"*, with the search strategy and date travelling with the claim (**R2**).
+- **[`Weizhena/`](Weizhena/)** (`e5479f8`) — one workflow, four host variants. Candidate: schema-first fan-out — declare the comparison columns before searching, so results form a matrix (**R2**). Applied to papers rather than topics this is the prior-art comparison table `/idea-validate` needs.
+- **[`HaipingXu/`](HaipingXu/)** (`955c66d`) — advertised as "42 skills for Economics & Political Science"; it is a SuperClaude fork whose agent roster is `architect`, `bug-analyzer`, `code-reviewer`, `tdd-guide`, and a `story-generator` that writes Given-When-Then user stories. Nothing adopted. Tracked and pinned so a future sweep does not re-litigate this from the README blurb.
+
+### New tracked-source corpora
+
+- **[`research-doctrine/`](research-doctrine/)** — Varian (1997), Cochrane (2005), Pischke (2012), Niehaus (2019), Kudamatsu, synthesised by the six decisions a researcher actually faces rather than by author. The Varian, Cochrane and Pischke PDFs were read in full. Two findings drive the candidate designs:
+  - **Varian's four questions** — *who chooses, under what constraints, how do they interact, and **what adjusts** if choices are inconsistent* — are simultaneously a model skeleton and the sharpest available test of whether something is an economics question. A candidate with no answer to the fourth is an empirical regularity in search of one.
+  - **The big-picture mechanism is three parts, and the corpus supplies all three.** A stored one-paragraph contribution (Cochrane: *"Figure out the one central and novel contribution … it will cause some pain, because you will start to realize how much you're going to have to throw out"* — the pain is the mechanism), a scheduled interval (Pischke: *"set aside some time to think about the big picture once a week"*), and a subtraction verdict. None of them is "try harder to remember the goal."
+
+  The **Varian/Pischke fork on literature timing is recorded as a fork, not averaged** — Varian defers the search deliberately, Pischke bounds it but acts early. The candidate exposes it as a mode flag, because a skill that always searches first has silently picked one side.
+
+- **[`ai-research-tooling/`](ai-research-tooling/)** — OpenNovelty's four-phase pipeline (extract claims → retrieve → taxonomy + contribution-level comparison → cited report), the ARS bounded-verdict vocabulary, and Si et al. as calibration. Plus a **first-hand availability table**, executed from this machine: OpenAlex `200` keyless, Crossref `200`, arXiv `200` **over HTTPS only** (HTTP `301`s), Semantic Scholar **`429` keyless, twice**. OpenAlex's `filter=primary_topic.field.id:fields/20` (Economics) works without a key and was verified to narrow "minimum wage monopsony" from 4,014 to 589 on-topic hits — which makes the field-hit ratio a cheap grounded instrument for **R3**.
+
+  Two consequences. First, **Semantic Scholar cannot be a required leg** of any skill here — worth re-checking the verification chain adopted from `sci-brain` into `/lit-review` in the 2026-05 pass, which lists S2 as a step. Second, **none of the four AI systems reviewed implements Varian's third branch**: they all read "no prior work found" as evidence of novelty, where Varian reads it as *either* novelty *or* "you are wrong". That branch became a first-class verdict in the candidate.
+
+### Adoption candidates (designed, not installed)
+
+- **[`candidates/model-build.md`](candidates/model-build.md)** — 8 steps, largely Varian's procedure made executable: answer the four questions (hard stop if Q4 is unanswerable) → write the contribution paragraph → **work three examples before writing any model** → write the simplest model then subtract element by element, each survivor carrying a named consequence-of-removal → derive comparative statics (never assert) → generalise into a canonical model → **re-anchor** → map to data under Cochrane's constraint that you *"work out only the specialized model that you actually take to data."* Produces a Model Memo shaped to be `theorist`'s input, which is what `theorist` currently lacks.
+- **[`candidates/idea-validate.md`](candidates/idea-validate.md)** — prior art via a fixed-column comparison table on OpenAlex/Crossref/arXiv/Zotero, claims decomposed before comparison, the four questions plus the field-ratio test, Varian's interest tests, Pischke's triage including the two-week question, closing on a **closed verdict set**: `ANSWERED` / `PARTIALLY ANSWERED` / `OPEN WITHIN SEARCH` / `INCONCLUSIVE — VERIFY THE CLAIM` / `NOT AN ECONOMICS QUESTION (yet)` / `NOT FINISHABLE AS SCOPED`. Every verdict carries its search strategy and date; every `OPEN WITHIN SEARCH` carries the working-paper caveat, since NBER/CEPR/IZA/SSRN coverage is uneven in OpenAlex and near-absent in arXiv.
+
+  The bounded vocabulary is doing the work a prohibition would otherwise do: rather than instructing the model not to claim novelty, the unbounded claim is simply not sayable.
+
+### Skipped
+
+- **The conjoint / list-experiment / survey-design cluster** (`scdenney`) — over-specific to someone else's research programme, the criterion that ruled out pedrohcgs's DiD stack.
+- **The `model-committee` / `model-council-voting` / `*-orchestrate` family** (`scdenney`) and **`grill-me` / `devils-advocate` / `multi-perspective`** (`flonat`) — overlap `/council`.
+- **Essentially all of ARS's machinery** (`imbad0202`) — schemas, migrations, `terminal_policies`, policy hashes, content locks, 22 CI workflows, the Material Passport, the 39-agent panel. A distributed public product with backwards-compatibility obligations; we are one user with no installed base. Adopting it would be the archetypal introducing-a-mechanism-vs-fixing-one.
+- **The whole `Weizhena` skill family** — its natural home is `/lit-review --deep`, which already has multi-strategy fan-out, dedupe-merge, and the hollow-arm gate. Only the schema-first shape was taken.
+- **Everything in `HaipingXu`** — wrong toolchain (the vendored SuperClaude `sc/` pack, nine software-engineering agents) or overlap (`research-init`, `zotero-*`, `rebuttal-writer`, `literature-reviewer`).
+- **Vendored third-party skills** (`flonat`'s `xlsx`/`docx`/`pdf`/`webapp-testing`), **the `codex/` mirrors** (`scdenney`), **the zh/codex quadruplication** (`Weizhena`) — packaging.
+- **`flonat`'s `ideas` skill** — despite the name, an inbox for Claude-infrastructure improvement ideas, not research ideas.
+- **The Popper/DAG/SUTVA/FPCI scaffolding** in `scdenney`'s `hypothesis-building` §1 — standard practice restated, exactly what the July rightsizing pass cut from our own files.
+
+### Noted, not ported
+
+- **`skill-forced-eval.js`** (`HaipingXu`) — a hook forcing explicit skill-selection evaluation. Relevant to the deferred "context-load audit + router skill" decision, not to this pass.
+- **`math-proof` → `symbolic-check` → `numerical-check`** (`flonat`) — our `theorist`/`theorist-critic` pair has no computational leg. Revisit once `/model-build` exists to feed it.
+- **Claim-strength ladder** (`imbad0202`) — *is consistent with < associated < predicts < causes*, with a no-silent-move invariant. Belongs with `writer-critic`; out of scope here.
+- **Baseline-first design** (`imbad0202`) — measure the current model's own failure rate before writing the mitigation. A method note for `/create-skill` rather than a skill.
+
+### Housekeeping
+
+- **All five pre-existing `_clones/` checkouts fast-forwarded to their recorded SHAs.** `sci-brain` had drifted to `3b5ad79` against a recorded `df5a384`; the checkout was blocked by 42 files of pure CRLF noise from Dropbox-on-Windows (5,827 insertions against 5,827 deletions), cleared with a forced checkout. The next sweep's `git log <sha>..origin/HEAD` is now meaningful for all ten tracked repos.
+- **`baseline.md` is stale** and was left alone, since fixing it is a `Settings/`-adjacent edit and this pass was scoping-only. Its Agents table lists 5 of 11 — `editor`, `paper-referee`, `methods-referee`, `writer-critic`, `theorist`, `theorist-critic` are missing — and its Commands table omits `catchup` and `setup-myriad-ssh`.
+
+### Not done
+
+- **Neither candidate was built.** By design: read the sketches, decide which patterns survive, then build.
+- **Six doctrine sources catalogued but unread** — Finkelstein, Rubinstein (×2), Levine, Dixit, Gentzkow & Shapiro — with URLs recorded in `research-doctrine/README.md` so the next pass resumes without re-searching. Hamermesh, Rasul, Ely, Athey/Imbens, Glennerster and Heckman were not searched at all.
+- **Second-hand attributions flagged.** Druckman, Sniderman, Mutz, Lundberg–Johnson–Stewart and Lakens are quoted via `scdenney`'s codification, not read directly. Marked as such in the doctrine README, and to be checked against the originals before any becomes doctrine in an installed skill.
+- **Two arXiv entries listed as leads, not read** — the SDP 2025 novelty paper and ResearchStudio-Idea. Flagged in `ai-research-tooling/README.md`.
+
 ## 2026-07-27 — Claude 5 rightsizing + consolidation pass
 
 Prompted by the July Claude Code blog, chiefly [*The new rules of context engineering for Claude 5 generation models*](https://claude.com/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models) (Anthropic cut >80% of Claude Code's own system prompt with no measured loss) and [*Steering Claude Code*](https://claude.com/blog/steering-claude-code-skills-hooks-rules-subagents-and-more). Two changes: skills were rewritten to state only what departs from default behaviour, and the collection was cut down to what is actually reachable. See `baseline.md` for the resulting inventory.
