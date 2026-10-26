@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-10-26 — `humanize-auditor` repaired and refreshed
+
+Prompted by seminar feedback that the Oct 2026 deck read as LLM-written. The agent had been unregistered since the July consolidation: its frontmatter had no `name:` field, so Claude Code never loaded it, and with `/humanize` deleted there was no route to the audit at all. The always-on list in `latex-general.md` did not stop the tells; prevention at write time needs a read-only audit after.
+
+Rewritten against blader/humanizer v3.1.0 (2026-10-16, MIT; built on Wikipedia's "Signs of AI writing"). Kept: audit-only, the econ carve-outs, density-based severity. Changed: patterns ordered strongest first with structural tells (not-X-but-Y, one-line closers, deep-sounding sayings, staged run-ups, arguing with no one) ahead of vocabulary, since word lists date with each model release; *weak alone* marking for dashes, single hedges, hyphenation. Added: a Beamer section (bold-label bullets, effect titles and Title Case, arrows for verbs, takeaway lines restating bullets, fixed three-bullet frames), LaTeX dash carve-outs (ranges, joint names), and a rule that suggested rewrites may not add facts or swap one tell for another.
+
+Recalibrated after the first run on the seminar deck: it ranked by frequency and led with bold labels, "Fact N:" titles and `$\to$` bullets, which the user judged ordinary Beamer conventions, not tells. Now: rank by how distinctively LLM a habit is; formatting (§18–§20) reported only in extreme cases, one summary line, capped LOW; slide layouts exempt from §6/§11. Added §8b colon-joined fragments ("Label: payoff" with the colon standing in for a verb), reported as a share of bullets — the deck had 70 of 186.
+
 ## 2026-07-27 — `/model-build` shipped
 
 First `Settings/` change in this thread. The two scoping passes below designed it; this builds it. `Settings/commands/model-build.md`, 179 lines — within the house range and shaped to the Claude 5 doctrine (departures only; no exposition of what an equilibrium or a comparative static is).
