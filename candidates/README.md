@@ -1,11 +1,17 @@
 # Adoption candidates
 
-Skills designed but **not installed**. Nothing under `Dropbox (Personal)/Claude/Settings/` was changed by the pass that produced these; they exist so the design can be read and edited before anything lands.
+Skills designed here so they can be read and edited before anything lands in `Dropbox (Personal)/Claude/Settings/`. The Status column says which are live; the installed copy is then the source of truth and the file here is the design record.
 
 | Candidate | Gap | Sketch | Status |
 |---|---|---|---|
 | `/model-build` | Research idea → economic model: primitives, agents, timing, information, equilibrium concept, comparative statics, moment/data mapping | [model-build.md](model-build.md) | **Built 2026-07-27** — `Settings/commands/model-build.md`, 179 lines. Sketch retained as the design record. |
-| `/idea-validate` | Has this exact question been answered? Is it an economics question? Is it interesting enough and answerable in finite time? | [idea-validate.md](idea-validate.md) | Sketch only |
+| `/idea-validate` | Is one idea important, feasible, new and finishable? | [idea-validate.md](idea-validate.md) (design) | **Installed 2026-12-21**: [commands/idea-validate.md](commands/idea-validate.md) |
+| `/find-setting` | Mechanism or model → the markets that fit it, graded on design traces | — | Draft, in testing: [commands/find-setting.md](commands/find-setting.md) |
+| `/research-ideation` | Setting, dataset or puzzle → question. Replaces the installed version | — | **Installed 2026-12-21**: [commands/research-ideation.md](commands/research-ideation.md) |
+| `/start` | Sync, job check, outcome, stopping rule, pre-approved queue | — | **Installed 2026-12-21**: [commands/start.md](commands/start.md) |
+| `/catchup`, `/session-log` | Condenser support; `/done` reports against the goal | — | **Installed 2026-12-21**: [commands/](commands/) |
+
+Supporting files: `Settings/references/ideation-filters.md` (read by the three idea skills; personal, so kept out of this repo), [hooks/session-goal.sh](hooks/session-goal.sh) (**not installed**; repeats the `/start` goal with each prompt), [bin/show.sh](bin/show.sh) (**installed 2026-12-21**; opens a WSL file in its Windows application).
 
 Each sketch carries per-step provenance (which upstream or which essay supplies the step), a `create-skill` checklist self-assessment, and an open-design-questions section. Sketch level means: purpose, triggers, mode table, step outline, output shape. Not installable files.
 

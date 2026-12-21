@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-21 — Session opening and idea skills
+
+Prompted by a review of the whole setup against the user's own session history. Two weak spots: sessions drift from their purpose, and idea generation rarely yields anything usable.
+
+- **`/start` (new).** Sync, outstanding jobs, then one outcome with a stopping rule and a queue of approved steps. Distinct from `/catchup`, which looks back over a week. Suggestions during the session are labelled on goal / side question / idle compute.
+- **`/idea-validate` (new).** Built from the July sketch with the order changed: importance and data come before prior art, because they kill more ideas and cost less to check.
+- **`/research-ideation` (rewritten).** Starts from a setting, dataset or puzzle; the user picks the fact that looks odd. `--perspectives` and the descriptive-to-causal question ladder are gone.
+- **`/catchup`, `/session-log`.** Check Condenser as well as Myriad. A machine that cannot reach a cluster reports "not checked" and draws no conclusion about the job. `/done` reports against the `/start` goal.
+- **`show.sh`.** Opens a WSL file in its Windows application, since WSL sessions cannot display PDFs or images.
+- **Settings.** Removed `CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING` and the `[1m]` model suffix, both obsolete.
+
+**Not installed:** `/find-setting` (mechanism → markets; still in testing) and the `session-goal.sh` hook. The new idea skills mention `/find-setting`, which does not resolve until it ships. Previous versions of the three replaced commands are in `Settings/_retired/`. `/start`, `/idea-validate` and `/research-ideation` have not yet been run on real work.
+
 ## 2026-10-26 — `humanize-auditor` repaired and refreshed
 
 Prompted by seminar feedback that the Oct 2026 deck read as LLM-written. The agent had been unregistered since the July consolidation: its frontmatter had no `name:` field, so Claude Code never loaded it, and with `/humanize` deleted there was no route to the audit at all. The always-on list in `latex-general.md` did not stop the tells; prevention at write time needs a read-only audit after.

@@ -30,12 +30,14 @@ Essays and papers on how research is done, tracked separately from the SHA-based
 
 ## Adoption candidates
 
-Designed but not installed. See [candidates/](candidates/).
+Designed here before installation; status per skill in [candidates/](candidates/).
 
 | Candidate | Gap it closes |
 |---|---|
 | [`/model-build`](candidates/model-build.md) | Research idea → economic model (primitives, equilibrium, comparative statics, moment mapping) |
-| [`/idea-validate`](candidates/idea-validate.md) | Has this been answered? Is it economics? Is it interesting and finishable? |
+| [`/idea-validate`](candidates/idea-validate.md) | Is one idea important, feasible, new and finishable? |
+| [`/find-setting`](candidates/commands/find-setting.md) | Mechanism or model → the markets that fit it |
+| [`/start`](candidates/commands/start.md) | Open a session: sync, jobs, outcome, stopping rule, queue |
 
 ## Upstream tracking
 
