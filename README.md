@@ -45,16 +45,16 @@ Last-reviewed upstream HEAD for each tracked repo. When checking for new upstrea
 
 | Repo | Upstream | Last-reviewed SHA | Reviewed on |
 |---|---|---|---|
-| pedrohcgs/claude-code-my-workflow | [link](https://github.com/pedrohcgs/claude-code-my-workflow) | `be53c12` | 2026-07-27 |
-| hsantanna88/clo-author | [link](https://github.com/hsantanna88/clo-author) | `d36c408` | 2026-07-27 (no upstream change) |
-| mattpocock/skills | [link](https://github.com/mattpocock/skills) | `ed37663` | 2026-07-27 |
-| chrisblattman/claudeblattman | [link](https://github.com/chrisblattman/claudeblattman) | `12e14d4` | 2026-07-27 |
-| QuantumBFS/sci-brain | [link](https://github.com/QuantumBFS/sci-brain) | `df5a384` | 2026-07-27 |
-| scdenney/open-science-skills | [link](https://github.com/scdenney/open-science-skills) | `4ecff19` | 2026-07-27 (first review) |
-| flonat/flonat-research | [link](https://github.com/flonat/flonat-research) | `d36fe7d` | 2026-07-27 (first review) |
-| imbad0202/academic-research-skills | [link](https://github.com/imbad0202/academic-research-skills) | `c816334` | 2026-07-27 (first review) |
-| Weizhena/Deep-Research-skills | [link](https://github.com/Weizhena/Deep-Research-skills) | `e5479f8` | 2026-07-27 (first review) |
-| HaipingXu/social-science-claude-scholar | [link](https://github.com/HaipingXu/social-science-claude-scholar) | `955c66d` | 2026-07-27 (first review) |
+| pedrohcgs/claude-code-my-workflow | [link](https://github.com/pedrohcgs/claude-code-my-workflow) | `fe70774` | 2026-12-21 |
+| hsantanna88/clo-author | [link](https://github.com/hsantanna88/clo-author) | `142c9f7` | 2026-12-21 |
+| mattpocock/skills | [link](https://github.com/mattpocock/skills) | `6634aff` | 2026-12-21 |
+| chrisblattman/claudeblattman | [link](https://github.com/chrisblattman/claudeblattman) | `6eabccb` | 2026-12-21 (check yearly) |
+| QuantumBFS/sci-brain | [link](https://github.com/QuantumBFS/sci-brain) | `1f433a9` | 2026-12-21 |
+| scdenney/open-science-skills | [link](https://github.com/scdenney/open-science-skills) | `9048a97` | 2026-12-21 (history rewritten upstream) |
+| flonat/flonat-research | [link](https://github.com/flonat/flonat-research) | `fbb0d35` | 2026-12-21 |
+| imbad0202/academic-research-skills | [link](https://github.com/imbad0202/academic-research-skills) | `03fec68` | 2026-12-21 (check yearly) |
+
+No longer tracked (2026-12-21): Weizhena/Deep-Research-skills and HaipingXu/social-science-claude-scholar, both inactive.
 
 ## Own changes
 

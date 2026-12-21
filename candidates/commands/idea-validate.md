@@ -28,8 +28,10 @@ Read `~/.claude/references/ideation-filters.md` first.
 
 **3. Has it been done?** Search **claim by claim**, not for the idea as a whole. Give each search to a fresh agent with the claim and nothing about whether anyone hopes it is new. Search Zotero, NBER, CEPR, SSRN, OpenAlex and job-market pages.
 
-| Claim | Closest paper (opened) | What it shows | What is left |
-|---|---|---|---|
+| Claim | Closest paper | Read: full / abstract | What it shows | What is left |
+|---|---|---|---|---|
+
+An abstract is enough to flag a paper, not to conclude that it answers the claim or to criticise its method.
 
 Novelty can sit in one claim out of four. Say which one carries the paper.
 

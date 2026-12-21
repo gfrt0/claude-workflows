@@ -6,7 +6,7 @@ Skills designed here so they can be read and edited before anything lands in `Dr
 |---|---|---|---|
 | `/model-build` | Research idea → economic model: primitives, agents, timing, information, equilibrium concept, comparative statics, moment/data mapping | [model-build.md](model-build.md) | **Built 2026-07-27** — `Settings/commands/model-build.md`, 179 lines. Sketch retained as the design record. |
 | `/idea-validate` | Is one idea important, feasible, new and finishable? | [idea-validate.md](idea-validate.md) (design) | **Installed 2026-12-21**: [commands/idea-validate.md](commands/idea-validate.md) |
-| `/find-setting` | Mechanism or model → the markets that fit it, graded on design traces | — | Draft, in testing: [commands/find-setting.md](commands/find-setting.md) |
+| `/find-setting` | Mechanism or model → the markets that fit it, graded on design traces | — | **Installed 2026-12-21** after two blind tests: [commands/find-setting.md](commands/find-setting.md) |
 | `/research-ideation` | Setting, dataset or puzzle → question. Replaces the installed version | — | **Installed 2026-12-21**: [commands/research-ideation.md](commands/research-ideation.md) |
 | `/start` | Sync, job check, outcome, stopping rule, pre-approved queue | — | **Installed 2026-12-21**: [commands/start.md](commands/start.md) |
 | `/catchup`, `/session-log` | Condenser support; `/done` reports against the goal | — | **Installed 2026-12-21**: [commands/](commands/) |

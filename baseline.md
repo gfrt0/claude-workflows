@@ -58,7 +58,7 @@ All in `Settings/rules/`, symlinked to `~/.claude/rules/`.
 
 ## Commands
 
-All in `Settings/commands/`, symlinked to `~/.claude/commands/`.
+All in `Settings/commands/`, symlinked to `~/.claude/commands/`. Sixteen commands with no recorded use were moved to `Settings/_retired/` on 2026-12-21; see CHANGELOG.
 
 `done` is a symlink to `session-log`, so the file count is one higher than the number of distinct commands.
 
@@ -67,32 +67,17 @@ All in `Settings/commands/`, symlinked to `~/.claude/commands/`.
 | `catchup` | Repo-activity briefing over the last week, including Myriad and Condenser jobs where the machine can reach them |
 | `commit` | Full branch-PR-merge cycle: review, commit, push, PR, merge. **Absorbed `/review-commit` (2026-07-27)** |
 | `compile-latex` | 3-pass pdflatex + bibtex compilation for subfiles layout |
-| `council` | **New (claudeblattman).** Parallel critics + separate-context synthesis. Hard cap 5, single round, no debate. **Updated (2026-07):** every synthesis branch closes on the cross-critique — "what did all N critics miss?" — to catch convergent blind spots. Modes: `--chef-skill` (skill/tool review, no persona files), `--type plan\|decision` (routes to existing agents). `--type paper` retired 2026-07-27 in favour of `/review-paper` |
-| `create-lecture` | 6-phase gated workflow for building Beamer lectures from papers |
-| `create-skill` | **New (mattpocock).** Meta-skill for designing new commands/agents consistently. **Absorbed `/learn` (2026-07-27)** as an extraction mode. **Updated (mattpocock v1.1, 2026-07):** *Skill craft* section — model-invoked (context load) vs user-invoked (cognitive load), information hierarchy + progressive disclosure, leading words, six failure modes (no-op, negation, premature completion, duplication, sediment, sprawl) |
-| `deep-audit` | 4-agent parallel audit of agents, commands, rules, hooks consistency |
+| `find-setting` | **New (2026-12-21).** Mechanism or model → real markets that fit it: screens, source-family sweep, design traces, a data sheet and an evidence-then-model sketch (Mahoney 2022) for each top setting, 200 MB download limit per idea |
 | `idea-validate` | **New (2026-12-21).** Tries to kill one idea: importance, data, prior art claim by claim, finishability; six verdicts |
 | `interview-me` | One-question-at-a-time structured interview. **`--batch` (mattpocock v1.1, 2026-07):** ask the whole frontier of the decision tree each round instead. Default mode formalises a vague research idea into a Research Spec + Requirements Spec. **`--plan` mode (folds in mattpocock's `grill-me`):** walk an existing plan's decision tree to reach shared understanding. **`--grill` flag:** adversarial tone in either mode. **Updated (QuantumBFS):** reads profile + prior specs at startup, append-only session log (interruption-safe), Phase 6 verifies the gap via `/lit-review` instead of asserting novelty from memory |
 | `lit-review` | Structured literature search with Zotero MCP, gap identification, BibTeX extraction. **Updated (QuantumBFS):** `--deep` flag runs parallel multi-strategy search (landscape/adjacent/cross-vocabulary/cross-method/historical), dedupe-merged; callable as a grounding subroutine by ideation/interview. **Updated (claudeblattman, 2026-07):** hollow-arm gate — `--deep` workers report a search log + a verifiable identifier per paper; zero-search/zero-identifier workers are labelled `synthesis-only`, excluded from the dedupe merge, and reported as unverified leads |
 | `model-build` | **New (2026-07-27).** Research idea → economic model: Varian's four questions (hard stop if "what adjusts" is unanswerable), contribution paragraph, then an **intuition ledger** — adjacent variations of a worked instance, answered by the user and classified firm / vague / dismissed / prior. Then the simplest model that resolves the vague rows, derived comparative statics, re-anchor, and the moment/data mapping. Writes a Model Memo to the Obsidian vault beside its idea note; produces `theorist`'s input |
-| `new-research-project` | Scaffolds LaTeX project: directories, preamble, Zotero bib symlink, main doc with subfiles, README, .gitignore |
 | `obsidian-vault` | **New (mattpocock, adapted).** Search/create/link notes in the zettelkasten vault at `/mnt/d/dropbox (personal)/zettelkasten/`. Uses the `obsidian` MCP server (mcp-vault) over raw grep/find. Conventions: title case, mostly flat, wikilinks-only organisation, index notes |
-| `refactor-estimation` | **New (mattpocock).** Diagnose and fix architectural problems in estimation code (deep modules, separation of concerns). **Updated (mattpocock v1.1, 2026-07):** scan scoped to where the change is landing (YAGNI); `codebase-design` vocabulary — module / interface / depth / seam |
 | `research-ideation` | **Rewritten 2026-12-21.** Setting, dataset or puzzle → question: establishes the surprising facts, the user picks the odd one, at most three questions, the best tested with `/idea-validate` before it is shown |
-| `review-paper` | Multi-agent manuscript review: paper-referee + writer-critic in parallel, then synthesis. **`--peer --variance N` (pedrohcgs, 2026-07):** N independently dispositioned referees off one desk review → decision distribution + concern-frequency table instead of a point verdict |
-| `revise-paper` | **New (mattpocock).** Execute manuscript revisions from a review report, with LaTeX-aware editing |
 | `setup-myriad-ssh` | Repairs SSH access to the UCL Myriad cluster — stale ControlMaster sockets, agent state, "too many auth failures" |
 | `setup-overleaf-sync` | Configures GitHub Actions workflow for bidirectional GitHub-Overleaf sync |
 | `session-log` (alias `done`) | On-demand session log: what was done, key decisions, open questions. One file, two names — `done.md` is a symlink |
 | `start` | **New (2026-12-21).** Opens a session: sync, outstanding jobs, outcome, stopping rule and a pre-approved queue. Forward-looking; `/catchup` looks back |
-| `slide-excellence` | Multi-agent review: visual + pedagogy + proofreading + TikZ + substance |
-| `tdd` | **New (mattpocock) + folds in prior `test-estimation`.** General-purpose TDD with vertical-slice tracer bullets, integration-style tests, mock-at-boundaries, Ousterhout deep-modules. **`--estimator` flag** activates the structural-estimator specialisation (known-solution, Monte Carlo recovery, gradient verification, regression snapshots). **Updated (mattpocock v1.1, 2026-07):** loop is red → green; refactoring moved out of the loop into a review handoff |
-| `figure-taste` | **New (QuantumBFS, adapted).** Renders a figure/plot/TikZ diagram to an image, looks at it, reads the source, scores 11 general + 7 scientific-plot rules with severity. Gates on display context (slide vs journal column). Report-only. The only reviewer that sees pixels |
-| `flow` | **New (QuantumBFS).** CDCL-style autonomous solver for one stuck target: what-if → simulate → analyze/note/backjump → pivot after 3 no-progress trials, notes kept across restarts. Journals every trial; EXHAUSTED runs still deliver the dead-end map |
-| `grant-proposal` | **New (pedrohcgs, adapted).** ERC/UKRI/NSF/foundation profiles; scaffolds from an `/interview-me` spec and runs the coherence pass (objectives ↔ methods ↔ budget ↔ timeline ↔ DMP). Refuses to run without a spec |
-| `syllabus` | **New (pedrohcgs).** Sequence by dependency, measurable objectives, assessment scheme, and a week → lecture work-list for `/create-lecture`. Ends on a gap summary |
-| `teach-from-paper` | **New (pedrohcgs).** One paper → lecture outline, 3-5 teachable results with intuition and failure mode, slide skeleton for `/create-lecture`, discussion questions, exercise brief. Gates on audience level |
-| `validate-bib` | Cross-reference citations against Zotero bibliography |
 
 **Retired (2026-07-27), deleted outright — no `_retired/` copy, recoverable only from Dropbox history:** the thin agent wrappers `proofread`, `visual-audit`, `pedagogy-review`, `humanize`; the merged-away `review-commit`, `learn`, `review-plan`; and the narrow one-shots `aspirational-abstract`, `notation-glossary`, `devils-advocate`, `context-status`. Agents `tikz-reviewer` and `verifier` folded into `slide-auditor`.
 

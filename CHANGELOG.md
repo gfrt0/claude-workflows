@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-21 — Usage audit: 16 commands retired; `/find-setting` installed; upstream review
+
+**Retired 16 of 30 commands** to `Settings/_retired/`: council, create-lecture, create-skill, deep-audit, figure-taste, flow, grant-proposal, new-research-project, refactor-estimation, review-paper, revise-paper, slide-excellence, syllabus, tdd, teach-from-paper, validate-bib. None was ever typed (prompt history on the main laptop, February-December 2026), called automatically in the last month of transcripts, or named in any project's session logs or reports. Together they were 2,071 of 3,854 command lines. The reviewer and theorist agents stay: logs show they are used often, called directly rather than through the wrapper commands. Live references to retired commands were reworded. **Standing rule from this audit: import only what the user can name a recent need for.**
+
+**`/find-setting` installed** after two blind tests on the airport-slots prompt of 2026-12-18. Changes from the tests: breadth first (20-30 settings), no kills from memory, unknowns kept visible, a data sheet with real rows, and an evidence-then-model sketch rated on Mahoney's (2022) five principles. Evidence against the mechanism redirects the question instead of killing the setting, with the distance from the original question stated. Downloads are capped at 200 MB per idea, one at a time, after the second test slowed the machine.
+
+**Upstream review** (8 repos, SHAs bumped; Weizhena and HaipingXu dropped as inactive). Adopted:
+- the compaction hooks carry the `/start` goal and save state per session, not per project;
+- `/lit-review` and `/idea-validate` record whether each paper was read in full or as an abstract, count independent support, and look for nulls;
+- Monte Carlo seeding by replication index, and a statement of which assumptions a quoted simulation satisfies, in the Python and Julia rules;
+- comparisons between implementations must be shown able to fail (working-style rule).
+
+**New sources scouted** (pstack and economics repos; report in `session_logs/working-notes/`). Adopted: four recovery checks in the structural design checklist, from lancegui/causal-powers, and a line in `/start` on testing a shared assumption after two failed fixes, from pstack. Nothing else; nothing in economics beat the new idea skills.
+
 ## 2026-12-21 — Session opening and idea skills
 
 Prompted by a review of the whole setup against the user's own session history. Two weak spots: sessions drift from their purpose, and idea generation rarely yields anything usable.

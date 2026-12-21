@@ -44,6 +44,6 @@ Keep it under 20 lines. The queue is worth most in half-focused mode, so fill it
 - **Label any suggestion of your own:** `on goal` (say how it changes the outcome), `side question`, or `idle compute` (worth running only because the machine is free). Offer one, the best, not a menu.
 - **"Goal met, stop here" is a complete answer.** Give it as soon as STOP WHEN holds, and say it before proposing anything else.
 - **When the queue is empty,** say so. Do not refill it with your own ideas.
-- **Third variation on the same step without the answer changing:** stop and say what has been learnt, and whether another try could change the conclusion.
+- **Third variation on the same step without the answer changing:** stop and say what has been learnt, and whether another try could change the conclusion. If two failed attempts share an assumption, write it down and test it before a third.
 - New ideas go under PARKED, in one line, and the work continues.
 - If the user changes direction, update the file. It is theirs to change.
