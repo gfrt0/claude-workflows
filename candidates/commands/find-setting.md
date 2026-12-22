@@ -94,6 +94,13 @@ Rate each row **strong / plausible / weak / unknown**, with the reason. The rati
 
 **When the evidence contradicts the mechanism, keep the setting and question the mechanism.** First check that the figure is right. Then say which mechanism the pattern does fit, whether that one passes the stakes and value screens, and restate the question around it. The better the data and variation, the harder to try. Mark the entry **redirected**, and give the original question next to the new one, with one line on how far it has moved: same mechanism, neighbouring mechanism, or a different paper. Within a tier, settings that still answer the original question come first. Drop it only when no mechanism worth a paper fits, or when there is no variation to speak of.
 
+**Two checks before a setting is a finalist.** Both are cheap, and either can sink an idea that looks good on paper:
+
+- **Count the cases.** How many units, events or pounds does the mechanism act on? Take the number from the data, within the download limit, and give it next to the total ("29 of 635 closures"). If the mechanism bites on a small corner of the market, the stakes screen fails, whatever the size of the market.
+- **Read the rule.** Open the regulation, guidance or application form behind the design trace. Check that it does not dictate the response the paper would measure (a grant that requires expansion shows compliance, not demand), and that it is applied in practice (look for the jump or the date in the data). A trace that fails either is graded `none`, with the reason.
+
+If one cannot be done, name it as the Tier 2 blocker.
+
 If the cheapest kill check can be run within the download limit or on published figures, run it and report the number. Otherwise describe it, with the size of the download it needs. A candidate can lose Tier 1 at this step, but a surprising result goes through the redirect rule first.
 
 **6. Report.** Write `quality_reports/settings_<template>_<YYYY-MM-DD>.md`:

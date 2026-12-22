@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-22 — `/find-setting`: two checks before Tier 1
+
+First real use of `/idea-validate`, on three Tier 1 settings from the `/find-setting` rerun: one pursue, one narrow, one drop. None is being pursued; the point was to test the chain. Two of the three were weakened by things `/find-setting` could have caught cheaply, so Step 5 now requires a count of the cases the mechanism acts on, and a reading of the rule behind the design trace (does it dictate the response, is it applied in practice).
+
 ## 2026-12-21 — Usage audit: 16 commands retired; `/find-setting` installed; upstream review
 
 **Retired 16 of 30 commands** to `Settings/_retired/`: council, create-lecture, create-skill, deep-audit, figure-taste, flow, grant-proposal, new-research-project, refactor-estimation, review-paper, revise-paper, slide-excellence, syllabus, tdd, teach-from-paper, validate-bib. None was ever typed (prompt history on the main laptop, February-December 2026), called automatically in the last month of transcripts, or named in any project's session logs or reports. Together they were 2,071 of 3,854 command lines. The reviewer and theorist agents stay: logs show they are used often, called directly rather than through the wrapper commands. Live references to retired commands were reworded. **Standing rule from this audit: import only what the user can name a recent need for.**
