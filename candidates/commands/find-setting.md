@@ -15,7 +15,7 @@ From a mechanism to the markets that fit it. The user has the economics and lack
 | `--extend <report>` | Reuse the screens and the dead list of an earlier report; search new source families only |
 | `help` | Print this table and stop |
 
-Chain: **`/find-setting`** → `/idea-validate` (one survivor) → `/model-build`.
+Chain: **`/find-setting`** → `/idea-validate` (one survivor) → `/setup-research-project` → `/model-build`.
 Starting from a setting, dataset or puzzle instead: `/research-ideation`.
 
 **Check the direction first.** If the request already fixes the market, or brings its own dataset, there is nothing to search for, even when it also names a model. Say so in one line, read `~/.claude/commands/research-ideation.md` and follow that instead.
@@ -125,6 +125,8 @@ In the conversation, open each Tier 1 entry with five plain lines, readable by a
 5. **What the model is for:** the number or comparison the evidence cannot give.
 
 Then any redirect, the weakest link, the blockers and any pattern in the deaths ("most fail on X"). Use the same five lines whenever the question changes in follow-up work. A Tier 1 entry reported without its data and evidence is unfinished. If nothing clears the hard screens, say so and say which screen to relax.
+
+Close by asking which entry, if any, to put through `/idea-validate`. One that survives gets its own repository with `/setup-research-project`; follow-up work on it happens there.
 
 ## Rules
 

@@ -38,6 +38,7 @@ Designed here before installation; status per skill in [candidates/](candidates/
 | [`/model-build`](candidates/model-build.md) | Research idea → economic model (primitives, equilibrium, comparative statics, moment mapping) |
 | [`/idea-validate`](candidates/idea-validate.md) | Is one idea important, feasible, new and finishable? |
 | [`/find-setting`](candidates/commands/find-setting.md) | Mechanism or model → the markets that fit it |
+| [`/setup-research-project`](candidates/commands/setup-research-project.md) | An idea worth pursuing → its own private repository and a handoff |
 | [`/start`](candidates/commands/start.md) | Open a session: sync, jobs, outcome, stopping rule, queue |
 
 ## Upstream tracking

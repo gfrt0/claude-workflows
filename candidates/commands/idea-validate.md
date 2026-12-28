@@ -57,6 +57,8 @@ Give the single most likely cause of death even under PURSUE, and one line on wh
 
 Save to `quality_reports/idea-validation_<topic>_<YYYY-MM-DD>.md`. On DROP or ANSWERED, offer to add the idea to the dead list in the filters file.
 
+**On PURSUE or NARROW, offer `/setup-research-project`**, so that the two-week test runs in the project's own repository and not in the workbench. On BLOCKED, offer it only if the user wants to go after the obstacle. Skip the offer if the idea already has a repository.
+
 ## Midway (`--midway`)
 
 Read the design note, the result tables, the oldest and newest session logs, and those where the direction changed. Work from the record: do not run new analysis, name the check instead. Cite a file for every statement about the project, and open the passage around any line a verdict rests on.

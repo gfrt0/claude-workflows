@@ -26,6 +26,6 @@ From a place to its question. The user has a setting, a dataset, or something th
 
 4. **Put the best one through `/idea-validate`** before presenting any. If it dies, say what killed it and test the next.
 
-5. **Present the survivor first**, then what died and why. Save to `quality_reports/research_ideation_<topic>_<YYYY-MM-DD>.md`.
+5. **Present the survivor first**, then what died and why. Save to `quality_reports/research_ideation_<topic>_<YYYY-MM-DD>.md`. If the user wants to pursue it, the next step is `/setup-research-project`: data work and estimation belong in the project's own repository.
 
 Cite only papers opened in this session or found in Zotero.

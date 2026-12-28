@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-28 — `/setup-research-project`: an idea worth pursuing gets its own repository
+
+The idea skills ended with a report in a shared folder, and nothing said when to leave it. New command, replacing `/new-research-project` (retired 2026-12-21), which built a LaTeX skeleton and neither a repository nor a handoff. It confirms a name and a file list, creates a private repository, brings the work over, and writes a handoff in two parts: `docs/idea.md` for what lasts, and a first session log that `/start` picks up. The LaTeX skeleton is dropped.
+
+`/idea-validate` offers it on PURSUE and NARROW, and on BLOCKED if the user wants to go after the obstacle. `/find-setting` and `/research-ideation` point to it. Not yet run.
+
 ## 2026-12-28 — `/find-setting`: test the behaviour before Tier 1
 
 From a review of its first real use: two invocations, three searches. Breadth, real data and quick kills worked. The ideal-paper table did not: a finalist rated strong on variation was parked the same day, because the rating described how much the outcome moved, not the variation that identifies the model. Checked against the article, [Mahoney (2022)](https://doi.org/10.1257/jep.36.3.211) means identifying variation, and wants a fact behind each modelling choice. Changes:
