@@ -17,7 +17,7 @@ See [baseline.md](baseline.md) for a snapshot of our current setup.
 | flonat | flonat | 2026-07 | [flonat/](flonat/) | flonat-research: ~90 skills, 14 rules; `mark-unverified` extended to self-authored mathematics, measurement discipline, failure-mode register |
 | Cheng-I Wu | imbad0202 | 2026-07 | [imbad0202/](imbad0202/) | academic-research-skills: FINER-scored research questions, search-bounded novelty claims, advisory-first discipline |
 | Weizhena | Weizhena | 2026-07 | [Weizhena/](Weizhena/) | Deep-Research-skills: schema-first research fan-out, resume-by-artifact |
-| Francesco Salvi, from Andre Huang | frasalvi | 2026-12 | [frasalvi/](frasalvi/) | research-companion plugin, built on Carlini's essay: best-case conclusion and "who is ahead" added to `/idea-validate`; plugin not installed |
+| Francesco Salvi, from Andre Huang | frasalvi | 2026-12 | [frasalvi/](frasalvi/) | research-companion plugin, built on Carlini's essay: best-case conclusion and "who is ahead" added to `/idea-validate`, plus a `--midway` check for projects under way; plugin not installed |
 | Haiping Xu | HaipingXu | 2026-07 | [HaipingXu/](HaipingXu/) | social-science-claude-scholar: advertised as econ/polisci, is a SuperClaude fork. Nothing adopted; tracked so the blurb is not re-litigated |
 
 ## Tracked sources (non-repo)

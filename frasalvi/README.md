@@ -16,7 +16,7 @@ One command runs seed → diverge → deepen → compare → evaluate → finali
 |---|---|
 | Write the best-case conclusion before doing the work | `/idea-validate` leg 1 |
 | Who is ahead, and what is your advantage | `/idea-validate` leg 3 |
-| Continue / pivot / kill for a running project | Draft: [`../candidates/idea-midway.md`](../candidates/idea-midway.md), rewritten for economics |
+| Continue / pivot / kill for a running project | `/idea-validate --midway`, rewritten for economics; design record in [`../candidates/idea-midway.md`](../candidates/idea-midway.md) |
 
 ## Skipped
 

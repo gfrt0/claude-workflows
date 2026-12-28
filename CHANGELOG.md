@@ -1,15 +1,14 @@
 # Changelog
 
-## 2026-12-28 — `/idea-validate`: best-case conclusion, and who is ahead
+## 2026-12-28 — `/idea-validate`: best-case conclusion, who is ahead, and `--midway`
 
-From a review of the research-companion plugin (see [frasalvi/](frasalvi/)), itself based on [Carlini (2026)](https://nicholas.carlini.com/writing/2026/how-to-win-a-best-paper-award.html). Two additions:
+From a review of the research-companion plugin (see [frasalvi/](frasalvi/)), itself based on [Carlini (2026)](https://nicholas.carlini.com/writing/2026/how-to-win-a-best-paper-award.html). Additions:
 
 - **Leg 1** asks for the conclusion as it would read if everything worked. If it only restates estimates or describes the method, the leg fails.
 - **Leg 3** names the teams best placed to write the carrying claim and what the user has that they lack. The leg compared papers, not people.
+- **`--midway`** checks a project already under way: continue, test first, pivot, park or stop. Revised once after a run on two stalled projects; the revision has not been run. Design record: [candidates/idea-midway.md](candidates/idea-midway.md).
 
 The plugin is not installed: its trigger overlaps `/research-ideation` and `/idea-validate`, it never opens a dataset, and it has no place for equilibrium, identification or data access.
-
-**Draft, not installed:** [candidates/idea-midway.md](candidates/idea-midway.md), a check for projects already under way: continue, test first, pivot, park or stop. Revised once after a run on two stalled projects; the revision has not been run.
 
 ## 2026-12-22 — `/find-setting`: two checks before Tier 1
 

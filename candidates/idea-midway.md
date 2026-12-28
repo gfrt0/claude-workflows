@@ -1,8 +1,8 @@
-# `/idea-validate --midway <project>` (draft, not installed)
+# `/idea-validate --midway <project>` (design record)
 
-For a project already under way: continue, test first, pivot, park or stop. Replaces the legs. The text below the line is what would go into the command.
+For a project already under way: continue, test first, pivot, park or stop. Replaces the legs. **Installed 2026-12-28** in [commands/idea-validate.md](commands/idea-validate.md), which is now the version to edit.
 
-Revised 2026-12-28 after a run on two of the user's own stalled projects. The first version did not ask whether the current question matters, which input the headline depends on, or whether anything had been estimated on real data. It also had no verdict for a project whose main claim was never tried. The revised version has not been run.
+Revised 2026-12-28 after a run on two of the user's own stalled projects. The first version did not ask whether the current question matters, which input the headline depends on, or whether anything had been estimated on real data. It also had no verdict for a project whose main claim was never tried. The revised version had not been run when it was installed.
 
 ---
 
