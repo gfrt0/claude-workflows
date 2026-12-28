@@ -18,6 +18,8 @@ From a mechanism to the markets that fit it. The user has the economics and lack
 Chain: **`/find-setting`** → `/idea-validate` (one survivor) → `/model-build`.
 Starting from a setting, dataset or puzzle instead: `/research-ideation`.
 
+**Check the direction first.** If the request already fixes the market, or brings its own dataset, there is nothing to search for, even when it also names a model. Say so in one line, read `~/.claude/commands/research-ideation.md` and follow that instead.
+
 ## Steps
 
 **1. Turn the mechanism into screens.** Read the template paper or model first; screens come from it, not from memory of it. (If WebFetch cannot read a PDF, download it with `curl` and use `pdftotext`.) Read `~/.claude/references/ideation-filters.md` and add the filters that bind here. Write 5-8 screens, each a yes/no question a public document can answer, marked **hard** (failing kills) or **soft** (failing lowers the tier). These four are always present:
@@ -84,22 +86,25 @@ A grade never rescues a failed hard screen and its absence never kills. It order
 
 | Principle | What to write | Strong when |
 |---|---|---|
-| 1. Show the variation | Where it comes from, how much there is, why it is not just noise or sorting. Use the design trace if there is one | It is large, visible in the raw data, and has an institutional reason |
+| 1. Show the variation | The variation that identifies the model's key primitive: where it comes from, how much there is, why it is not just noise or sorting. Use the design trace if there is one. Large movements in something the agents choose themselves are the pattern to explain and belong in row 2 | It is large, visible in the raw data, has an institutional reason, and comes from many units |
 | 2. Preliminary evidence | The one or two figures that open the paper: axes, columns, comparison, expected pattern. **If it can be drawn within the download limit, draw a rough version, look at it, and report what it shows** (open it for the user with `~/.claude/show.sh`); otherwise describe it and name the download it needs. Name the main rival explanation and any cheap cut that speaks to it | The pattern can be seen without a model |
-| 3. What to model, and what not | What the pattern says to include (dynamics, strategic interaction, heterogeneity) and what it lets you leave out | Each modelling choice points to a fact |
+| 3. What to model, and what not | What the pattern says to include (dynamics, strategic interaction, heterogeneity) and what it lets you leave out. Put the fact next to each choice, or write "assumed" | Each modelling choice points to a fact |
 | 4. What the model adds | The magnitude, welfare number or allocation the evidence cannot give. If the evidence already answers the question, say so | A reader would accept the assumptions to get it |
 | 5. Counterfactual tied to the variation | The alternative allocation, the number it yields, and how far it is from anything seen in the data | A reader could guess its direction from the figure, and someone outside economics wants it |
 
-Rate each row **strong / plausible / weak / unknown**, with the reason. The ratings order Tier 1. They are a description of the target, so gaps are expected; a single weak row does not kill a setting.
+Rate each row **strong / plausible / weak / unknown**, with the reason. The ratings order Tier 1. They are a description of the target, so gaps are expected; a single weak row does not kill a setting. The behaviour check below is separate, and does decide the tier.
 
 **When the evidence contradicts the mechanism, keep the setting and question the mechanism.** First check that the figure is right. Then say which mechanism the pattern does fit, whether that one passes the stakes and value screens, and restate the question around it. The better the data and variation, the harder to try. Mark the entry **redirected**, and give the original question next to the new one, with one line on how far it has moved: same mechanism, neighbouring mechanism, or a different paper. Within a tier, settings that still answer the original question come first. Drop it only when no mechanism worth a paper fits, or when there is no variation to speak of.
 
-**Two checks before a setting is a finalist.** Both are cheap, and either can sink an idea that looks good on paper:
+**At most two redirects per setting**, counting those made in follow-up work after the report. Number them. If the second restated question fails too, park the setting with one line on what would reopen it, and go back to the list. Only the user can ask for a third.
 
+**Three checks before a setting is a finalist.** Each is cheap, and any can sink an idea that looks good on paper:
+
+- **See the behaviour.** Name the one behaviour the model is built around (rivals react to each other, the choice responds to its incentive, neighbours affect each other) and test for it in the data, within the download limit. Say beforehand what result would count against it. Then count the units that identify it: cluster at the level where the variation arises, and see whether the result survives dropping the few units that move most. A pattern in the outcome does not pass this check, because simpler models produce patterns too. If the behaviour is absent, use the redirect rule.
 - **Count the cases.** How many units, events or pounds does the mechanism act on? Take the number from the data, within the download limit, and give it next to the total ("29 of 635 closures"). If the mechanism bites on a small corner of the market, the stakes screen fails, whatever the size of the market.
 - **Read the rule.** Open the regulation, guidance or application form behind the design trace. Check that it does not dictate the response the paper would measure (a grant that requires expansion shows compliance, not demand), and that it is applied in practice (look for the jump or the date in the data). A trace that fails either is graded `none`, with the reason.
 
-If one cannot be done, name it as the Tier 2 blocker.
+If one cannot be done, the setting goes to Tier 2 with that check as its blocker.
 
 If the cheapest kill check can be run within the download limit or on published figures, run it and report the number. Otherwise describe it, with the size of the download it needs. A candidate can lose Tier 1 at this step, but a surprising result goes through the redirect rule first.
 
@@ -111,10 +116,18 @@ If the cheapest kill check can be run within the download limit or on published 
 4. **Tier 2:** real, with one named blocker and who could clear it.
 5. **Dead**, one line each with the screen that killed it. Include near misses, since this list stops them coming back. Then the "not examined" list.
 
-In the conversation give each Tier 1 entry with its data (source, what a row is, years, size, what is missing), its opening evidence (the figure, and what a rough version shows), what the model adds, and any redirect, then the blockers and any pattern in the deaths ("most fail on X"). A Tier 1 entry reported without its data and evidence is unfinished. If nothing clears the hard screens, say so and say which screen to relax.
+In the conversation, open each Tier 1 entry with five plain lines, readable by an economist who has not seen the search and with no terms from it (screens, tiers, traces, workers):
+
+1. **Question:** one sentence.
+2. **Why anyone cares:** who argues about it, and how much money or how many people.
+3. **Data:** good, patchy or poor, then the source, what a row is, years, size and what is missing.
+4. **Opening evidence:** the figure, what a rough version shows, and the result of the behaviour check.
+5. **What the model is for:** the number or comparison the evidence cannot give.
+
+Then any redirect, the weakest link, the blockers and any pattern in the deaths ("most fail on X"). Use the same five lines whenever the question changes in follow-up work. A Tier 1 entry reported without its data and evidence is unfinished. If nothing clears the hard screens, say so and say which screen to relax.
 
 ## Rules
 
 - In Tiers 1 and 2, every paper and dataset carries a link that was opened. Anything else is labelled "not opened".
 - Report "not found within this search", with the sources searched, never "nobody has done this".
-- Put the filters up front. If the user kills a survivor for a reason that would have applied to others, add that reason as a screen, re-screen the whole table, and offer to append it to the filters file.
+- Put the filters up front. If the user kills a survivor for a reason that would have applied to others, add that reason as a screen, re-screen the whole table, and offer to append it to the filters file. Do the same when an idea dies in follow-up work after the report.

@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-28 — `/find-setting`: test the behaviour before Tier 1
+
+From a review of its first real use: two invocations, three searches. Breadth, real data and quick kills worked. The ideal-paper table did not: a finalist rated strong on variation was parked the same day, because the rating described how much the outcome moved, not the variation that identifies the model. Checked against the article, [Mahoney (2022)](https://doi.org/10.1257/jep.36.3.211) means identifying variation, and wants a fact behind each modelling choice. Changes:
+
+- **Behaviour check.** Name the one behaviour the model is built around, test for it in the data, and count the units that identify it. Not done means Tier 2.
+- **Rows 1 and 3 of the table** reworded to match the article.
+- **Two redirects per setting at most**, follow-up work included.
+- **Five plain lines** open each finalist: question, why anyone cares, data, opening evidence, what the model is for.
+- **Direction check.** A request with a fixed market or its own dataset goes to `/research-ideation`.
+- **Lessons from later deaths** are offered to the filters file too.
+
+The revised text has not been run. `/research-ideation` has not been run since its rewrite.
+
 ## 2026-12-28 — `/idea-validate`: best-case conclusion, who is ahead, and `--midway`
 
 From a review of the research-companion plugin (see [frasalvi/](frasalvi/)), itself based on [Carlini (2026)](https://nicholas.carlini.com/writing/2026/how-to-win-a-best-paper-award.html). Additions:
