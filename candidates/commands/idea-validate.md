@@ -24,6 +24,8 @@ Read `~/.claude/references/ideation-filters.md` first.
 
 **1. Is it important?** What does someone do differently if the answer is yes, and if it is no? Which rival account loses? How much money or how many people? What adjusts in equilibrium: if nothing does, it is not yet an economics question. A demonstration of a method on a new industry fails here.
 
+Then write the **best-case conclusion**: assume everything works, and give the two or three sentences a reader would remember. If they only restate estimates or describe the method, the leg fails.
+
 **2. Can the data be had?** For each variable the claims need: the source, the unit and years, a link that was opened, and the user's route to it. Look at a codebook or sample rather than a landing page. Record the design trace, if any, and which primitive it identifies.
 
 **3. Has it been done?** Search **claim by claim**, not for the idea as a whole. Give each search to a fresh agent with the claim and nothing about whether anyone hopes it is new. Search Zotero, NBER, CEPR, SSRN, OpenAlex and job-market pages.
@@ -34,6 +36,8 @@ Read `~/.claude/references/ideation-filters.md` first.
 An abstract is enough to flag a paper, not to conclude that it answers the claim or to criticise its method.
 
 Novelty can sit in one claim out of four. Say which one carries the paper.
+
+**Who is ahead, and why you?** Name the teams best placed to write the carrying claim, what data or model they already hold, and what this user has that they lack. Cite a page for each, or mark it a guess. If they are ahead on both data and model, say so in the verdict. This informs the verdict; it does not kill an idea by itself.
 
 **4. Will it finish?** Best case; worst case, and whether that is still a paper; the main cost; and the **two-week test**: one named dataset and one figure or toy model that would most change the odds.
 
