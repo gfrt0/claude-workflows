@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-29 — `prior-art` workflow, `numerical-auditor`, compound-science tracked
+
+**`/idea-validate` leg 3 runs a saved workflow.** Per claim, a blind searcher and then a checker that tries to overturn the answer. Tested on four claims from an earlier validation: all five benchmark papers came back, one of them only through the checker, along with two relevant papers the first run had missed. It used 1.16M tokens against 0.53M. Whether one longer search would do as well was not tested. Three changes since, not yet run:
+- papers are read at least in introduction and conclusion whenever a copy can be had, with a reason recorded when not (user's request);
+- the latest version is looked for (both stages had read a 2023 draft of a paper with a 2026 version);
+- closest papers nobody could open are listed as to be read before trusting the verdict.
+
+**Agent teams and msgboard reviewed, not adopted.** Prior-art searchers should not see each other's work, and no academic use of teams for finding or testing ideas was found.
+
+**`numerical-auditor` installed.** Read-only check of estimation code, prompted by [James Traina's compound-science](James-Traina/), a structural-econometrics plugin now tracked here. In a blind test on one Bayesian estimator its five findings held up. A check of quoted against saved numbers was added after the test. The plugin is not installed: it calls a model on every prompt, and two of its numerical rules contradict ours.
+
 ## 2026-12-28 — `/setup-research-project`: an idea worth pursuing gets its own repository
 
 The idea skills ended with a report in a shared folder, and nothing said when to leave it. New command, replacing `/new-research-project` (retired 2026-12-21), which built a LaTeX skeleton and neither a repository nor a handoff. It confirms a name and a file list, creates a private repository, brings the work over, and writes a handoff in two parts: `docs/idea.md` for what lasts, and a first session log that `/start` picks up. The LaTeX skeleton is dropped.

@@ -41,6 +41,20 @@ All in `Settings/agents/`, symlinked to `~/.claude/agents/`.
 | `theorist` | Theoretical econometrician / mathematical statistician. Drafts assumptions, definitions, lemmas, theorems, proofs — identification, asymptotics, influence functions, semiparametric efficiency, double/debiased ML, bootstrap validity, regularity conditions |
 | `theorist-critic` | Paired critic: logical validity, minimality of conditions, measurability/integrability care, notation consistency, correct citation of antecedent results, linkage to the paper's empirical claims |
 
+**Code**
+
+| Agent | What it does |
+|-------|-------------|
+| `numerical-auditor` | **New (2026-12-29).** Read-only audit of estimation, simulation and solver code for errors that give a plausible wrong number; compares quoted numbers with saved output. Called directly |
+
+## Workflows
+
+In `Settings/workflows/`, symlinked to `~/.claude/workflows/`.
+
+| Workflow | What it does |
+|-------|-------------|
+| `prior-art` | **New (2026-12-29).** Prior-art search claim by claim, each answer checked by a second agent. Run by `/idea-validate` leg 3 |
+
 ## Rules
 
 All in `Settings/rules/`, symlinked to `~/.claude/rules/`.

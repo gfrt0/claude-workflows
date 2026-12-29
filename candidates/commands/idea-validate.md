@@ -1,5 +1,5 @@
 ---
-allowed-tools: Read, Grep, Glob, Write, Agent, WebSearch, WebFetch, mcp__zotero__search_library, mcp__zotero__get_item_details, mcp__obsidian__search_notes, mcp__obsidian__read_note
+allowed-tools: Read, Grep, Glob, Write, Agent, Workflow, WebSearch, WebFetch, mcp__zotero__search_library, mcp__zotero__get_item_details, mcp__obsidian__search_notes, mcp__obsidian__read_note
 description: "Try to kill one research idea: is it important, can the data be had, has it been done, will it finish? With --midway, decide whether a project already under way should continue, run a make-or-break test first, pivot, park or stop. Trigger on 'is this idea any good', 'has this been done', 'am I getting scooped', 'validate this idea', 'pre-mortem this', 'should I keep going with this project', 'is this project worth finishing'."
 ---
 
@@ -29,12 +29,27 @@ Then write the **best-case conclusion**: assume everything works, and give the t
 
 **2. Can the data be had?** For each variable the claims need: the source, the unit and years, a link that was opened, and the user's route to it. Look at a codebook or sample rather than a landing page. Record the design trace, if any, and which primitive it identifies.
 
-**3. Has it been done?** Search **claim by claim**, not for the idea as a whole. Give each search to a fresh agent with the claim and nothing about whether anyone hopes it is new. Search Zotero, NBER, CEPR, SSRN, OpenAlex and job-market pages.
+**3. Has it been done?** Search **claim by claim**, not for the idea as a whole. Put the claim that carries the paper first.
 
-| Claim | Closest paper | Read: full / abstract | What it shows | What is left |
+Run the saved workflow `prior-art` (Workflow tool, `name: "prior-art"`), at most four claims a run:
+
+`args: {dir: "<new scratch folder, absolute>", claims: [{key, fields, claim, scope}]}`
+
+- `claim` is one checkable sentence, `fields` the literatures to search, `scope` what to include or treat as background. Say nothing in them about whether anyone hopes the claim is new, and do not name papers you expect to be found.
+- Each claim gets a searcher, then a checker that opens the closest papers and tries to overturn the answer. Four claims took about 25 minutes and 1.2 million tokens on the first run, so use it on ideas that passed legs 1 and 2, or with `--prior-art`.
+- If the workflow is not available, give each claim to a fresh agent, then each answer to a second one, under the same rules.
+
+**Read more than the abstract.** Whenever a full copy can be had, every paper in the table is read at least in its introduction and conclusion, plus the section holding the result, in its latest version. An abstract is enough only when no copy could be opened; the table then says so.
+
+Before writing the verdict:
+- Open each paper in the workflow's `read_before_trusting` list yourself, or give the user the link and say the verdict waits on it.
+- Check in the paper itself any passage the verdict rests on.
+- Repeat or report as unverified any claim listed in `missing`.
+
+| Claim | Closest paper, version | Read: full / intro and conclusion / abstract (why) | What it shows | What is left |
 |---|---|---|---|---|
 
-An abstract is enough to flag a paper, not to conclude that it answers the claim or to criticise its method.
+An abstract can flag a paper. It cannot show that the paper answers the claim, that it lacks something, or that its method is weak.
 
 Novelty can sit in one claim out of four. Say which one carries the paper.
 
@@ -49,7 +64,7 @@ Novelty can sit in one claim out of four. Say which one carries the paper.
 | **PURSUE** | All legs pass; run the two-week test |
 | **BLOCKED** | One named obstacle, and who or what clears it |
 | **NARROW** | Works only as a smaller question; state it |
-| **ANSWERED** | A named paper makes the carrying claim |
+| **ANSWERED** | A named paper, read beyond its abstract, makes the carrying claim |
 | **CHECK THE CLAIM** | Nothing found and the result looks too clean; go to `/model-build` before trusting it |
 | **DROP** | Fails leg 1, or leg 2 with no route |
 

@@ -18,6 +18,7 @@ See [baseline.md](baseline.md) for a snapshot of our current setup.
 | Cheng-I Wu | imbad0202 | 2026-07 | [imbad0202/](imbad0202/) | academic-research-skills: FINER-scored research questions, search-bounded novelty claims, advisory-first discipline |
 | Weizhena | Weizhena | 2026-07 | [Weizhena/](Weizhena/) | Deep-Research-skills: schema-first research fan-out, resume-by-artifact |
 | Francesco Salvi, from Andre Huang | frasalvi | 2026-12 | [frasalvi/](frasalvi/) | research-companion plugin, built on Carlini's essay: best-case conclusion and "who is ahead" added to `/idea-validate`, plus a `--midway` check for projects under way; plugin not installed |
+| James Traina, from Every | James-Traina | 2026-12 | [James-Traina/](James-Traina/) | compound-science plugin for structural econometrics, process adapted from compound-engineering; prompted our `numerical-auditor` agent; plugin not installed |
 | Haiping Xu | HaipingXu | 2026-07 | [HaipingXu/](HaipingXu/) | social-science-claude-scholar: advertised as econ/polisci, is a SuperClaude fork. Nothing adopted; tracked so the blurb is not re-litigated |
 
 ## Tracked sources (non-repo)
@@ -40,6 +41,7 @@ Designed here before installation; status per skill in [candidates/](candidates/
 | [`/find-setting`](candidates/commands/find-setting.md) | Mechanism or model → the markets that fit it |
 | [`/setup-research-project`](candidates/commands/setup-research-project.md) | An idea worth pursuing → its own private repository and a handoff |
 | [`/start`](candidates/commands/start.md) | Open a session: sync, jobs, outcome, stopping rule, queue |
+| [`numerical-auditor`](candidates/agents/numerical-auditor.md) (agent) | Independent check of estimation code for errors that give a plausible wrong number |
 
 ## Upstream tracking
 
@@ -56,6 +58,7 @@ Last-reviewed upstream HEAD for each tracked repo. When checking for new upstrea
 | flonat/flonat-research | [link](https://github.com/flonat/flonat-research) | `fbb0d35` | 2026-12-21 |
 | imbad0202/academic-research-skills | [link](https://github.com/imbad0202/academic-research-skills) | `03fec68` | 2026-12-21 (check yearly) |
 | frasalvi/claude-plugins-frasalvi | [link](https://github.com/frasalvi/claude-plugins-frasalvi) | `933a8bf` | 2026-12-28 (only `plugins/research-companion`; check yearly) |
+| James-Traina/compound-science | [link](https://github.com/James-Traina/compound-science) | `1ddb81f` | 2026-12-29 (no commits since 2026-03-29; check yearly) |
 
 No longer tracked (2026-12-21): Weizhena/Deep-Research-skills and HaipingXu/social-science-claude-scholar, both inactive.
 
