@@ -1,5 +1,11 @@
 # Changelog
 
+## 2027-01-02 — `/lit-review` rebuilt around the PDFs (not installed); awesome-econ-ai-stuff tracked
+
+**`/lit-review`**, in [candidates/](candidates/commands/lit-review.md), reads the papers in Zotero instead of leaning on indexes. A helper, `zotpdf.py`, finds papers, extracts reference lists, ranks what several papers jointly cite, and finds library papers that cite a given one. OpenAlex is dropped. Citing papers outside the library come from OpenCitations, which misses many working papers; the report says so. The helper's reference lists were checked against Crossref on 11 papers. The command itself has not been run.
+
+**[Antonio Mele's catalogue](meleantonio/)** of 17 skills for economists is now tracked. Its literature skill prompted the rebuild; none of its text was used.
+
 ## 2026-12-29 — `prior-art` workflow, `numerical-auditor`, compound-science tracked
 
 **`/idea-validate` leg 3 runs a saved workflow.** Per claim, a blind searcher and then a checker that tries to overturn the answer. Tested on four claims from an earlier validation: all five benchmark papers came back, one of them only through the checker, along with two relevant papers the first run had missed. It used 1.16M tokens against 0.53M. Whether one longer search would do as well was not tested. Three changes since, not yet run:

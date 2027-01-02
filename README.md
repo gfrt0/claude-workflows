@@ -19,6 +19,7 @@ See [baseline.md](baseline.md) for a snapshot of our current setup.
 | Weizhena | Weizhena | 2026-07 | [Weizhena/](Weizhena/) | Deep-Research-skills: schema-first research fan-out, resume-by-artifact |
 | Francesco Salvi, from Andre Huang | frasalvi | 2026-12 | [frasalvi/](frasalvi/) | research-companion plugin, built on Carlini's essay: best-case conclusion and "who is ahead" added to `/idea-validate`, plus a `--midway` check for projects under way; plugin not installed |
 | James Traina, from Every | James-Traina | 2026-12 | [James-Traina/](James-Traina/) | compound-science plugin for structural econometrics, process adapted from compound-engineering; prompted our `numerical-auditor` agent; plugin not installed |
+| Antonio Mele and contributors | meleantonio | 2027-01 | [meleantonio/](meleantonio/) | awesome-econ-ai-stuff: 17 generic skills for economists. No text adopted; prompted a rebuild of `/lit-review` around the Zotero PDFs |
 | Haiping Xu | HaipingXu | 2026-07 | [HaipingXu/](HaipingXu/) | social-science-claude-scholar: advertised as econ/polisci, is a SuperClaude fork. Nothing adopted; tracked so the blurb is not re-litigated |
 
 ## Tracked sources (non-repo)
@@ -59,6 +60,7 @@ Last-reviewed upstream HEAD for each tracked repo. When checking for new upstrea
 | imbad0202/academic-research-skills | [link](https://github.com/imbad0202/academic-research-skills) | `03fec68` | 2026-12-21 (check yearly) |
 | frasalvi/claude-plugins-frasalvi | [link](https://github.com/frasalvi/claude-plugins-frasalvi) | `933a8bf` | 2026-12-28 (only `plugins/research-companion`; check yearly) |
 | James-Traina/compound-science | [link](https://github.com/James-Traina/compound-science) | `1ddb81f` | 2026-12-29 (no commits since 2026-03-29; check yearly) |
+| meleantonio/awesome-econ-ai-stuff | [link](https://github.com/meleantonio/awesome-econ-ai-stuff) | `dd890d5` | 2027-01-02 (only `_skills`; no skill changed since 2026-03-22; check yearly) |
 
 No longer tracked (2026-12-21): Weizhena/Deep-Research-skills and HaipingXu/social-science-claude-scholar, both inactive.
 
